@@ -98,17 +98,247 @@
       this.maskCanvas.width = 720;
       this.maskCanvas.height = 360;
       this.maskCtx.clearRect(0, 0, 720, 360);
-      this.maskCtx.fillStyle = "#fff";
-      this.maskCtx.textAlign = "center";
-      this.maskCtx.textBaseline = "middle";
-      let size = item.art.length > 2 ? 126 : 210;
-      this.maskCtx.font = `900 ${size}px Arial, sans-serif`;
-      while (this.maskCtx.measureText(item.art).width > 620) {
-        size -= 5;
-        this.maskCtx.font = `900 ${size}px Arial, sans-serif`;
-      }
-      this.maskCtx.fillText(item.art, 360, 180);
+      this.drawAsciiShape(item.shape);
       this.mask = this.maskCtx.getImageData(0, 0, 720, 360).data;
+    }
+
+    drawAsciiShape(shape) {
+      const templates = {
+        package: [
+          "       ###########       ",
+          "     ###         ###     ",
+          "   ###               ###   ",
+          "  #######################  ",
+          "  #          #          #  ",
+          "  #          #          #  ",
+          "  #          #          #  ",
+          "  #          #          #  ",
+          "  #          #          #  ",
+          "  #######################  "
+        ],
+        research: [
+          "          #######          ",
+          "       ###       ###       ",
+          "     ##             ##     ",
+          "    ##               ##    ",
+          "    ##               ##    ",
+          "     ##             ##     ",
+          "       ###       ###       ",
+          "          #######          ",
+          "              ####         ",
+          "                 #######   "
+        ],
+        podcast: [
+          "           #####           ",
+          "        ###     ###        ",
+          "       #           #       ",
+          "       #           #       ",
+          "       #           #       ",
+          "       #           #       ",
+          "       #           #       ",
+          "        ###     ###        ",
+          "           #####           ",
+          "      ####       ####      ",
+          "          #######          ",
+          "            ###            ",
+          "       ###########         "
+        ],
+        mentorship: [
+          "       ####       ####     ",
+          "      ######     ######    ",
+          "      ######     ######    ",
+          "       ####       ####     ",
+          "                         ",
+          "     ########   ########   ",
+          "   ############ ############",
+          "   #######        #######  ",
+          "   #######        #######  ",
+          "    #####          #####   "
+        ],
+        award: [
+          "        #############      ",
+          "       ##           ##      ",
+          "       ##           ##      ",
+          "        #############       ",
+          "          #########         ",
+          "            #####           ",
+          "            #####           ",
+          "       ###############      ",
+          "      #################     "
+        ],
+        travel: [
+          "             ##            ",
+          "             ##            ",
+          "             ##            ",
+          "             ##            ",
+          " ##############            ",
+          "       ###########          ",
+          "             #######        ",
+          "             ##            ",
+          "             ##            ",
+          "             ##            "
+        ],
+        books: [
+          "  ######################   ",
+          "  #                    #   ",
+          "  ######################   ",
+          "  ######################   ",
+          "  #                    #   ",
+          "  ######################   ",
+          "  ######################   ",
+          "  #                    #   ",
+          "  ######################   "
+        ],
+        community: [
+          "            ####            ",
+          "           ######           ",
+          "           ######           ",
+          "            ####            ",
+          "  ####                  #### ",
+          " ######                ######",
+          " ######                ######",
+          "  ####                  #### ",
+          "        ############        ",
+          "      ################      "
+        ],
+        hobbies: [
+          "             ##             ",
+          "             ##             ",
+          "       ##    ####    ##     ",
+          "        ##  ######  ##      ",
+          "  ############ ############  ",
+          "   ########################  ",
+          "        ##  ######  ##      ",
+          "       ##    ####    ##     ",
+          "             ##             ",
+          "             ##             "
+        ]
+      };
+
+      const template = templates[shape] || templates.hobbies;
+      const width = Math.max(...template.map((row) => row.length));
+      const height = template.length;
+      const cellSize = Math.min(720 / (width + 2), 360 / (height + 2));
+      const startX = (720 - width * cellSize) / 2;
+      const startY = (360 - height * cellSize) / 2;
+
+      template.forEach((row, rowIndex) => {
+        [...row].forEach((character, columnIndex) => {
+          if (character !== " ") {
+            this.maskCtx.fillRect(startX + columnIndex * cellSize, startY + rowIndex * cellSize, cellSize + 1, cellSize + 1);
+          }
+        });
+      });
+    }
+
+    drawShape(shape) {
+      const ctx = this.maskCtx;
+      ctx.strokeStyle = "#fff";
+      ctx.fillStyle = "#fff";
+      ctx.lineWidth = 18;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      const line = (x1, y1, x2, y2) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      };
+
+      const circle = (x, y, radius, fill = false) => {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        fill ? ctx.fill() : ctx.stroke();
+      };
+
+      switch (shape) {
+        case "package":
+          ctx.strokeRect(220, 96, 280, 190);
+          line(220, 96, 360, 156);
+          line(500, 96, 360, 156);
+          line(360, 156, 360, 286);
+          break;
+        case "research":
+          circle(312, 148, 96);
+          line(380, 218, 500, 306);
+          break;
+        case "podcast":
+          ctx.beginPath();
+          ctx.roundRect(288, 62, 144, 218, 72);
+          ctx.stroke();
+          line(360, 280, 360, 324);
+          line(292, 324, 428, 324);
+          ctx.beginPath();
+          ctx.arc(360, 182, 132, 0.2, Math.PI - 0.2);
+          ctx.stroke();
+          break;
+        case "mentorship":
+          circle(292, 120, 48, true);
+          circle(428, 120, 48, true);
+          ctx.beginPath();
+          ctx.arc(292, 286, 104, Math.PI, Math.PI * 2);
+          ctx.arc(428, 286, 104, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          line(292, 168, 292, 226);
+          line(428, 168, 428, 226);
+          break;
+        case "award":
+          ctx.beginPath();
+          ctx.moveTo(270, 94);
+          ctx.lineTo(450, 94);
+          ctx.lineTo(426, 204);
+          ctx.quadraticCurveTo(360, 270, 294, 204);
+          ctx.closePath();
+          ctx.stroke();
+          line(360, 270, 360, 312);
+          ctx.fillRect(278, 312, 164, 24);
+          break;
+        case "travel":
+          ctx.beginPath();
+          ctx.moveTo(180, 208);
+          ctx.lineTo(540, 150);
+          ctx.lineTo(400, 210);
+          ctx.lineTo(540, 270);
+          ctx.lineTo(180, 208);
+          ctx.closePath();
+          ctx.stroke();
+          line(306, 188, 270, 76);
+          line(306, 188, 270, 340);
+          break;
+        case "books":
+          ctx.strokeRect(196, 214, 328, 74);
+          ctx.strokeRect(224, 136, 300, 74);
+          ctx.strokeRect(196, 58, 328, 74);
+          line(244, 96, 470, 96);
+          line(270, 174, 470, 174);
+          line(242, 252, 470, 252);
+          break;
+        case "community":
+          circle(360, 92, 44, true);
+          circle(232, 194, 40, true);
+          circle(488, 194, 40, true);
+          circle(360, 286, 42, true);
+          line(330, 124, 258, 166);
+          line(390, 124, 462, 166);
+          line(266, 224, 330, 266);
+          line(454, 224, 390, 266);
+          break;
+        case "hobbies":
+        default:
+          ctx.beginPath();
+          for (let point = 0; point < 16; point++) {
+            const radius = point % 2 === 0 ? 132 : 56;
+            const angle = -Math.PI / 2 + point * Math.PI / 8;
+            const x = 360 + Math.cos(angle) * radius;
+            const y = 190 + Math.sin(angle) * radius;
+            point === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          circle(360, 190, 28);
+          break;
+      }
     }
 
     next(direction) {
@@ -161,16 +391,30 @@
     document.querySelectorAll(".halo-image").forEach((image, imageIndex) => {
       const itemIndex = (index + imageIndex - 2 + config.items.length) % config.items.length;
       const source = config.items[itemIndex];
-      const angle = -90 + imageIndex * 72;
-      const radiusX = Math.min(39, 27 + window.innerWidth / 160);
-      const radiusY = Math.min(34, 24 + window.innerWidth / 210);
-      image.src = `${root}/${source.image}`;
+      const gallery = source.gallery || [source.image];
+      const angle = -Math.PI / 2 + imageIndex * (Math.PI * 2 / document.querySelectorAll(".halo-image").length) + orbitRotation;
+      const orbitBounds = document.querySelector(".world-stage")?.getBoundingClientRect();
+      const radius = Math.min(orbitBounds?.width || 700, orbitBounds?.height || 600) * 0.37;
+      const imageSource = `${root}/${gallery[imageIndex % gallery.length]}`;
+      if (image.dataset.source !== imageSource) {
+        image.src = imageSource;
+        image.dataset.source = imageSource;
+      }
       image.alt = source.label;
       image.classList.toggle("is-current", itemIndex === index);
-      image.style.left = `${50 + Math.cos(angle * Math.PI / 180) * radiusX}%`;
-      image.style.top = `${50 + Math.sin(angle * Math.PI / 180) * radiusY}%`;
-      image.style.setProperty("--tilt", `${(imageIndex - 2) * 5}deg`);
+      image.style.left = `calc(50% + ${Math.cos(angle) * radius}px)`;
+      image.style.top = `calc(50% + ${Math.sin(angle) * radius}px)`;
     });
+  }
+
+  let orbitRotation = 0;
+  let lastOrbitTime = 0;
+
+  function animateOrbit(time) {
+    if (lastOrbitTime) orbitRotation += (time - lastOrbitTime) * 0.00018;
+    lastOrbitTime = time;
+    if (config.items.length) renderWorld(ascii?.index || 0);
+    requestAnimationFrame(animateOrbit);
   }
 
   function setupControls(ascii) {
@@ -221,6 +465,7 @@
   const ascii = stage ? new AsciiStage(stage, config.items) : null;
   window.renderWorld = renderWorld;
   renderWorld(0);
+  requestAnimationFrame(animateOrbit);
   if (ascii) setupControls(ascii);
   setupAboutPreview();
 }());
