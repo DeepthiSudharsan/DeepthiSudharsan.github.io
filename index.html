@@ -1,143 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <title>Deepthi Sudharsan</title>
 
-  <link rel="stylesheet" href="css/style.css" />
+  <meta
+    name="description"
+    content="Deepthi Sudharsan — AI Engineer, researcher, mentor, speaker, and builder."
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/style.css"
+  >
+
 </head>
+
 
 <body>
 
-  <!-- Background Matrix Rain -->
-  <canvas id="matrixCanvas"></canvas>
+  <!-- ========================================
+       MATRIX BACKGROUND
+       ======================================== -->
 
-  <main class="portal">
+  <canvas
+    id="matrixCanvas"
+    aria-hidden="true">
+  </canvas>
 
-    <header class="portal-header">
-      <p class="eyebrow">DEEPTHI SUDHARSAN</p>
+
+  <!-- ========================================
+       MAIN CONTENT
+       ======================================== -->
+
+  <main class="landing-page">
+
+    <!-- Header -->
+
+    <header class="site-header">
+
+      <div class="eyebrow">
+        DEEPTHI SUDHARSAN
+      </div>
 
       <h1>
-        Two sides of<br />
-        <span>the same person.</span>
+        Choose your world.
       </h1>
 
       <p class="intro">
-        AI, research, building, people, books, places,
-        and everything in between.
+        One side is what I build.
+        The other is everything beyond it.
       </p>
+
     </header>
 
 
-    <!-- WORLD SELECTOR -->
+    <!-- ======================================
+         WORLD SELECTOR
+         ====================================== -->
 
-    <section class="world-selector">
+    <section
+      class="world-selector"
+      aria-label="Choose a world"
+    >
 
-      <!-- PROFESSIONAL -->
+
+      <!-- ====================================
+           PROFESSIONAL
+           ==================================== -->
 
       <a
-        class="world-card professional-card"
         href="professional/index.html"
-        aria-label="Enter professional 9 to 5 world"
+        class="world-card professional-card"
+        aria-label="Enter Professional world"
       >
 
-        <div class="world-topline">
-          <span>01</span>
-          <span>AI · WORK · BUILD</span>
+        <div class="world-number">
+          01
         </div>
 
-        <div class="ascii-world">
 
-          <div class="ascii-pixels pixels-one">
-            · · ･ · ｡ · · ･
-          </div>
+        <div class="art-container">
 
-          <div class="ascii-pixels pixels-two">
-            +  ·  ×  ·  +  ·
-          </div>
-
-          <div class="ascii-main professional-ascii">
-            <span>9</span>
-            <span class="dash">—</span>
-            <span>5</span>
-          </div>
-
-          <div class="ascii-pixels pixels-three">
-            ｡ ·  +  ·  ･  ×
-          </div>
-
-          <div class="ascii-pixels pixels-four">
-            · ･ · ｡ · ･ ·
-          </div>
+          <canvas
+            id="professionalArt"
+            class="ascii-art"
+            aria-hidden="true">
+          </canvas>
 
         </div>
 
-        <div class="world-bottom">
-          <div>
-            <h2>Professional</h2>
-            <p>
-              The work I build, research, teach,
-              speak about and obsess over.
-            </p>
+
+        <div class="world-info">
+
+          <div class="world-label">
+            PROFESSIONAL
           </div>
 
-          <span class="enter-arrow">↗</span>
+          <div class="world-subtitle">
+            AI · RESEARCH · BUILDING
+          </div>
+
+          <div class="world-enter">
+            ENTER →
+          </div>
+
         </div>
 
       </a>
 
 
-      <!-- PERSONAL -->
+      <!-- ====================================
+           PERSONAL
+           ==================================== -->
 
       <a
-        class="world-card personal-card"
         href="personal/index.html"
-        aria-label="Enter personal 5 to 9 world"
+        class="world-card personal-card"
+        aria-label="Enter Personal world"
       >
 
-        <div class="world-topline">
-          <span>02</span>
-          <span>LIFE · LEISURE · ELSEWHERE</span>
+        <div class="world-number">
+          02
         </div>
 
-        <div class="ascii-world">
 
-          <div class="ascii-pixels pixels-one">
-            ｡ · ･  ♡  · ｡ ·
-          </div>
+        <div class="art-container">
 
-          <div class="ascii-pixels pixels-two">
-            ✦  ·  +  ·  ✦  ·
-          </div>
-
-          <div class="ascii-main personal-ascii">
-            <span>5</span>
-            <span class="dash">—</span>
-            <span>9</span>
-          </div>
-
-          <div class="ascii-pixels pixels-three">
-            ·  ♡  ·  ｡  +  ·
-          </div>
-
-          <div class="ascii-pixels pixels-four">
-            ✦ · ･ · ｡ · ･
-          </div>
+          <canvas
+            id="personalArt"
+            class="ascii-art"
+            aria-hidden="true">
+          </canvas>
 
         </div>
 
-        <div class="world-bottom">
-          <div>
-            <h2>Personal</h2>
-            <p>
-              Books, travel, communities, hobbies
-              and the things that make life feel bigger.
-            </p>
+
+        <div class="world-info">
+
+          <div class="world-label">
+            PERSONAL
           </div>
 
-          <span class="enter-arrow">↗</span>
+          <div class="world-subtitle">
+            BOOKS · TRAVEL · LIFE
+          </div>
+
+          <div class="world-enter">
+            ENTER →
+          </div>
+
         </div>
 
       </a>
@@ -145,20 +165,37 @@
     </section>
 
 
-    <footer class="portal-footer">
+    <!-- ======================================
+         FOOTER
+         ====================================== -->
 
-      <span>AI ENGINEER · RESEARCHER · BUILDER</span>
+    <footer class="site-footer">
 
-      <span class="footer-dot">·</span>
+      <span>
+        9—5
+      </span>
 
-      <span>© 2026</span>
+      <span class="footer-dot">
+        ·
+      </span>
+
+      <span>
+        5—9
+      </span>
 
     </footer>
 
   </main>
 
 
-  <script src="js/main.js"></script>
+  <!-- ========================================
+       JAVASCRIPT
+       ======================================== -->
+
+  <script
+    src="js/main.js">
+  </script>
 
 </body>
+
 </html>

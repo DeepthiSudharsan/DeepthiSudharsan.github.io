@@ -1,4 +1,10 @@
 // ============================================
+// DEEPTHI SUDHARSAN PORTFOLIO
+// MAIN LANDING PAGE
+// ============================================
+
+
+// ============================================
 // MATRIX RAIN BACKGROUND
 // ============================================
 
@@ -10,20 +16,11 @@ let matrixHeight;
 let matrixColumns;
 let matrixStreams = [];
 
-const matrixColors = [
-  "#9BE7FF",
-  "#AEEBFF",
-  "#C7B5FF",
-  "#D8B4FF",
-  "#FFB6D9",
-  "#FFC1DF",
-  "#A8F0D0",
-  "#9DEFD2",
-  "#FFE6A3",
-  "#FFD9A3",
-  "#BFD2FF",
-  "#E7B8FF"
-];
+
+// --------------------------------------------
+// Matrix character palette
+// Indian scripts + English + numbers + code
+// --------------------------------------------
 
 const matrixCharacters =
   // Devanagari
@@ -51,11 +48,31 @@ const matrixCharacters =
   // Programming / syntax
   "{}[]()<>/\\|=+-*:;,$#@%&_!?~^" +
 
-  // Math / AI / technical
+  // Math / AI
   "∆∇λπΣΩ∞≈≠≤≥→←↑↓∫√µ" +
 
-  // Small decorative set
+  // Decorative
   "·•°✦+*░▒";
+
+
+// --------------------------------------------
+// Pastel colors
+// --------------------------------------------
+
+const matrixColors = [
+  "#9BE7FF",
+  "#AEEBFF",
+  "#C7B5FF",
+  "#D8B4FF",
+  "#FFB6D9",
+  "#FFC1DF",
+  "#A8F0D0",
+  "#9DEFD2",
+  "#FFE6A3",
+  "#FFD9A3",
+  "#BFD2FF",
+  "#E7B8FF"
+];
 
 
 // --------------------------------------------
@@ -71,10 +88,12 @@ let targetMouseY = -1000;
 const cursorRadius = 220;
 const cursorIntensity = 1.25;
 
+
 window.addEventListener("mousemove", (event) => {
   targetMouseX = event.clientX;
   targetMouseY = event.clientY;
 });
+
 
 window.addEventListener("mouseleave", () => {
   targetMouseX = -1000;
@@ -83,58 +102,83 @@ window.addEventListener("mouseleave", () => {
 
 
 // --------------------------------------------
-// Create rain streams
+// Create rain stream
 // --------------------------------------------
 
 function createMatrixStream(x) {
+
   return {
     x: x,
 
-    // Start at random vertical locations
-    y: Math.random() * matrixHeight,
+    y:
+      Math.random() *
+      matrixHeight,
 
-    // Different stream lengths
-    length: Math.floor(8 + Math.random() * 22),
+    length:
+      Math.floor(
+        8 + Math.random() * 22
+      ),
 
-    // Different speeds
-    speed: 0.35 + Math.random() * 0.75,
+    speed:
+      0.35 +
+      Math.random() * 0.75,
 
-    // Character size variation
-    fontSize: 12 + Math.random() * 4,
+    fontSize:
+      12 +
+      Math.random() * 4,
 
-    // Slightly different opacity
-    opacity: 0.32 + Math.random() * 0.25,
+    opacity:
+      0.32 +
+      Math.random() * 0.25,
 
-    // Color for this stream
     color:
-      matrixColors[Math.floor(Math.random() * matrixColors.length)],
+      matrixColors[
+        Math.floor(
+          Math.random() *
+          matrixColors.length
+        )
+      ],
 
-    // Character refresh offset
-    characterOffset: Math.floor(Math.random() * 100),
-
-    // Small chance of being a particularly bright stream
-    brightStream: Math.random() < 0.12
+    brightStream:
+      Math.random() < 0.12
   };
 }
 
 
 // --------------------------------------------
-// Resize
+// Resize Matrix
 // --------------------------------------------
 
 function resizeMatrix() {
-  matrixWidth = matrixCanvas.width = window.innerWidth;
-  matrixHeight = matrixCanvas.height = window.innerHeight;
+
+  matrixWidth =
+    matrixCanvas.width =
+    window.innerWidth;
+
+  matrixHeight =
+    matrixCanvas.height =
+    window.innerHeight;
 
   const columnWidth = 16;
 
-  matrixColumns = Math.ceil(matrixWidth / columnWidth);
+  matrixColumns =
+    Math.ceil(
+      matrixWidth /
+      columnWidth
+    );
 
   matrixStreams = [];
 
-  for (let i = 0; i < matrixColumns; i++) {
+  for (
+    let i = 0;
+    i < matrixColumns;
+    i++
+  ) {
+
     matrixStreams.push(
-      createMatrixStream(i * columnWidth)
+      createMatrixStream(
+        i * columnWidth
+      )
     );
   }
 }
@@ -145,6 +189,7 @@ function resizeMatrix() {
 // --------------------------------------------
 
 function drawMatrix() {
+
   matrixCtx.clearRect(
     0,
     0,
@@ -152,163 +197,226 @@ function drawMatrix() {
     matrixHeight
   );
 
+
   // Smooth cursor movement
-  mouseX += (targetMouseX - mouseX) * 0.08;
-  mouseY += (targetMouseY - mouseY) * 0.08;
 
-  matrixStreams.forEach((stream, streamIndex) => {
+  mouseX +=
+    (targetMouseX - mouseX) *
+    0.08;
 
-    const fontSize = stream.fontSize;
+  mouseY +=
+    (targetMouseY - mouseY) *
+    0.08;
 
-    matrixCtx.font =
-      `${fontSize}px "Courier New", monospace`;
 
-    for (let i = 0; i < stream.length; i++) {
+  matrixStreams.forEach(
+    (stream) => {
 
-      const y =
-        stream.y -
-        i * fontSize;
+      const fontSize =
+        stream.fontSize;
 
-      // Don't draw off-screen characters
-      if (y < -fontSize || y > matrixHeight + fontSize) {
-        continue;
-      }
 
-      const x = stream.x;
+      matrixCtx.font =
+        `${fontSize}px "Courier New", monospace`;
 
-      // ----------------------------------------
-      // Trail fade
-      // ----------------------------------------
 
-      const trailPosition =
-        1 - i / stream.length;
+      for (
+        let i = 0;
+        i < stream.length;
+        i++
+      ) {
 
-      let alpha =
-        stream.opacity *
-        Math.pow(trailPosition, 1.35);
+        const y =
+          stream.y -
+          i * fontSize;
 
-      // The leading character is brighter
-      if (i === 0) {
-        alpha *= stream.brightStream ? 1.8 : 1.45;
-      }
 
-      // ----------------------------------------
-      // Cursor proximity
-      // ----------------------------------------
+        if (
+          y < -fontSize ||
+          y > matrixHeight + fontSize
+        ) {
+          continue;
+        }
 
-      const dx = x - mouseX;
-      const dy = y - mouseY;
 
-      const distance =
-        Math.sqrt(dx * dx + dy * dy);
+        const x =
+          stream.x;
 
-      const proximity =
-        Math.max(
-          0,
-          1 - distance / cursorRadius
-        );
 
-      // Soft cursor glow
-      const cursorGlow =
-        Math.pow(proximity, 2.0);
+        // Trail fade
 
-      alpha +=
-        cursorGlow *
-        cursorIntensity *
-        trailPosition;
+        const trailPosition =
+          1 -
+          i / stream.length;
 
-      alpha = Math.min(alpha, 1);
 
-      // ----------------------------------------
-      // Character
-      // ----------------------------------------
+        let alpha =
+          stream.opacity *
+          Math.pow(
+            trailPosition,
+            1.35
+          );
 
-      const character =
-        matrixCharacters[
-          Math.floor(
-            Math.random() *
-            matrixCharacters.length
-          )
-        ];
 
-      matrixCtx.globalAlpha = alpha;
-      matrixCtx.fillStyle = stream.color;
+        // Bright leading character
 
-      // Cursor glow
-      if (cursorGlow > 0.08) {
+        if (i === 0) {
 
-        matrixCtx.shadowBlur =
-          5 + cursorGlow * 14;
+          alpha *=
+            stream.brightStream
+              ? 1.8
+              : 1.45;
+        }
 
-        matrixCtx.shadowColor =
+
+        // Cursor proximity
+
+        const dx =
+          x - mouseX;
+
+        const dy =
+          y - mouseY;
+
+        const distance =
+          Math.sqrt(
+            dx * dx +
+            dy * dy
+          );
+
+
+        const proximity =
+          Math.max(
+            0,
+            1 -
+              distance /
+                cursorRadius
+          );
+
+
+        const cursorGlow =
+          Math.pow(
+            proximity,
+            2
+          );
+
+
+        alpha +=
+          cursorGlow *
+          cursorIntensity *
+          trailPosition;
+
+
+        alpha =
+          Math.min(
+            alpha,
+            1
+          );
+
+
+        // Random character
+
+        const character =
+          matrixCharacters[
+            Math.floor(
+              Math.random() *
+              matrixCharacters.length
+            )
+          ];
+
+
+        matrixCtx.globalAlpha =
+          alpha;
+
+        matrixCtx.fillStyle =
           stream.color;
 
-      } else {
 
-        matrixCtx.shadowBlur = 0;
+        // Cursor glow
+
+        if (
+          cursorGlow > 0.08
+        ) {
+
+          matrixCtx.shadowBlur =
+            5 +
+            cursorGlow * 14;
+
+          matrixCtx.shadowColor =
+            stream.color;
+
+        } else {
+
+          matrixCtx.shadowBlur =
+            0;
+        }
+
+
+        matrixCtx.fillText(
+          character,
+          x,
+          y
+        );
       }
 
-      matrixCtx.fillText(
-        character,
-        x,
-        y
-      );
-    }
 
-    // ----------------------------------------
-    // Move stream downward
-    // ----------------------------------------
+      // Move stream
 
-    stream.y += stream.speed * 2.2;
+      stream.y +=
+        stream.speed * 2.2;
 
-    // ----------------------------------------
-    // Reset once the complete trail
-    // leaves the screen
-    // ----------------------------------------
 
-    if (
-      stream.y -
-      stream.length *
-      stream.fontSize >
-      matrixHeight
-    ) {
+      // Reset stream
 
-      stream.y =
-        -Math.random() *
-        matrixHeight *
-        0.35;
+      if (
+        stream.y -
+          stream.length *
+            stream.fontSize >
+        matrixHeight
+      ) {
 
-      stream.length =
-        Math.floor(
-          8 + Math.random() * 22
-        );
+        stream.y =
+          -Math.random() *
+          matrixHeight *
+          0.35;
 
-      stream.speed =
-        0.35 + Math.random() * 0.75;
 
-      stream.color =
-        matrixColors[
+        stream.length =
           Math.floor(
-            Math.random() *
-            matrixColors.length
-          )
-        ];
+            8 +
+            Math.random() * 22
+          );
 
-      stream.brightStream =
-        Math.random() < 0.12;
+
+        stream.speed =
+          0.35 +
+          Math.random() * 0.75;
+
+
+        stream.color =
+          matrixColors[
+            Math.floor(
+              Math.random() *
+              matrixColors.length
+            )
+          ];
+
+
+        stream.brightStream =
+          Math.random() < 0.12;
+      }
     }
-  });
+  );
+
 
   matrixCtx.globalAlpha = 1;
   matrixCtx.shadowBlur = 0;
 
-  requestAnimationFrame(drawMatrix);
+
+  requestAnimationFrame(
+    drawMatrix
+  );
 }
 
-
-// --------------------------------------------
-// Start Matrix
-// --------------------------------------------
 
 window.addEventListener(
   "resize",
@@ -320,27 +428,143 @@ drawMatrix();
 
 
 // ============================================
-// ASCII ART INSTALLATIONS
+// MAIN LANDING PAGE ASCII ART
+// ============================================
+//
+// Professional:
+// 9 — 5  <->  Neural Network
+//
+// Personal:
+// 5 — 9  <->  Heart
+//
+// The characters themselves form the artwork.
 // ============================================
 
-class ASCIIArt {
 
-  constructor(canvas, artworks) {
+// --------------------------------------------
+// Character palette for the large artwork
+// --------------------------------------------
+
+const artCharacters =
+  " .·:+*#%@";
+
+
+// --------------------------------------------
+// PROFESSIONAL ARTWORK
+// --------------------------------------------
+
+// Large 9 — 5 pixel-art mask
+
+const professionalNineFive = [
+
+  "    ██████       ██████    ",
+  "   ██    ██     ██          ",
+  "  ██      ██   ██           ",
+  "  ██      ██   ██           ",
+  "   ██    ██     ██████      ",
+  "    ██████           ██     ",
+  "         ██           ██    ",
+  "         ██           ██    ",
+  "  ██████████    ██████      ",
+  "                              ",
+  "       9       —       5      "
+];
+
+
+// Neural network
+
+const professionalNetwork = [
+
+  "             ●              ",
+  "            /|\\             ",
+  "           / | \\            ",
+  "          ●  |  ●           ",
+  "         / \\ | / \\          ",
+  "        /   \\|/   \\         ",
+  "       ●─────●─────●        ",
+  "        \\   /|\\   /         ",
+  "         \\ / | \\ /          ",
+  "          ●  |  ●           ",
+  "           \\ | /            ",
+  "            \\|/             ",
+  "             ●              ",
+  "                            ",
+  "        NEURAL NETWORK       "
+];
+
+
+// --------------------------------------------
+// PERSONAL ARTWORK
+// --------------------------------------------
+
+// Large 5 — 9 pixel-art mask
+
+const personalFiveNine = [
+
+  "  ██████       ██████       ",
+  " ██             ██   ██     ",
+  " ██             ██    ██    ",
+  " ██             ██    ██    ",
+  "  ██████         ██████     ",
+  "       ██       ██   ██     ",
+  "        ██      ██    ██    ",
+  "        ██      ██   ██     ",
+  "  ██████         ██████     ",
+  "                              ",
+  "       5       —       9      "
+];
+
+
+// Heart
+
+const personalHeart = [
+
+  "       ♥     ♥       ",
+  "     ♥♥♥♥   ♥♥♥♥     ",
+  "    ♥♥♥♥♥♥ ♥♥♥♥♥♥    ",
+  "   ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥   ",
+  "   ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥   ",
+  "    ♥♥♥♥♥♥♥♥♥♥♥♥♥    ",
+  "     ♥♥♥♥♥♥♥♥♥♥♥     ",
+  "      ♥♥♥♥♥♥♥♥♥      ",
+  "       ♥♥♥♥♥♥♥       ",
+  "        ♥♥♥♥♥        ",
+  "         ♥♥♥         ",
+  "          ♥          "
+];
+
+
+// ============================================
+// ASCII ART ENGINE
+// ============================================
+
+class LandingASCIIArt {
+
+  constructor(
+    canvas,
+    artworks
+  ) {
 
     this.canvas = canvas;
-    this.ctx = canvas.getContext("2d");
 
-    this.artworks = artworks;
+    this.ctx =
+      canvas.getContext("2d");
+
+    this.artworks =
+      artworks;
 
     this.currentArtwork = 0;
+
     this.nextArtwork = 1;
 
-    this.progress = 1;
+    this.lastTransition =
+      performance.now();
 
-    this.transitionDuration = 1100;
-    this.displayDuration = 3000;
+    this.holdDuration =
+      2800;
 
-    this.lastChange = performance.now();
+    this.transitionDuration =
+      1300;
 
     this.resize();
 
@@ -353,184 +577,378 @@ class ASCIIArt {
   }
 
 
+  // ------------------------------------------
+  // Resize canvas
+  // ------------------------------------------
+
   resize() {
 
     const rect =
       this.canvas.getBoundingClientRect();
 
+    const dpr =
+      window.devicePixelRatio || 1;
+
+
     this.canvas.width =
-      rect.width * window.devicePixelRatio;
+      rect.width * dpr;
 
     this.canvas.height =
-      rect.height * window.devicePixelRatio;
+      rect.height * dpr;
+
 
     this.ctx.setTransform(
-      window.devicePixelRatio,
+      dpr,
       0,
       0,
-      window.devicePixelRatio,
+      dpr,
       0,
       0
     );
   }
 
 
-  getArtworkPoints(artwork) {
+  // ------------------------------------------
+  // Normalize mask
+  // ------------------------------------------
 
-    const points = [];
+  normalizeArtwork(
+    artwork
+  ) {
+
+    const maxLength =
+      Math.max(
+        ...artwork.map(
+          row => row.length
+        )
+      );
+
+
+    return artwork.map(
+      row =>
+        row.padEnd(
+          maxLength,
+          " "
+        )
+    );
+  }
+
+
+  // ------------------------------------------
+  // Draw one artwork
+  // ------------------------------------------
+
+  drawArtwork(
+    artwork,
+    opacity,
+    transitionAmount = 0
+  ) {
+
+    artwork =
+      this.normalizeArtwork(
+        artwork
+      );
+
+
+    const rect =
+      this.canvas.getBoundingClientRect();
+
+
+    const rows =
+      artwork.length;
+
+    const cols =
+      artwork[0].length;
+
+
+    // Fit artwork nicely inside card
+
+    const horizontalPadding =
+      rect.width * 0.08;
+
+    const verticalPadding =
+      rect.height * 0.08;
+
+
+    const availableWidth =
+      rect.width -
+      horizontalPadding * 2;
+
+    const availableHeight =
+      rect.height -
+      verticalPadding * 2;
+
+
+    const cellWidth =
+      availableWidth /
+      cols;
+
+    const cellHeight =
+      availableHeight /
+      rows;
+
+
+    const cellSize =
+      Math.min(
+        cellWidth,
+        cellHeight
+      );
+
+
+    const artworkWidth =
+      cellSize * cols;
+
+    const artworkHeight =
+      cellSize * rows;
+
+
+    const startX =
+      (rect.width -
+        artworkWidth) /
+      2;
+
+    const startY =
+      (rect.height -
+        artworkHeight) /
+      2;
+
+
+    // Make characters large
+
+    this.ctx.font =
+      `${Math.max(
+        12,
+        cellSize * 0.9
+      )}px "Courier New", monospace`;
+
+
+    this.ctx.textAlign =
+      "center";
+
+    this.ctx.textBaseline =
+      "middle";
+
+
+    // Draw each pixel/character
 
     for (
       let row = 0;
-      row < artwork.length;
+      row < rows;
       row++
     ) {
 
       for (
         let col = 0;
-        col < artwork[row].length;
+        col < cols;
         col++
       ) {
 
+        const pixel =
+          artwork[row][col];
+
+
         if (
-          artwork[row][col] !== " "
+          pixel === " "
+        ) {
+          continue;
+        }
+
+
+        // Slight randomness makes
+        // the installation feel alive
+
+        const character =
+          artCharacters[
+            Math.floor(
+              Math.random() *
+              artCharacters.length
+            )
+          ];
+
+
+        const x =
+          startX +
+          col * cellSize +
+          cellSize / 2;
+
+
+        const y =
+          startY +
+          row * cellSize +
+          cellSize / 2;
+
+
+        // Small breathing/flicker effect
+
+        const flicker =
+          0.75 +
+          Math.random() *
+          0.25;
+
+
+        this.ctx.globalAlpha =
+          opacity *
+          flicker;
+
+
+        this.ctx.fillStyle =
+          "#F2F7FF";
+
+
+        // Slight glow during transition
+
+        if (
+          transitionAmount > 0.15
         ) {
 
-          points.push({
-            x: col,
-            y: row
-          });
+          this.ctx.shadowBlur =
+            4 +
+            transitionAmount * 8;
+
+          this.ctx.shadowColor =
+            "#C7B5FF";
+
+        } else {
+
+          this.ctx.shadowBlur =
+            0;
         }
+
+
+        this.ctx.fillText(
+          character,
+          x,
+          y
+        );
       }
     }
-
-    return points;
   }
 
 
-  drawArtwork(artwork, opacity) {
-
-    const rect =
-      this.canvas.getBoundingClientRect();
-
-    const points =
-      this.getArtworkPoints(artwork);
-
-    if (!points.length) return;
-
-    const rows = artwork.length;
-    const cols = artwork[0].length;
-
-    const cellWidth =
-      rect.width / (cols + 2);
-
-    const cellHeight =
-      rect.height / (rows + 2);
-
-    this.ctx.font =
-      `${Math.min(cellWidth, cellHeight) * 0.9}px monospace`;
-
-    this.ctx.textAlign = "center";
-    this.ctx.textBaseline = "middle";
-
-    points.forEach((point) => {
-
-      const x =
-        cellWidth * (point.x + 1.5);
-
-      const y =
-        cellHeight * (point.y + 1.5);
-
-      const characters =
-        ["·", ":", "+", "*", "░", "▒", "█"];
-
-      const character =
-        characters[
-          Math.floor(
-            Math.random() *
-            characters.length
-          )
-        ];
-
-      this.ctx.globalAlpha =
-        opacity *
-        (0.55 + Math.random() * 0.45);
-
-      this.ctx.fillStyle =
-        "#D8F5FF";
-
-      this.ctx.fillText(
-        character,
-        x,
-        y
-      );
-    });
-  }
-
+  // ------------------------------------------
+  // Animation
+  // ------------------------------------------
 
   animate() {
 
     const now =
       performance.now();
 
+
     const elapsed =
-      now - this.lastChange;
+      now -
+      this.lastTransition;
+
+
+    const rect =
+      this.canvas.getBoundingClientRect();
+
 
     this.ctx.clearRect(
       0,
       0,
-      this.canvas.width,
-      this.canvas.height
+      rect.width,
+      rect.height
     );
 
+
+    // ----------------------------------------
+    // HOLD current artwork
+    // ----------------------------------------
+
     if (
-      elapsed >
-      this.displayDuration
+      elapsed <
+      this.holdDuration
     ) {
 
-      this.progress =
+      this.drawArtwork(
+        this.artworks[
+          this.currentArtwork
+        ],
+        1
+      );
+
+    }
+
+    // ----------------------------------------
+    // TRANSITION
+    // ----------------------------------------
+
+    else {
+
+      const transitionProgress =
         Math.min(
           1,
-          (elapsed - this.displayDuration) /
+          (
+            elapsed -
+            this.holdDuration
+          ) /
           this.transitionDuration
         );
 
-      const fade =
-        Math.sin(
-          this.progress * Math.PI
+
+      // Smooth easing
+
+      const eased =
+        transitionProgress *
+        transitionProgress *
+        (
+          3 -
+          2 *
+          transitionProgress
         );
 
-      this.drawArtwork(
-        this.artworks[this.currentArtwork],
-        1 - fade
-      );
+
+      // Current dissolves
 
       this.drawArtwork(
-        this.artworks[this.nextArtwork],
-        fade
+        this.artworks[
+          this.currentArtwork
+        ],
+        1 - eased,
+        eased
       );
 
-      if (this.progress >= 1) {
+
+      // Next emerges
+
+      this.drawArtwork(
+        this.artworks[
+          this.nextArtwork
+        ],
+        eased,
+        eased
+      );
+
+
+      // Start next cycle
+
+      if (
+        transitionProgress >= 1
+      ) {
 
         this.currentArtwork =
           this.nextArtwork;
 
+
         this.nextArtwork =
-          (this.nextArtwork + 1) %
+          (
+            this.nextArtwork +
+            1
+          ) %
           this.artworks.length;
 
-        this.lastChange = now;
-        this.progress = 0;
+
+        this.lastTransition =
+          now;
       }
-
-    } else {
-
-      this.drawArtwork(
-        this.artworks[this.currentArtwork],
-        1
-      );
     }
 
+
     this.ctx.globalAlpha = 1;
+
+    this.ctx.shadowBlur = 0;
+
 
     requestAnimationFrame(
       () => this.animate()
@@ -540,115 +958,69 @@ class ASCIIArt {
 
 
 // ============================================
-// Artwork masks
+// START PROFESSIONAL ART
 // ============================================
 
-const professionalArt = [
-
-  [
-    "   █████   ",
-    "  ██   ██  ",
-    " ██     ██ ",
-    " ██     ██ ",
-    " ██     ██ ",
-    " ██     ██ ",
-    "  ██   ██  ",
-    "   █████   "
-  ],
-
-  [
-    "    ████████    ",
-    "  ██        ██  ",
-    " ██  ▄▄▄▄▄   ██ ",
-    " ██  █████   ██ ",
-    " ██          ██ ",
-    "  ██        ██  ",
-    "    ████████    "
-  ],
-
-  [
-    "       ●       ",
-    "      /|\\      ",
-    "   ●───●───●   ",
-    "   │   │   │   ",
-    "   ●───●───●   ",
-    "      /|\\      ",
-    "       ●       "
-  ],
-
-  [
-    "  ┌──────────┐ ",
-    "  │ $ npm run│ ",
-    "  │ > build  │ ",
-    "  │ > deploy │ ",
-    "  └──────────┘ "
-  ]
-];
+const professionalCanvas =
+  document.getElementById(
+    "professionalArt"
+  );
 
 
-const personalArt = [
+if (professionalCanvas) {
 
-  [
-    "   █████   ",
-    "  ██   ██  ",
-    " ██     ██ ",
-    " ██     ██ ",
-    " ██     ██ ",
-    " ██     ██ ",
-    "  ██   ██  ",
-    "   █████   "
-  ],
-
-  [
-    "    ████    ",
-    "   ██  ██   ",
-    "  ██    ██  ",
-    " ██      ██ ",
-    " ██      ██ ",
-    "  ██    ██  ",
-    "   ██████   "
-  ],
-
-  [
-    "      ✈      ",
-    "   ───┼───   ",
-    "      │      ",
-    "   ───┼───   ",
-    "      │      "
-  ],
-
-  [
-    "   ┌──────┐  ",
-    "   │ ●  ● │  ",
-    "   │  ◉   │  ",
-    "   │      │  ",
-    "   └──────┘  "
-  ]
-];
+  new LandingASCIIArt(
+    professionalCanvas,
+    [
+      professionalNineFive,
+      professionalNetwork
+    ]
+  );
+}
 
 
 // ============================================
-// Start ASCII installations
+// START PERSONAL ART
 // ============================================
 
-new ASCIIArt(
-  document.getElementById("professionalArt"),
-  professionalArt
-);
+const personalCanvas =
+  document.getElementById(
+    "personalArt"
+  );
 
-new ASCIIArt(
-  document.getElementById("personalArt"),
-  personalArt
-);
+
+if (personalCanvas) {
+
+  new LandingASCIIArt(
+    personalCanvas,
+    [
+      personalFiveNine,
+      personalHeart
+    ]
+  );
+}
 
 
 // ============================================
-// Card tilt
+// CARD INTERACTION
+// ============================================
+//
+// Makes the two cards feel like selectable
+// game/world portals.
 // ============================================
 
-document
-  .querySelectorAll(".world-card")
-  .forEach((card) => {
+const worldCards =
+  document.querySelectorAll(
+    ".world-card"
+  );
+
+
+worldCards.forEach(
+  (card) => {
+
+    // ----------------------------------------
+    // Mouse movement / tilt
+    // ----------------------------------------
 
     card.addEventListener(
       "mousemove",
@@ -657,32 +1029,78 @@ document
         const rect =
           card.getBoundingClientRect();
 
+
         const x =
-          event.clientX - rect.left;
+          event.clientX -
+          rect.left;
+
 
         const y =
-          event.clientY - rect.top;
+          event.clientY -
+          rect.top;
+
 
         const centerX =
           rect.width / 2;
 
+
         const centerY =
           rect.height / 2;
 
+
         const rotateX =
-          ((y - centerY) / centerY) * -2;
+          (
+            (y - centerY) /
+            centerY
+          ) * -2;
+
 
         const rotateY =
-          ((x - centerX) / centerX) * 2;
+          (
+            (x - centerX) /
+            centerX
+          ) * 2;
+
 
         card.style.transform =
-          `perspective(900px)
+          `perspective(1000px)
            rotateX(${rotateX}deg)
            rotateY(${rotateY}deg)
-           translateY(-3px)`;
+           translateY(-6px)`;
       }
     );
 
+
+    // ----------------------------------------
+    // Hover
+    // ----------------------------------------
+
+    card.addEventListener(
+      "mouseenter",
+      () => {
+
+        worldCards.forEach(
+          (otherCard) => {
+
+            if (
+              otherCard !== card
+            ) {
+
+              otherCard.style.opacity =
+                "0.62";
+
+              otherCard.style.filter =
+                "brightness(0.75)";
+            }
+          }
+        );
+      }
+    );
+
+
+    // ----------------------------------------
+    // Leave
+    // ----------------------------------------
 
     card.addEventListener(
       "mouseleave",
@@ -690,6 +1108,98 @@ document
 
         card.style.transform =
           "";
+
+        worldCards.forEach(
+          (otherCard) => {
+
+            otherCard.style.opacity =
+              "";
+
+            otherCard.style.filter =
+              "";
+          }
+        );
       }
     );
-  });
+  }
+);
+
+
+// ============================================
+// KEYBOARD SELECTION
+// ============================================
+//
+// Optional game-like interaction:
+//
+// ← / → selects a world
+// Enter enters the selected world
+// ============================================
+
+let selectedCardIndex = 0;
+
+
+function updateSelectedCard() {
+
+  worldCards.forEach(
+    (card, index) => {
+
+      if (
+        index === selectedCardIndex
+      ) {
+
+        card.style.transform =
+          "translateY(-6px)";
+
+        card.style.filter =
+          "brightness(1.12)";
+      }
+    }
+  );
+}
+
+
+if (worldCards.length > 0) {
+
+  window.addEventListener(
+    "keydown",
+    (event) => {
+
+      if (
+        event.key === "ArrowRight"
+      ) {
+
+        selectedCardIndex =
+          Math.min(
+            selectedCardIndex + 1,
+            worldCards.length - 1
+          );
+
+        updateSelectedCard();
+      }
+
+
+      if (
+        event.key === "ArrowLeft"
+      ) {
+
+        selectedCardIndex =
+          Math.max(
+            selectedCardIndex - 1,
+            0
+          );
+
+        updateSelectedCard();
+      }
+
+
+      if (
+        event.key === "Enter"
+      ) {
+
+        worldCards[
+          selectedCardIndex
+        ].click();
+      }
+    }
+  );
+}
