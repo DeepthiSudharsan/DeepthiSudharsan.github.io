@@ -103,8 +103,10 @@
       // Use the same high-resolution approach as the successful 9—5 artwork:
       // draw a clean typographic mark or silhouette first, then reduce it into
       // the ASCII grid.
-      if (item.artText) {
-        this.drawTextMask(item.artText);
+      if (item.template) {
+        this.drawPersonalTemplate(item.template);
+      } else if (item.glyph) {
+        this.drawGlyphMask(item.glyph);
       } else {
         this.drawShape(item.shape);
       }
@@ -151,6 +153,93 @@
       }
 
       ctx.fillText(text, 360, 180 + fontSize * 0.03);
+    }
+
+    drawGlyphMask(glyph) {
+      const ctx = this.maskCtx;
+      ctx.fillStyle = "#fff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      let fontSize = 250;
+      ctx.font = `${fontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+
+      while (ctx.measureText(glyph).width > 560) {
+        fontSize -= 5;
+        ctx.font = `${fontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+      }
+
+      ctx.fillText(glyph, 360, 180);
+    }
+
+    drawPersonalTemplate(type) {
+      const templates = {
+        travel: [
+          "                 ##                 ",
+          "                 ##                 ",
+          "                ####                ",
+          "                ####                ",
+          "####################                ",
+          "###############################     ",
+          "       ###########################  ",
+          "                 ####               ",
+          "                 ####               ",
+          "                ######              ",
+          "               ########             "
+        ],
+        books: [
+          "     ################    ################     ",
+          "   ####################  ####################   ",
+          "  #####################  #####################  ",
+          " #######################  ####################### ",
+          "########################  ########################",
+          "########################  ########################",
+          "########################  ########################",
+          " #######################  ####################### ",
+          "  #####################  #####################  ",
+          "   ####################  ####################   ",
+          "     ################    ################     "
+        ],
+        community: [
+          "       ######        ######        ######       ",
+          "      ########      ########      ########      ",
+          "      ########      ########      ########      ",
+          "       ######        ######        ######       ",
+          "                                             ",
+          "    ##########      ##########      ##########  ",
+          "  ##############  ##############  ##############",
+          " ###############  ###############  ###############",
+          "  ##############  ##############  ##############",
+          "    ##########      ##########      ##########  "
+        ],
+        hobbies: [
+          "          ##################          ",
+          "      ##########################      ",
+          "    ##############################    ",
+          "  ###########      ##################  ",
+          " ##########     ######     ########## ",
+          "##########     ########     ##########",
+          "##########     ##########    #########",
+          " ##########      ######     ########  ",
+          "  ##################################  ",
+          "    ##############################    ",
+          "       ########################       "
+        ]
+      };
+
+      const template = templates[type] || templates.hobbies;
+      const width = Math.max(...template.map((row) => row.length));
+      const cellSize = Math.min(720 / (width + 2), 360 / (template.length + 2));
+      const startX = (720 - width * cellSize) / 2;
+      const startY = (360 - template.length * cellSize) / 2;
+
+      template.forEach((row, rowIndex) => {
+        [...row].forEach((character, columnIndex) => {
+          if (character !== " ") {
+            this.maskCtx.fillRect(startX + columnIndex * cellSize, startY + rowIndex * cellSize, cellSize + 1, cellSize + 1);
+          }
+        });
+      });
     }
 
     drawAsciiShape(shape) {
@@ -307,12 +396,23 @@
         fill ? ctx.fill() : ctx.stroke();
       };
 
+      const polygon = (points, fill = false) => {
+        ctx.beginPath();
+        points.forEach(([x, y], index) => {
+          if (index === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        fill ? ctx.fill() : ctx.stroke();
+      };
+
       switch (shape) {
         case "package":
-          ctx.strokeRect(220, 96, 280, 190);
-          line(220, 96, 360, 156);
-          line(500, 96, 360, 156);
-          line(360, 156, 360, 286);
+          // A three-dimensional product box rather than a flat rectangle.
+          polygon([[360, 58], [510, 116], [360, 178], [210, 116]]);
+          polygon([[210, 116], [360, 178], [360, 314], [210, 250]]);
+          polygon([[360, 178], [510, 116], [510, 250], [360, 314]]);
+          line(360, 178, 360, 314);
           break;
         case "research":
           circle(312, 148, 96);
@@ -329,69 +429,77 @@
           ctx.stroke();
           break;
         case "mentorship":
-          circle(292, 120, 48, true);
-          circle(428, 120, 48, true);
+          // Two people, a shared baseline, and a visible exchange between them.
+          circle(278, 106, 43, true);
+          circle(442, 106, 43, true);
           ctx.beginPath();
-          ctx.arc(292, 286, 104, Math.PI, Math.PI * 2);
-          ctx.arc(428, 286, 104, Math.PI, Math.PI * 2);
+          ctx.arc(278, 280, 108, Math.PI, Math.PI * 2);
+          ctx.arc(442, 280, 108, Math.PI, Math.PI * 2);
           ctx.stroke();
-          line(292, 168, 292, 226);
-          line(428, 168, 428, 226);
+          line(326, 184, 394, 184);
+          line(380, 170, 394, 184);
+          line(380, 198, 394, 184);
           break;
         case "award":
+          // Trophy cup, handles, stem, and weighted base.
           ctx.beginPath();
-          ctx.moveTo(270, 94);
-          ctx.lineTo(450, 94);
-          ctx.lineTo(426, 204);
-          ctx.quadraticCurveTo(360, 270, 294, 204);
+          ctx.moveTo(292, 76);
+          ctx.lineTo(428, 76);
+          ctx.lineTo(414, 180);
+          ctx.quadraticCurveTo(360, 244, 306, 180);
           ctx.closePath();
           ctx.stroke();
-          line(360, 270, 360, 312);
-          ctx.fillRect(278, 312, 164, 24);
+          ctx.beginPath();
+          ctx.arc(285, 126, 45, Math.PI / 2, Math.PI * 1.5);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(435, 126, 45, -Math.PI / 2, Math.PI / 2);
+          ctx.stroke();
+          line(360, 244, 360, 304);
+          ctx.fillRect(276, 304, 168, 28);
           break;
         case "travel":
-          ctx.beginPath();
-          ctx.moveTo(180, 208);
-          ctx.lineTo(540, 150);
-          ctx.lineTo(400, 210);
-          ctx.lineTo(540, 270);
-          ctx.lineTo(180, 208);
-          ctx.closePath();
-          ctx.stroke();
-          line(306, 188, 270, 76);
-          line(306, 188, 270, 340);
+          // A bold filled airplane reads at ASCII resolution much better.
+          polygon([[164, 198], [316, 182], [286, 72], [316, 82], [376, 178], [550, 154], [576, 174], [402, 216], [470, 294], [432, 286], [354, 228], [238, 258], [260, 218]], true);
           break;
         case "books":
-          ctx.strokeRect(196, 214, 328, 74);
-          ctx.strokeRect(224, 136, 300, 74);
-          ctx.strokeRect(196, 58, 328, 74);
-          line(244, 96, 470, 96);
-          line(270, 174, 470, 174);
-          line(242, 252, 470, 252);
+          // Open book with two clear pages and a central spine.
+          polygon([[360, 94], [220, 62], [178, 278], [360, 316], [542, 278], [500, 62]], false);
+          line(360, 94, 360, 316);
+          line(214, 126, 330, 150);
+          line(202, 176, 330, 198);
+          line(390, 150, 506, 126);
+          line(390, 198, 518, 176);
           break;
         case "community":
-          circle(360, 92, 44, true);
-          circle(232, 194, 40, true);
-          circle(488, 194, 40, true);
-          circle(360, 286, 42, true);
-          line(330, 124, 258, 166);
-          line(390, 124, 462, 166);
-          line(266, 224, 330, 266);
-          line(454, 224, 390, 266);
+          // A central person supported by two connected people.
+          circle(360, 82, 42, true);
+          circle(232, 154, 37, true);
+          circle(488, 154, 37, true);
+          ctx.beginPath();
+          ctx.arc(360, 276, 104, Math.PI, Math.PI * 2);
+          ctx.arc(232, 294, 82, Math.PI, Math.PI * 2);
+          ctx.arc(488, 294, 82, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          line(320, 112, 264, 138);
+          line(400, 112, 456, 138);
           break;
         case "hobbies":
         default:
+          // A palette gives hobbies a warmer, more creative signal than a star.
           ctx.beginPath();
-          for (let point = 0; point < 16; point++) {
-            const radius = point % 2 === 0 ? 132 : 56;
-            const angle = -Math.PI / 2 + point * Math.PI / 8;
-            const x = 360 + Math.cos(angle) * radius;
-            const y = 190 + Math.sin(angle) * radius;
-            point === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-          }
+          ctx.moveTo(220, 186);
+          ctx.quadraticCurveTo(220, 76, 360, 66);
+          ctx.quadraticCurveTo(510, 70, 520, 194);
+          ctx.quadraticCurveTo(514, 252, 454, 246);
+          ctx.arc(412, 210, 29, 0, Math.PI * 2, true);
+          ctx.quadraticCurveTo(360, 324, 282, 270);
+          ctx.quadraticCurveTo(220, 236, 220, 186);
           ctx.closePath();
           ctx.stroke();
-          circle(360, 190, 28);
+          circle(292, 146, 14, true);
+          circle(346, 116, 14, true);
+          circle(402, 132, 14, true);
           break;
       }
     }
@@ -441,13 +549,19 @@
     if (copy) copy.textContent = item.label;
     if (description) description.textContent = item.description;
 
+    const collagePositions = [
+      [13, 18],
+      [38, 9],
+      [68, 12],
+      [87, 35],
+      [15, 75]
+    ];
+
     document.querySelectorAll(".halo-image").forEach((image, imageIndex) => {
       const itemIndex = (index + imageIndex - 2 + config.items.length) % config.items.length;
       const source = config.items[itemIndex];
       const gallery = source.gallery || [source.image];
-      const angle = -Math.PI / 2 + imageIndex * (Math.PI * 2 / document.querySelectorAll(".halo-image").length) + orbitRotation;
-      const orbitBounds = document.querySelector(".world-stage")?.getBoundingClientRect();
-      const radius = Math.min(orbitBounds?.width || 700, orbitBounds?.height || 680) * 0.39;
+      const [left, top] = collagePositions[imageIndex % collagePositions.length];
       const imageSource = `${root}/${gallery[imageIndex % gallery.length]}`;
       if (image.dataset.source !== imageSource) {
         image.src = imageSource;
@@ -455,20 +569,10 @@
       }
       image.alt = source.label;
       image.classList.toggle("is-current", itemIndex === index);
-      image.style.left = `calc(50% + ${Math.cos(angle) * radius}px)`;
-      // Lift the orbit slightly so its lower arc stays clear of the label panel.
-      image.style.top = `calc(43% + ${Math.sin(angle) * radius}px)`;
+      image.style.left = `${left}%`;
+      image.style.top = `${top}%`;
+      image.style.animationDelay = `${imageIndex * -1.7}s`;
     });
-  }
-
-  let orbitRotation = 0;
-  let lastOrbitTime = 0;
-
-  function animateOrbit(time) {
-    if (lastOrbitTime) orbitRotation += (time - lastOrbitTime) * 0.00018;
-    lastOrbitTime = time;
-    if (config.items.length) renderWorld(ascii?.index || 0);
-    requestAnimationFrame(animateOrbit);
   }
 
   function setupControls(ascii) {
@@ -519,7 +623,6 @@
   const ascii = stage ? new AsciiStage(stage, config.items) : null;
   window.renderWorld = renderWorld;
   renderWorld(0);
-  requestAnimationFrame(animateOrbit);
   if (ascii) setupControls(ascii);
   setupAboutPreview();
 }());

@@ -4,7 +4,7 @@ An interactive portfolio for Deepthi Sudharsan, an applied AI engineer working a
 
 The site is designed as a two-world experience:
 
-- **AI 9—5 / Professional** — product, research, podcast and talks, mentorship, and awards.
+- **9—5 / Professional** — product, research, podcast and talks, mentorship, and awards.
 - **5—9 / Personal** — travel, books, communities, and hobbies.
 
 Both worlds use a translucent pastel Matrix rain background, dynamic ASCII typography, orbiting gallery imagery, category navigation, hover previews, and contact sections.
@@ -83,4 +83,4 @@ GitHub Pages may also take a few minutes to publish changes after a push.
 
 ---
 
-Built with ❤️ and Codex.
+Built with ❤️ and Codex (5.6 Luna)

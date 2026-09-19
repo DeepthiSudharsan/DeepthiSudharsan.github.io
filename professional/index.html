@@ -31,15 +31,17 @@
           <img class="halo-image" alt="">
           <img class="halo-image" alt="">
         </div>
-        <canvas id="asciiStage" aria-label="Select a professional category"></canvas>
+        <div class="ascii-nav">
+          <button class="stage-arrow" type="button" data-previous aria-label="Previous category">‹</button>
+          <canvas id="asciiStage" aria-label="Select a professional category"></canvas>
+          <button class="stage-arrow" type="button" data-next aria-label="Next category">›</button>
+        </div>
         <div class="stage-copy">
           <div class="stage-category">PRODUCT</div>
           <p class="stage-description">Things I have built, shaped and shipped.</p>
         </div>
-        <div class="stage-controls">
-          <button class="stage-button" type="button" data-previous aria-label="Previous category">‹</button>
-          <button class="stage-button" type="button" data-lock>🔓 AUTO</button>
-          <button class="stage-button" type="button" data-next aria-label="Next category">›</button>
+        <div class="stage-lock-row">
+          <button class="stage-button stage-lock" type="button" data-lock aria-label="Lock category rotation">🔓 AUTO</button>
         </div>
       </section>
 
@@ -69,11 +71,11 @@
   </div>
 
   <script>window.WORLD_CONFIG = { items: [
-    { label: "PRODUCT", artText: "MAKE", description: "Things I have built, shaped and shipped.", gallery: ["assets/gallery/gallery_image_0.jpeg", "assets/gallery/gallery_image_1.png", "assets/gallery/gallery_image_2.jpeg", "assets/gallery/gallery_image_3.jpg", "assets/gallery/gallery_image_4.jpeg"], page: "professional/build.html" },
+    { label: "PRODUCT", shape: "package", description: "Things I have built, shaped and shipped.", gallery: ["assets/gallery/gallery_image_0.jpeg", "assets/gallery/gallery_image_1.png", "assets/gallery/gallery_image_2.jpeg", "assets/gallery/gallery_image_3.jpg", "assets/gallery/gallery_image_4.jpeg"], page: "professional/build.html" },
     { label: "RESEARCH", shape: "research", description: "Questions, papers and experiments.", gallery: ["assets/gallery/gallery_image_5.jpeg", "assets/gallery/gallery_image_6.jpeg", "assets/gallery/gallery_image_7.png", "assets/gallery/gallery_image_8.jpeg", "assets/gallery/gallery_image_9.jpeg"], page: "professional/research.html" },
     { label: "PODCAST", shape: "podcast", description: "Conversations, talks and ideas worth sharing.", gallery: ["assets/gallery/gallery_image_10.jpeg", "assets/gallery/gallery_image_11.jpeg", "assets/gallery/gallery_image_12.jpeg", "assets/gallery/gallery_image_13.jpeg", "assets/gallery/gallery_image_14.png"], page: "professional/speak.html" },
-    { label: "MENTORSHIP", artText: "GUIDE", description: "Teaching, mentoring and learning in public.", gallery: ["assets/gallery/gallery_image_15.png", "assets/gallery/gallery_image_16.jpeg", "assets/gallery/gallery_image_17.jpeg", "assets/gallery/gallery_image_18.jpeg", "assets/gallery/gallery_image_19.jpeg"], page: "professional/mentor.html" },
-    { label: "AWARDS", artText: "WIN", description: "Milestones and recognitions along the way.", gallery: ["assets/gallery/gallery_image_20.png", "assets/gallery/gallery_image_21.jpeg", "assets/gallery/gallery_image_22.jpeg", "assets/gallery/gallery_image_23.jpeg", "assets/gallery/gallery_image_24.jpeg"], page: "professional/awards.html" }
+    { label: "MENTORSHIP", shape: "mentorship", description: "Teaching, mentoring and learning in public.", gallery: ["assets/gallery/gallery_image_15.png", "assets/gallery/gallery_image_16.jpeg", "assets/gallery/gallery_image_17.jpeg", "assets/gallery/gallery_image_18.jpeg", "assets/gallery/gallery_image_19.jpeg"], page: "professional/mentor.html" },
+    { label: "AWARDS", shape: "award", description: "Milestones and recognitions along the way.", gallery: ["assets/gallery/gallery_image_20.png", "assets/gallery/gallery_image_21.jpeg", "assets/gallery/gallery_image_22.jpeg", "assets/gallery/gallery_image_23.jpeg", "assets/gallery/gallery_image_24.jpeg"], page: "professional/awards.html" }
   ] };</script>
   <script src="../js/world.js"></script>
 </body>
