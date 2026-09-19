@@ -791,6 +791,15 @@
             link.textContent = paper.linkLabel || "READ PAPER ↗";
             body.append(link);
           }
+          if (paper.poster) {
+            const poster = document.createElement("a");
+            poster.href = `${root}/${paper.poster}`;
+            poster.target = "_blank";
+            poster.rel = "noreferrer";
+            poster.textContent = "POSTER ↗";
+            poster.className = "research-poster-link";
+            body.append(poster);
+          }
           card.append(image, body);
           papers.appendChild(card);
         });

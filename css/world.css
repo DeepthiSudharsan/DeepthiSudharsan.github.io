@@ -243,6 +243,7 @@ body.world-page {
 .research-paper span, .research-entry span { display: block; margin-top: 7px; color: var(--world-muted); font-size: 0.72rem; line-height: 1.45; }
 .research-paper .research-authors { color: rgba(222,230,250,0.78); }
 .research-paper a { display: inline-block; margin-top: 8px; color: var(--world-accent); font: 0.62rem "Courier New", monospace; text-decoration: none; letter-spacing: 0.08em; }
+.research-paper .research-poster-link { margin-left: 12px; color: var(--world-accent-strong); }
 .research-entry { padding: 15px 0; border-bottom: 1px solid rgba(215,225,255,0.11); }
 .research-entry:last-child { border-bottom: 0; }
 .research-talk { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: start; }
