@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deepthi Sudharsan — professional work in AI, research, products and mentorship.">
+  <title>Professional / Deepthi Sudharsan</title>
+  <link rel="stylesheet" href="../css/world.css">
+</head>
+<body class="world-page" data-world="professional" data-root="..">
+  <canvas id="worldMatrix" aria-hidden="true"></canvas>
+  <div class="world-shell">
+    <nav class="world-nav" aria-label="Primary navigation">
+      <a href="../index.html">← CHOOSE WORLD</a>
+      <span class="world-name">AI 9—5 / PROFESSIONAL</span>
+      <a href="#contact">CONTACT ↓</a>
+    </nav>
+
+    <main>
+      <header class="world-hero">
+        <div class="world-kicker">WORLD 01 · WORK IN PROGRESS</div>
+        <h1>Ideas made useful.</h1>
+        <p class="lede">A working map of my experiments across artificial intelligence, research, products, conversations and the people I learn with.</p>
+      </header>
+
+      <section class="world-stage" aria-label="Professional work navigator">
+        <div class="halo-carousel" aria-hidden="true">
+          <img class="halo-image" alt="">
+          <img class="halo-image" alt="">
+          <img class="halo-image" alt="">
+          <img class="halo-image" alt="">
+          <img class="halo-image" alt="">
+        </div>
+        <canvas id="asciiStage" aria-label="Select a professional category"></canvas>
+        <div class="stage-copy">
+          <div class="stage-category">PRODUCT</div>
+          <p class="stage-description">Things I have built, shaped and shipped.</p>
+        </div>
+        <div class="stage-controls">
+          <button class="stage-button" type="button" data-previous aria-label="Previous category">‹</button>
+          <button class="stage-button" type="button" data-lock>🔓 AUTO</button>
+          <button class="stage-button" type="button" data-next aria-label="Next category">›</button>
+        </div>
+      </section>
+
+      <section class="world-section" id="about">
+        <div class="section-label">ABOUT THIS WORLD</div>
+        <h2>The professional side of the story.</h2>
+        <p class="about-copy">I work at the intersection of <a class="about-link" href="build.html" data-image="assets/home-page-cards/product.png" data-preview="Product thinking, prototypes and useful tools.">AI products</a>, <a class="about-link" href="research.html" data-image="assets/home-page-cards/papers.png" data-preview="Research questions, papers and experiments.">research</a> and communication. I also make room for <a class="about-link" href="mentor.html" data-image="assets/home-page-cards/mentorship.png" data-preview="Mentoring, teaching and learning in public.">mentorship</a>, <a class="about-link" href="speak.html" data-image="assets/home-page-cards/podcast.png" data-preview="Conversations, talks and ideas worth sharing.">conversations</a> and the occasional <a class="about-link" href="awards.html" data-image="assets/home-page-cards/awards.png" data-preview="Milestones and recognitions along the way.">milestone</a>.</p>
+      </section>
+
+      <section class="world-section contact-layout" id="contact">
+        <div>
+          <div class="section-label">OPEN CHANNEL</div>
+          <h2>Want to build something thoughtful?</h2>
+          <p class="contact-copy">This is a placeholder contact form while I connect the final inbox. Leave a note and the interface will be ready for that next step.</p>
+          <div class="contact-links"><a href="mailto:hello@example.com">EMAIL ↗</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div>
+        </div>
+        <form class="contact-form">
+          <label>NAME<input name="name" autocomplete="name" required></label>
+          <label>EMAIL<input type="email" name="email" autocomplete="email" required></label>
+          <label>MESSAGE<textarea name="message" required></textarea></label>
+          <button class="world-submit" type="submit">SEND TRANSMISSION →</button>
+          <div class="form-status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+    <footer class="world-footer">DEEPTHI SUDHARSAN · AI 9—5</footer>
+  </div>
+
+  <script>window.WORLD_CONFIG = { items: [
+    { label: "PRODUCT", art: "▣", description: "Things I have built, shaped and shipped.", image: "assets/home-page-cards/product.png", page: "professional/build.html" },
+    { label: "RESEARCH", art: "⌕", description: "Questions, papers and experiments.", image: "assets/home-page-cards/papers.png", page: "professional/research.html" },
+    { label: "PODCAST", art: "◉", description: "Conversations, talks and ideas worth sharing.", image: "assets/home-page-cards/podcast.png", page: "professional/speak.html" },
+    { label: "MENTORSHIP", art: "✦", description: "Teaching, mentoring and learning in public.", image: "assets/home-page-cards/mentorship.png", page: "professional/mentor.html" },
+    { label: "AWARDS", art: "✧", description: "Milestones and recognitions along the way.", image: "assets/home-page-cards/awards.png", page: "professional/awards.html" }
+  ] };</script>
+  <script src="../js/world.js"></script>
+</body>
+</html>

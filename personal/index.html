@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deepthi Sudharsan — books, travel, communities and everything beyond work.">
+  <title>Personal / Deepthi Sudharsan</title>
+  <link rel="stylesheet" href="../css/world.css">
+</head>
+<body class="world-page" data-world="personal" data-root="..">
+  <canvas id="worldMatrix" aria-hidden="true"></canvas>
+  <div class="world-shell">
+    <nav class="world-nav" aria-label="Primary navigation">
+      <a href="../index.html">← CHOOSE WORLD</a>
+      <span class="world-name">5—9 / PERSONAL</span>
+      <a href="#contact">CONTACT ↓</a>
+    </nav>
+
+    <main>
+      <header class="world-hero">
+        <div class="world-kicker">WORLD 02 · AFTER HOURS</div>
+        <h1>Everything beyond the job.</h1>
+        <p class="lede">A softer map of the things that keep me curious: places, pages, people, small obsessions and the joy of following a tangent.</p>
+      </header>
+
+      <section class="world-stage" aria-label="Personal interests navigator">
+        <div class="halo-carousel" aria-hidden="true">
+          <img class="halo-image" alt="">
+          <img class="halo-image" alt="">
+          <img class="halo-image" alt="">
+          <img class="halo-image" alt="">
+          <img class="halo-image" alt="">
+        </div>
+        <canvas id="asciiStage" aria-label="Select a personal category"></canvas>
+        <div class="stage-copy">
+          <div class="stage-category">TRAVEL</div>
+          <p class="stage-description">Places, routes and the stories they leave behind.</p>
+        </div>
+        <div class="stage-controls">
+          <button class="stage-button" type="button" data-previous aria-label="Previous category">‹</button>
+          <button class="stage-button" type="button" data-lock>🔓 AUTO</button>
+          <button class="stage-button" type="button" data-next aria-label="Next category">›</button>
+        </div>
+      </section>
+
+      <section class="world-section" id="about">
+        <div class="section-label">ABOUT THIS WORLD</div>
+        <h2>The parts that make the person.</h2>
+        <p class="about-copy">Outside work, I am usually following a <a class="about-link" href="travel.html" data-image="assets/home-page-cards/travel.png" data-preview="Places, routes and the stories they leave behind.">new route</a>, carrying a <a class="about-link" href="books.html" data-image="assets/home-page-cards/books.png" data-preview="Books, notes and ideas that stay with me.">book</a>, showing up for <a class="about-link" href="communities.html" data-image="assets/home-page-cards/photo-gallery.png" data-preview="People, communities and the spaces between us.">community</a> or making time for <a class="about-link" href="hobbies.html" data-image="assets/home-page-cards/hobbies.png" data-preview="Small hobbies and wonderfully unnecessary rabbit holes.">small hobbies</a>.</p>
+      </section>
+
+      <section class="world-section contact-layout" id="contact">
+        <div>
+          <div class="section-label">OPEN CHANNEL</div>
+          <h2>Say hello, send a recommendation.</h2>
+          <p class="contact-copy">This is a placeholder contact form for now. It will become the quiet little door between this world and the next conversation.</p>
+          <div class="contact-links"><a href="mailto:hello@example.com">EMAIL ↗</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div>
+        </div>
+        <form class="contact-form">
+          <label>NAME<input name="name" autocomplete="name" required></label>
+          <label>EMAIL<input type="email" name="email" autocomplete="email" required></label>
+          <label>MESSAGE<textarea name="message" required></textarea></label>
+          <button class="world-submit" type="submit">SEND TRANSMISSION →</button>
+          <div class="form-status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+    <footer class="world-footer">DEEPTHI SUDHARSAN · 5—9</footer>
+  </div>
+
+  <script>window.WORLD_CONFIG = { items: [
+    { label: "TRAVEL", art: "✈", description: "Places, routes and the stories they leave behind.", image: "assets/home-page-cards/travel.png", page: "personal/travel.html" },
+    { label: "BOOKS", art: "▤", description: "Books, notes and ideas that stay with me.", image: "assets/home-page-cards/books.png", page: "personal/books.html" },
+    { label: "COMMUNITIES", art: "◌", description: "People and the spaces between us.", image: "assets/home-page-cards/photo-gallery.png", page: "personal/communities.html" },
+    { label: "HOBBIES", art: "✿", description: "Small hobbies and unnecessary rabbit holes.", image: "assets/home-page-cards/hobbies.png", page: "personal/hobbies.html" }
+  ] };</script>
+  <script src="../js/world.js"></script>
+</body>
+</html>
