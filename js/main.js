@@ -1,63 +1,33 @@
-// ============================================
-// DEEPTHI SUDHARSAN PORTFOLIO
-// MAIN LANDING PAGE
-// ============================================
-
-
-// ============================================
-// MATRIX RAIN BACKGROUND
-// ============================================
+/* =========================================================
+   DEEPTHI SUDHARSAN — PORTAL ANIMATION
+   Dense ASCII field + hidden forms
+   ========================================================= */
 
 const matrixCanvas = document.getElementById("matrixCanvas");
+const professionalCanvas = document.getElementById("professionalArt");
+const personalCanvas = document.getElementById("personalArt");
+
 const matrixCtx = matrixCanvas.getContext("2d");
-
-let matrixWidth;
-let matrixHeight;
-let matrixColumns;
-let matrixStreams = [];
+const professionalCtx = professionalCanvas.getContext("2d");
+const personalCtx = personalCanvas.getContext("2d");
 
 
-// --------------------------------------------
-// Matrix character palette
-// Indian scripts + English + numbers + code
-// --------------------------------------------
+/* =========================================================
+   1. BACKGROUND MATRIX RAIN
+   ========================================================= */
 
 const matrixCharacters =
-  // Devanagari
   "अआइईउऊएकखगघचछजझटठडढणतथदधनपफबभमयरलवशसह" +
-
-  // Tamil
-  "அஆஇஈஉஊஎஏகசடதநபமயரலவழளறன" +
-
-  // Kannada
+  "அஆஇஈஉஊஎஏகசடதநபமயரலழளறன" +
   "ಅಆಇಈಉಊಎಏಕಖಗಚಜಟಡತದನಪಬಮಯರಲವಶಸಹ" +
-
-  // Malayalam
   "അആഇഈഉഊഎഏകഗചജടഡതദനപബമയരലവശസഹ" +
-
-  // Telugu
   "అఆఇఈఉఊఎఏకఖగచజటడతదనపబమయరలవశసహ" +
-
-  // English
   "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
   "abcdefghijklmnopqrstuvwxyz" +
-
-  // Numbers
   "0123456789" +
-
-  // Programming / syntax
   "{}[]()<>/\\|=+-*:;,$#@%&_!?~^" +
-
-  // Math / AI
   "∆∇λπΣΩ∞≈≠≤≥→←↑↓∫√µ" +
-
-  // Decorative
   "·•°✦+*░▒";
-
-
-// --------------------------------------------
-// Pastel colors
-// --------------------------------------------
 
 const matrixColors = [
   "#9BE7FF",
@@ -74,497 +44,574 @@ const matrixColors = [
   "#E7B8FF"
 ];
 
+let matrixWidth = window.innerWidth;
+let matrixHeight = window.innerHeight;
 
-// --------------------------------------------
-// Cursor interaction
-// --------------------------------------------
+let matrixFontSize = 15;
+let matrixColumns = 0;
+let matrixDrops = [];
+let matrixSpeeds = [];
+let matrixLengths = [];
+let matrixColorIndexes = [];
 
 let mouseX = -1000;
 let mouseY = -1000;
-
-let targetMouseX = -1000;
-let targetMouseY = -1000;
-
-const cursorRadius = 220;
-const cursorIntensity = 1.25;
-
-
-window.addEventListener("mousemove", (event) => {
-  targetMouseX = event.clientX;
-  targetMouseY = event.clientY;
-});
-
-
-window.addEventListener("mouseleave", () => {
-  targetMouseX = -1000;
-  targetMouseY = -1000;
-});
-
-
-// --------------------------------------------
-// Create rain stream
-// --------------------------------------------
-
-function createMatrixStream(x) {
-
-  return {
-    x: x,
-
-    y:
-      Math.random() *
-      matrixHeight,
-
-    length:
-      Math.floor(
-        8 + Math.random() * 22
-      ),
-
-    speed:
-      0.35 +
-      Math.random() * 0.75,
-
-    fontSize:
-      12 +
-      Math.random() * 4,
-
-    opacity:
-      0.32 +
-      Math.random() * 0.25,
-
-    color:
-      matrixColors[
-        Math.floor(
-          Math.random() *
-          matrixColors.length
-        )
-      ],
-
-    brightStream:
-      Math.random() < 0.12
-  };
-}
-
-
-// --------------------------------------------
-// Resize Matrix
-// --------------------------------------------
+let smoothMouseX = -1000;
+let smoothMouseY = -1000;
 
 function resizeMatrix() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  matrixWidth =
-    matrixCanvas.width =
-    window.innerWidth;
+  matrixWidth = window.innerWidth;
+  matrixHeight = window.innerHeight;
 
-  matrixHeight =
-    matrixCanvas.height =
-    window.innerHeight;
+  matrixCanvas.width = matrixWidth * dpr;
+  matrixCanvas.height = matrixHeight * dpr;
 
-  const columnWidth = 16;
+  matrixCanvas.style.width = matrixWidth + "px";
+  matrixCanvas.style.height = matrixHeight + "px";
 
-  matrixColumns =
-    Math.ceil(
-      matrixWidth /
-      columnWidth
-    );
+  matrixCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  matrixStreams = [];
+  matrixColumns = Math.ceil(matrixWidth / matrixFontSize) + 2;
 
-  for (
-    let i = 0;
-    i < matrixColumns;
-    i++
-  ) {
+  matrixDrops = [];
+  matrixSpeeds = [];
+  matrixLengths = [];
+  matrixColorIndexes = [];
 
-    matrixStreams.push(
-      createMatrixStream(
-        i * columnWidth
-      )
+  for (let i = 0; i < matrixColumns; i++) {
+    matrixDrops.push(Math.random() * matrixHeight);
+    matrixSpeeds.push(0.35 + Math.random() * 0.85);
+    matrixLengths.push(7 + Math.floor(Math.random() * 18));
+    matrixColorIndexes.push(
+      Math.floor(Math.random() * matrixColors.length)
     );
   }
 }
 
-
-// --------------------------------------------
-// Draw Matrix rain
-// --------------------------------------------
+function randomMatrixCharacter() {
+  return matrixCharacters[
+    Math.floor(Math.random() * matrixCharacters.length)
+  ];
+}
 
 function drawMatrix() {
+  smoothMouseX += (mouseX - smoothMouseX) * 0.075;
+  smoothMouseY += (mouseY - smoothMouseY) * 0.075;
 
-  matrixCtx.clearRect(
-    0,
-    0,
-    matrixWidth,
-    matrixHeight
-  );
+  matrixCtx.fillStyle = "rgba(5, 6, 11, 0.075)";
+  matrixCtx.fillRect(0, 0, matrixWidth, matrixHeight);
 
+  matrixCtx.font =
+    `${matrixFontSize}px "Courier New", monospace`;
 
-  // Smooth cursor movement
+  matrixCtx.textAlign = "center";
+  matrixCtx.textBaseline = "top";
 
-  mouseX +=
-    (targetMouseX - mouseX) *
-    0.08;
+  for (let column = 0; column < matrixColumns; column++) {
+    const x = column * matrixFontSize;
 
-  mouseY +=
-    (targetMouseY - mouseY) *
-    0.08;
+    matrixDrops[column] += matrixSpeeds[column];
 
-
-  matrixStreams.forEach(
-    (stream) => {
-
-      const fontSize =
-        stream.fontSize;
-
-
-      matrixCtx.font =
-        `${fontSize}px "Courier New", monospace`;
-
-
-      for (
-        let i = 0;
-        i < stream.length;
-        i++
-      ) {
-
-        const y =
-          stream.y -
-          i * fontSize;
-
-
-        if (
-          y < -fontSize ||
-          y > matrixHeight + fontSize
-        ) {
-          continue;
-        }
-
-
-        const x =
-          stream.x;
-
-
-        // Trail fade
-
-        const trailPosition =
-          1 -
-          i / stream.length;
-
-
-        let alpha =
-          stream.opacity *
-          Math.pow(
-            trailPosition,
-            1.35
-          );
-
-
-        // Bright leading character
-
-        if (i === 0) {
-
-          alpha *=
-            stream.brightStream
-              ? 1.8
-              : 1.45;
-        }
-
-
-        // Cursor proximity
-
-        const dx =
-          x - mouseX;
-
-        const dy =
-          y - mouseY;
-
-        const distance =
-          Math.sqrt(
-            dx * dx +
-            dy * dy
-          );
-
-
-        const proximity =
-          Math.max(
-            0,
-            1 -
-              distance /
-                cursorRadius
-          );
-
-
-        const cursorGlow =
-          Math.pow(
-            proximity,
-            2
-          );
-
-
-        alpha +=
-          cursorGlow *
-          cursorIntensity *
-          trailPosition;
-
-
-        alpha =
-          Math.min(
-            alpha,
-            1
-          );
-
-
-        // Random character
-
-        const character =
-          matrixCharacters[
-            Math.floor(
-              Math.random() *
-              matrixCharacters.length
-            )
-          ];
-
-
-        matrixCtx.globalAlpha =
-          alpha;
-
-        matrixCtx.fillStyle =
-          stream.color;
-
-
-        // Cursor glow
-
-        if (
-          cursorGlow > 0.08
-        ) {
-
-          matrixCtx.shadowBlur =
-            5 +
-            cursorGlow * 14;
-
-          matrixCtx.shadowColor =
-            stream.color;
-
-        } else {
-
-          matrixCtx.shadowBlur =
-            0;
-        }
-
-
-        matrixCtx.fillText(
-          character,
-          x,
-          y
-        );
-      }
-
-
-      // Move stream
-
-      stream.y +=
-        stream.speed * 2.2;
-
-
-      // Reset stream
-
-      if (
-        stream.y -
-          stream.length *
-            stream.fontSize >
-        matrixHeight
-      ) {
-
-        stream.y =
-          -Math.random() *
-          matrixHeight *
-          0.35;
-
-
-        stream.length =
-          Math.floor(
-            8 +
-            Math.random() * 22
-          );
-
-
-        stream.speed =
-          0.35 +
-          Math.random() * 0.75;
-
-
-        stream.color =
-          matrixColors[
-            Math.floor(
-              Math.random() *
-              matrixColors.length
-            )
-          ];
-
-
-        stream.brightStream =
-          Math.random() < 0.12;
-      }
+    if (matrixDrops[column] > matrixHeight + 250) {
+      matrixDrops[column] = -Math.random() * 400;
+      matrixSpeeds[column] = 0.35 + Math.random() * 0.85;
+      matrixLengths[column] = 7 + Math.floor(Math.random() * 18);
+      matrixColorIndexes[column] =
+        Math.floor(Math.random() * matrixColors.length);
     }
-  );
 
+    const headY = matrixDrops[column];
+    const trailLength = matrixLengths[column];
+
+    for (let trail = 0; trail < trailLength; trail++) {
+      const y = headY - trail * matrixFontSize;
+
+      if (y < -30 || y > matrixHeight + 30) {
+        continue;
+      }
+
+      const distanceFromMouse = Math.hypot(
+        x - smoothMouseX,
+        y - smoothMouseY
+      );
+
+      const cursorInfluence = Math.max(
+        0,
+        1 - distanceFromMouse / 220
+      );
+
+      const trailFade = 1 - trail / trailLength;
+
+      let alpha =
+        0.055 +
+        trailFade * 0.13 +
+        cursorInfluence * 0.45;
+
+      if (trail === 0) {
+        alpha += 0.2;
+      }
+
+      const color =
+        matrixColors[matrixColorIndexes[column]];
+
+      matrixCtx.fillStyle = color;
+
+      matrixCtx.globalAlpha = Math.min(alpha, 0.9);
+
+      if (cursorInfluence > 0.08) {
+        matrixCtx.shadowColor = color;
+        matrixCtx.shadowBlur = 8 + cursorInfluence * 14;
+      } else {
+        matrixCtx.shadowBlur = 0;
+      }
+
+      matrixCtx.fillText(
+        randomMatrixCharacter(),
+        x,
+        y
+      );
+    }
+  }
 
   matrixCtx.globalAlpha = 1;
   matrixCtx.shadowBlur = 0;
 
+  requestAnimationFrame(drawMatrix);
+}
 
-  requestAnimationFrame(
-    drawMatrix
+
+/* =========================================================
+   2. DENSE ASCII ART FIELD
+   ========================================================= */
+
+/*
+   IMPORTANT:
+
+   This is NOT conventional ASCII art.
+
+   Every cell in the grid is always occupied.
+
+   The "shape" is represented only by the opacity
+   of each cell.
+
+   dark character = part of the hidden image
+   faint character = surrounding ASCII atmosphere
+*/
+
+
+const FIELD_CHARS =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+  "abcdefghijklmnopqrstuvwxyz" +
+  "0123456789" +
+  "@#$%&*+=-:;.,~^" +
+  "∆λπΣΩ∞<>[]{}" +
+  "·•";
+
+
+const FIELD_WIDTH = 58;
+const FIELD_HEIGHT = 28;
+
+const FIELD_BASE_ALPHA = 0.045;
+const FIELD_SHAPE_ALPHA = 0.88;
+
+const SHAPE_DISPLAY_TIME = 2600;
+const SHAPE_TRANSITION_TIME = 1200;
+
+
+/* ---------------------------------------------------------
+   Utility
+   --------------------------------------------------------- */
+
+function randomFieldCharacter() {
+  return FIELD_CHARS[
+    Math.floor(Math.random() * FIELD_CHARS.length)
+  ];
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+
+/* =========================================================
+   3. SHAPE MASK GENERATION
+   ========================================================= */
+
+/*
+   Each shape is a FIELD_WIDTH x FIELD_HEIGHT grid.
+
+   Values:
+
+      0 = background
+      1 = full shape
+
+   We then blur the edges slightly so the shape feels
+   organic rather than like a blocky pixel font.
+*/
+
+
+function createEmptyMask() {
+  return Array.from(
+    { length: FIELD_HEIGHT },
+    () => new Float32Array(FIELD_WIDTH)
   );
 }
 
 
-window.addEventListener(
-  "resize",
-  resizeMatrix
-);
+/* ---------------------------------------------------------
+   Text mask
+   --------------------------------------------------------- */
 
-resizeMatrix();
-drawMatrix();
+function createTextMask(text) {
+  const mask = createEmptyMask();
+
+  const offscreen = document.createElement("canvas");
+
+  offscreen.width = 1000;
+  offscreen.height = 500;
+
+  const ctx = offscreen.getContext("2d");
+
+  ctx.clearRect(
+    0,
+    0,
+    offscreen.width,
+    offscreen.height
+  );
+
+  ctx.fillStyle = "white";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  ctx.font =
+    'bold 245px "Arial Black", Arial, sans-serif';
+
+  ctx.fillText(
+    text,
+    offscreen.width / 2,
+    offscreen.height / 2
+  );
+
+  const pixels = ctx.getImageData(
+    0,
+    0,
+    offscreen.width,
+    offscreen.height
+  );
+
+  for (let row = 0; row < FIELD_HEIGHT; row++) {
+    for (let col = 0; col < FIELD_WIDTH; col++) {
+
+      const px = Math.floor(
+        (col + 0.5) *
+        offscreen.width /
+        FIELD_WIDTH
+      );
+
+      const py = Math.floor(
+        (row + 0.5) *
+        offscreen.height /
+        FIELD_HEIGHT
+      );
+
+      const index =
+        (py * offscreen.width + px) * 4;
+
+      const alpha = pixels.data[index + 3] / 255;
+
+      mask[row][col] = alpha;
+    }
+  }
+
+  return softenMask(mask);
+}
 
 
-// ============================================
-// MAIN LANDING PAGE ASCII ART
-// ============================================
-//
-// Professional:
-// 9 — 5  <->  Neural Network
-//
-// Personal:
-// 5 — 9  <->  Heart
-//
-// The characters themselves form the artwork.
-// ============================================
+/* ---------------------------------------------------------
+   Heart mask
+   --------------------------------------------------------- */
+
+function createHeartMask() {
+  const mask = createEmptyMask();
+
+  for (let row = 0; row < FIELD_HEIGHT; row++) {
+    for (let col = 0; col < FIELD_WIDTH; col++) {
+
+      const x =
+        (col / (FIELD_WIDTH - 1)) * 2.8 - 1.4;
+
+      const y =
+        (row / (FIELD_HEIGHT - 1)) * 2.4 - 1.2;
+
+      /*
+         Classic implicit heart equation.
+      */
+
+      const value =
+        Math.pow(
+          x * x + y * y - 1,
+          3
+        ) -
+        x * x * Math.pow(y, 3);
+
+      mask[row][col] =
+        value < 0 ? 1 : 0;
+    }
+  }
+
+  return softenMask(mask);
+}
 
 
-// --------------------------------------------
-// Character palette for the large artwork
-// --------------------------------------------
+/* ---------------------------------------------------------
+   Neural network mask
+   --------------------------------------------------------- */
 
-const artCharacters =
-  " .·:+*#%@";
+function createNetworkMask() {
+  const mask = createEmptyMask();
+
+  function point(x, y, radius = 1.6) {
+    for (let row = 0; row < FIELD_HEIGHT; row++) {
+      for (let col = 0; col < FIELD_WIDTH; col++) {
+
+        const dx = col - x;
+        const dy = row - y;
+
+        const distance =
+          Math.sqrt(dx * dx + dy * dy);
+
+        if (distance <= radius) {
+          mask[row][col] = 1;
+        }
+      }
+    }
+  }
+
+  function line(x1, y1, x2, y2, thickness = 0.85) {
+
+    const steps = 100;
+
+    for (let i = 0; i <= steps; i++) {
+
+      const t = i / steps;
+
+      const x =
+        x1 + (x2 - x1) * t;
+
+      const y =
+        y1 + (y2 - y1) * t;
+
+      for (let row = 0; row < FIELD_HEIGHT; row++) {
+        for (let col = 0; col < FIELD_WIDTH; col++) {
+
+          const dx = col - x;
+          const dy = row - y;
+
+          if (
+            Math.sqrt(dx * dx + dy * dy) <=
+            thickness
+          ) {
+            mask[row][col] = Math.max(
+              mask[row][col],
+              0.72
+            );
+          }
+        }
+      }
+    }
+  }
 
 
-// --------------------------------------------
-// PROFESSIONAL ARTWORK
-// --------------------------------------------
+  /*
+       ●────●
+      / \    \
+     ●   ●────●
+      \ /    /
+       ●────●
 
-// Large 9 — 5 pixel-art mask
+       Deliberately irregular so it feels like
+       a neural network rather than a generic icon.
+  */
 
-const professionalNineFive = [
+  const nodes = [
+    [9, 7],
+    [20, 4],
+    [34, 6],
+    [47, 9],
 
-  "    ██████       ██████    ",
-  "   ██    ██     ██          ",
-  "  ██      ██   ██           ",
-  "  ██      ██   ██           ",
-  "   ██    ██     ██████      ",
-  "    ██████           ██     ",
-  "         ██           ██    ",
-  "         ██           ██    ",
-  "  ██████████    ██████      ",
-  "                              ",
-  "       9       —       5      "
+    [15, 14],
+    [28, 12],
+    [40, 15],
+
+    [10, 21],
+    [23, 20],
+    [36, 22],
+    [48, 19]
+  ];
+
+  const edges = [
+    [0, 1],
+    [0, 4],
+    [1, 2],
+    [1, 5],
+    [2, 3],
+    [2, 5],
+    [2, 6],
+    [3, 6],
+
+    [4, 5],
+    [4, 7],
+    [4, 8],
+
+    [5, 6],
+    [5, 8],
+    [5, 9],
+
+    [6, 9],
+    [6, 10],
+
+    [7, 8],
+    [8, 9],
+    [8, 10],
+    [9, 10]
+  ];
+
+  edges.forEach(([a, b]) => {
+    line(
+      nodes[a][0],
+      nodes[a][1],
+      nodes[b][0],
+      nodes[b][1],
+      0.7
+    );
+  });
+
+  nodes.forEach(([x, y]) => {
+    point(x, y, 1.75);
+  });
+
+  return softenMask(mask);
+}
+
+
+/* ---------------------------------------------------------
+   Softening
+   --------------------------------------------------------- */
+
+function softenMask(mask) {
+
+  const result = createEmptyMask();
+
+  for (let row = 0; row < FIELD_HEIGHT; row++) {
+    for (let col = 0; col < FIELD_WIDTH; col++) {
+
+      let total = 0;
+      let weight = 0;
+
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+
+          const y = row + dy;
+          const x = col + dx;
+
+          if (
+            y < 0 ||
+            y >= FIELD_HEIGHT ||
+            x < 0 ||
+            x >= FIELD_WIDTH
+          ) {
+            continue;
+          }
+
+          const distance =
+            Math.abs(dx) + Math.abs(dy);
+
+          const w =
+            distance === 0 ? 1 :
+            distance === 1 ? 0.55 :
+            0.25;
+
+          total += mask[y][x] * w;
+          weight += w;
+        }
+      }
+
+      result[row][col] =
+        clamp(total / weight, 0, 1);
+    }
+  }
+
+  return result;
+}
+
+
+/* =========================================================
+   4. SHAPE SEQUENCES
+   ========================================================= */
+
+const professionalShapes = [
+  createTextMask("9—5"),
+  createNetworkMask()
+];
+
+const personalShapes = [
+  createTextMask("5—9"),
+  createHeartMask()
 ];
 
 
-// Neural network
+/* =========================================================
+   5. ASCII FIELD CLASS
+   ========================================================= */
 
-const professionalNetwork = [
+class ASCIIField {
 
-  "             ●              ",
-  "            /|\\             ",
-  "           / | \\            ",
-  "          ●  |  ●           ",
-  "         / \\ | / \\          ",
-  "        /   \\|/   \\         ",
-  "       ●─────●─────●        ",
-  "        \\   /|\\   /         ",
-  "         \\ / | \\ /          ",
-  "          ●  |  ●           ",
-  "           \\ | /            ",
-  "            \\|/             ",
-  "             ●              ",
-  "                            ",
-  "        NEURAL NETWORK       "
-];
-
-
-// --------------------------------------------
-// PERSONAL ARTWORK
-// --------------------------------------------
-
-// Large 5 — 9 pixel-art mask
-
-const personalFiveNine = [
-
-  "  ██████       ██████       ",
-  " ██             ██   ██     ",
-  " ██             ██    ██    ",
-  " ██             ██    ██    ",
-  "  ██████         ██████     ",
-  "       ██       ██   ██     ",
-  "        ██      ██    ██    ",
-  "        ██      ██   ██     ",
-  "  ██████         ██████     ",
-  "                              ",
-  "       5       —       9      "
-];
-
-
-// Heart
-
-const personalHeart = [
-
-  "       ♥     ♥       ",
-  "     ♥♥♥♥   ♥♥♥♥     ",
-  "    ♥♥♥♥♥♥ ♥♥♥♥♥♥    ",
-  "   ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥   ",
-  "   ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥   ",
-  "    ♥♥♥♥♥♥♥♥♥♥♥♥♥    ",
-  "     ♥♥♥♥♥♥♥♥♥♥♥     ",
-  "      ♥♥♥♥♥♥♥♥♥      ",
-  "       ♥♥♥♥♥♥♥       ",
-  "        ♥♥♥♥♥        ",
-  "         ♥♥♥         ",
-  "          ♥          "
-];
-
-
-// ============================================
-// ASCII ART ENGINE
-// ============================================
-
-class LandingASCIIArt {
-
-  constructor(
-    canvas,
-    artworks
-  ) {
+  constructor(canvas, shapes, seedOffset = 0) {
 
     this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
 
-    this.ctx =
-      canvas.getContext("2d");
+    this.shapes = shapes;
+    this.shapeIndex = seedOffset;
 
-    this.artworks =
-      artworks;
+    this.currentMask =
+      shapes[this.shapeIndex];
 
-    this.currentArtwork = 0;
+    this.nextMask =
+      shapes[
+        (this.shapeIndex + 1) %
+        shapes.length
+      ];
 
-    this.nextArtwork = 1;
+    this.transitionStart = performance.now();
+    this.state = "display";
 
-    this.lastTransition =
-      performance.now();
+    this.displayStart = performance.now();
 
-    this.holdDuration =
-      2800;
+    this.cells = [];
 
-    this.transitionDuration =
-      1300;
+    for (let row = 0; row < FIELD_HEIGHT; row++) {
+      for (let col = 0; col < FIELD_WIDTH; col++) {
+
+        this.cells.push({
+          char: randomFieldCharacter(),
+
+          nextChar: randomFieldCharacter(),
+
+          charChangeAt:
+            performance.now() +
+            Math.random() * 500,
+
+          phase:
+            Math.random() * Math.PI * 2,
+
+          speed:
+            0.4 + Math.random() * 1.4
+        });
+      }
+    }
 
     this.resize();
 
@@ -573,13 +620,11 @@ class LandingASCIIArt {
       () => this.resize()
     );
 
-    this.animate();
+    requestAnimationFrame(
+      (time) => this.animate(time)
+    );
   }
 
-
-  // ------------------------------------------
-  // Resize canvas
-  // ------------------------------------------
 
   resize() {
 
@@ -587,15 +632,16 @@ class LandingASCIIArt {
       this.canvas.getBoundingClientRect();
 
     const dpr =
-      window.devicePixelRatio || 1;
+      Math.min(window.devicePixelRatio || 1, 2);
 
+    this.width = rect.width;
+    this.height = rect.height;
 
     this.canvas.width =
-      rect.width * dpr;
+      this.width * dpr;
 
     this.canvas.height =
-      rect.height * dpr;
-
+      this.height * dpr;
 
     this.ctx.setTransform(
       dpr,
@@ -608,598 +654,554 @@ class LandingASCIIArt {
   }
 
 
-  // ------------------------------------------
-  // Normalize mask
-  // ------------------------------------------
+  changeCharacter(cell, time) {
 
-  normalizeArtwork(
-    artwork
-  ) {
+    if (time >= cell.charChangeAt) {
 
-    const maxLength =
-      Math.max(
-        ...artwork.map(
-          row => row.length
-        )
-      );
+      cell.char =
+        cell.nextChar;
+
+      cell.nextChar =
+        randomFieldCharacter();
+
+      cell.charChangeAt =
+        time +
+        90 +
+        Math.random() * 500;
+    }
+  }
 
 
-    return artwork.map(
-      row =>
-        row.padEnd(
-          maxLength,
-          " "
-        )
+  getShapeIntensity(time) {
+
+    const elapsed =
+      time - this.displayStart;
+
+
+    /* ------------------------------
+       Shape sitting still
+       ------------------------------ */
+
+    if (
+      this.state === "display" &&
+      elapsed < SHAPE_DISPLAY_TIME
+    ) {
+
+      return {
+        progress: 1,
+        from: this.currentMask,
+        to: this.currentMask
+      };
+    }
+
+
+    /* ------------------------------
+       Start transition
+       ------------------------------ */
+
+    if (this.state === "display") {
+
+      this.state = "transition";
+
+      this.transitionStart =
+        time;
+
+      this.nextMask =
+        this.shapes[
+          (this.shapeIndex + 1) %
+          this.shapes.length
+        ];
+    }
+
+
+    /* ------------------------------
+       Transition
+       ------------------------------ */
+
+    const transitionElapsed =
+      time - this.transitionStart;
+
+    let progress =
+      transitionElapsed /
+      SHAPE_TRANSITION_TIME;
+
+    progress =
+      clamp(progress, 0, 1);
+
+
+    /*
+       This is the important part.
+
+       First:
+          current shape fades away.
+
+       Then:
+          new shape gradually appears.
+    */
+
+    let dissolve;
+
+    if (progress < 0.5) {
+
+      dissolve =
+        1 -
+        progress * 2;
+
+    } else {
+
+      dissolve =
+        (progress - 0.5) * 2;
+    }
+
+
+    if (progress >= 1) {
+
+      this.shapeIndex =
+        (this.shapeIndex + 1) %
+        this.shapes.length;
+
+      this.currentMask =
+        this.shapes[this.shapeIndex];
+
+      this.nextMask =
+        this.shapes[
+          (this.shapeIndex + 1) %
+          this.shapes.length
+        ];
+
+      this.displayStart =
+        time;
+
+      this.state = "display";
+
+      return {
+        progress: 1,
+        from: this.currentMask,
+        to: this.currentMask
+      };
+    }
+
+
+    return {
+      progress,
+      from: this.currentMask,
+      to: this.nextMask,
+      dissolve
+    };
+  }
+
+
+  animate(time) {
+
+    this.draw(time);
+
+    requestAnimationFrame(
+      (nextTime) =>
+        this.animate(nextTime)
     );
   }
 
 
-  // ------------------------------------------
-  // Draw one artwork
-  // ------------------------------------------
+  draw(time) {
 
-  drawArtwork(
-    artwork,
-    opacity,
-    transitionAmount = 0
-  ) {
+    const ctx = this.ctx;
 
-    artwork =
-      this.normalizeArtwork(
-        artwork
-      );
+    ctx.clearRect(
+      0,
+      0,
+      this.width,
+      this.height
+    );
 
 
-    const rect =
-      this.canvas.getBoundingClientRect();
+    /*
+       Leave a little breathing room around the field.
+    */
 
+    const fieldWidth =
+      this.width * 0.88;
 
-    const rows =
-      artwork.length;
+    const fieldHeight =
+      this.height * 0.82;
 
-    const cols =
-      artwork[0].length;
+    const startX =
+      (this.width - fieldWidth) / 2;
 
-
-    // Fit artwork nicely inside card
-
-    const horizontalPadding =
-      rect.width * 0.08;
-
-    const verticalPadding =
-      rect.height * 0.08;
-
-
-    const availableWidth =
-      rect.width -
-      horizontalPadding * 2;
-
-    const availableHeight =
-      rect.height -
-      verticalPadding * 2;
+    const startY =
+      (this.height - fieldHeight) / 2;
 
 
     const cellWidth =
-      availableWidth /
-      cols;
+      fieldWidth / FIELD_WIDTH;
 
     const cellHeight =
-      availableHeight /
-      rows;
+      fieldHeight / FIELD_HEIGHT;
 
 
-    const cellSize =
+    /*
+       Monospace font.
+
+       Each character occupies exactly one grid cell.
+    */
+
+    const fontSize =
       Math.min(
-        cellWidth,
-        cellHeight
+        cellHeight * 1.18,
+        cellWidth * 1.45
       );
 
+    ctx.font =
+      `${fontSize}px "Courier New", monospace`;
 
-    const artworkWidth =
-      cellSize * cols;
-
-    const artworkHeight =
-      cellSize * rows;
-
-
-    const startX =
-      (rect.width -
-        artworkWidth) /
-      2;
-
-    const startY =
-      (rect.height -
-        artworkHeight) /
-      2;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
 
 
-    // Make characters large
+    const shape =
+      this.getShapeIntensity(time);
 
-    this.ctx.font =
-      `${Math.max(
-        12,
-        cellSize * 0.9
-      )}px "Courier New", monospace`;
-
-
-    this.ctx.textAlign =
-      "center";
-
-    this.ctx.textBaseline =
-      "middle";
-
-
-    // Draw each pixel/character
 
     for (
       let row = 0;
-      row < rows;
+      row < FIELD_HEIGHT;
       row++
     ) {
 
       for (
         let col = 0;
-        col < cols;
+        col < FIELD_WIDTH;
         col++
       ) {
 
-        const pixel =
-          artwork[row][col];
+        const index =
+          row * FIELD_WIDTH + col;
+
+        const cell =
+          this.cells[index];
+
+        this.changeCharacter(
+          cell,
+          time
+        );
 
 
-        if (
-          pixel === " "
-        ) {
-          continue;
+        /*
+           Small organic movement in brightness.
+
+           This keeps the background from looking
+           completely static while still maintaining
+           the grid.
+        */
+
+        const shimmer =
+          (
+            Math.sin(
+              time * 0.001 * cell.speed +
+              cell.phase
+            ) + 1
+          ) * 0.5;
+
+
+        let shapeStrength;
+
+
+        if (this.state === "display") {
+
+          shapeStrength =
+            this.currentMask[row][col];
+
+        } else {
+
+          const oldStrength =
+            shape.from[row][col];
+
+          const newStrength =
+            shape.to[row][col];
+
+          if (shape.progress < 0.5) {
+
+            shapeStrength =
+              oldStrength *
+              (1 - shape.progress * 2);
+
+          } else {
+
+            shapeStrength =
+              newStrength *
+              ((shape.progress - 0.5) * 2);
+          }
         }
 
 
-        // Slight randomness makes
-        // the installation feel alive
+        /*
+           Most of the field is almost invisible.
 
-        const character =
-          artCharacters[
-            Math.floor(
-              Math.random() *
-              artCharacters.length
-            )
-          ];
+           Shape characters become substantially darker.
+        */
+
+        let alpha =
+          FIELD_BASE_ALPHA +
+          shimmer * 0.018;
+
+        alpha +=
+          shapeStrength *
+          FIELD_SHAPE_ALPHA;
+
+
+        /*
+           Slightly vary individual characters so
+           the shape doesn't look mechanically stamped.
+        */
+
+        alpha *=
+          0.88 +
+          shimmer * 0.16;
+
+
+        alpha =
+          clamp(alpha, 0.025, 0.96);
 
 
         const x =
           startX +
-          col * cellSize +
-          cellSize / 2;
-
+          col * cellWidth +
+          cellWidth / 2;
 
         const y =
           startY +
-          row * cellSize +
-          cellSize / 2;
+          row * cellHeight +
+          cellHeight / 2;
 
 
-        // Small breathing/flicker effect
+        /*
+           Brightness varies subtly across the field.
+        */
 
-        const flicker =
-          0.75 +
-          Math.random() *
-          0.25;
-
-
-        this.ctx.globalAlpha =
-          opacity *
-          flicker;
-
-
-        this.ctx.fillStyle =
-          "#F2F7FF";
+        const hueShift =
+          (
+            Math.sin(
+              col * 0.23 +
+              row * 0.17
+            ) + 1
+          ) / 2;
 
 
-        // Slight glow during transition
+        if (shapeStrength > 0.45) {
 
-        if (
-          transitionAmount > 0.15
-        ) {
+          /*
+             Shape characters:
+             almost white / very pale lavender.
+          */
 
-          this.ctx.shadowBlur =
-            4 +
-            transitionAmount * 8;
+          const r =
+            222 + Math.floor(hueShift * 28);
 
-          this.ctx.shadowColor =
-            "#C7B5FF";
+          const g =
+            225 + Math.floor(hueShift * 24);
+
+          const b =
+            245 + Math.floor(hueShift * 10);
+
+          ctx.fillStyle =
+            `rgba(${r}, ${g}, ${b}, ${alpha})`;
+
+          ctx.shadowColor =
+            `rgba(${r}, ${g}, ${b}, ${alpha * 0.35})`;
+
+          ctx.shadowBlur =
+            shapeStrength * 5;
 
         } else {
 
-          this.ctx.shadowBlur =
-            0;
+          /*
+             Background ASCII:
+             extremely faint.
+          */
+
+          ctx.fillStyle =
+            `rgba(185, 194, 220, ${alpha})`;
+
+          ctx.shadowBlur = 0;
         }
 
 
-        this.ctx.fillText(
-          character,
+        ctx.fillText(
+          cell.char,
           x,
           y
         );
       }
     }
-  }
 
-
-  // ------------------------------------------
-  // Animation
-  // ------------------------------------------
-
-  animate() {
-
-    const now =
-      performance.now();
-
-
-    const elapsed =
-      now -
-      this.lastTransition;
-
-
-    const rect =
-      this.canvas.getBoundingClientRect();
-
-
-    this.ctx.clearRect(
-      0,
-      0,
-      rect.width,
-      rect.height
-    );
-
-
-    // ----------------------------------------
-    // HOLD current artwork
-    // ----------------------------------------
-
-    if (
-      elapsed <
-      this.holdDuration
-    ) {
-
-      this.drawArtwork(
-        this.artworks[
-          this.currentArtwork
-        ],
-        1
-      );
-
-    }
-
-    // ----------------------------------------
-    // TRANSITION
-    // ----------------------------------------
-
-    else {
-
-      const transitionProgress =
-        Math.min(
-          1,
-          (
-            elapsed -
-            this.holdDuration
-          ) /
-          this.transitionDuration
-        );
-
-
-      // Smooth easing
-
-      const eased =
-        transitionProgress *
-        transitionProgress *
-        (
-          3 -
-          2 *
-          transitionProgress
-        );
-
-
-      // Current dissolves
-
-      this.drawArtwork(
-        this.artworks[
-          this.currentArtwork
-        ],
-        1 - eased,
-        eased
-      );
-
-
-      // Next emerges
-
-      this.drawArtwork(
-        this.artworks[
-          this.nextArtwork
-        ],
-        eased,
-        eased
-      );
-
-
-      // Start next cycle
-
-      if (
-        transitionProgress >= 1
-      ) {
-
-        this.currentArtwork =
-          this.nextArtwork;
-
-
-        this.nextArtwork =
-          (
-            this.nextArtwork +
-            1
-          ) %
-          this.artworks.length;
-
-
-        this.lastTransition =
-          now;
-      }
-    }
-
-
-    this.ctx.globalAlpha = 1;
-
-    this.ctx.shadowBlur = 0;
-
-
-    requestAnimationFrame(
-      () => this.animate()
-    );
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
   }
 }
 
 
-// ============================================
-// START PROFESSIONAL ART
-// ============================================
+/* =========================================================
+   6. START THE TWO WORLDS
+   ========================================================= */
 
-const professionalCanvas =
-  document.getElementById(
-    "professionalArt"
-  );
-
-
-if (professionalCanvas) {
-
-  new LandingASCIIArt(
+const professionalField =
+  new ASCIIField(
     professionalCanvas,
-    [
-      professionalNineFive,
-      professionalNetwork
-    ]
-  );
-}
-
-
-// ============================================
-// START PERSONAL ART
-// ============================================
-
-const personalCanvas =
-  document.getElementById(
-    "personalArt"
+    professionalShapes,
+    0
   );
 
-
-if (personalCanvas) {
-
-  new LandingASCIIArt(
+const personalField =
+  new ASCIIField(
     personalCanvas,
-    [
-      personalFiveNine,
-      personalHeart
-    ]
-  );
-}
-
-
-// ============================================
-// CARD INTERACTION
-// ============================================
-//
-// Makes the two cards feel like selectable
-// game/world portals.
-// ============================================
-
-const worldCards =
-  document.querySelectorAll(
-    ".world-card"
+    personalShapes,
+    0
   );
 
 
-worldCards.forEach(
-  (card) => {
+/* =========================================================
+   7. CARD INTERACTION
+   ========================================================= */
 
-    // ----------------------------------------
-    // Mouse movement / tilt
-    // ----------------------------------------
-
-    card.addEventListener(
-      "mousemove",
-      (event) => {
-
-        const rect =
-          card.getBoundingClientRect();
+const cards =
+  document.querySelectorAll(".world-card");
 
 
-        const x =
-          event.clientX -
-          rect.left;
+cards.forEach((card) => {
+
+  card.addEventListener(
+    "mousemove",
+    (event) => {
+
+      const rect =
+        card.getBoundingClientRect();
+
+      const x =
+        event.clientX - rect.left;
+
+      const y =
+        event.clientY - rect.top;
+
+      const rotateX =
+        ((y / rect.height) - 0.5) *
+        -2.5;
+
+      const rotateY =
+        ((x / rect.width) - 0.5) *
+        2.5;
+
+      card.style.transform =
+        `translateY(-8px) scale(1.012)
+         perspective(1000px)
+         rotateX(${rotateX}deg)
+         rotateY(${rotateY}deg)`;
+    }
+  );
 
 
-        const y =
-          event.clientY -
-          rect.top;
+  card.addEventListener(
+    "mouseleave",
+    () => {
+      card.style.transform = "";
+    }
+  );
 
 
-        const centerX =
-          rect.width / 2;
+  card.addEventListener(
+    "mouseenter",
+    () => {
+
+      cards.forEach((other) => {
+
+        if (other !== card) {
+          other.style.opacity = "0.68";
+        }
+
+      });
+
+    }
+  );
 
 
-        const centerY =
-          rect.height / 2;
+  card.addEventListener(
+    "mouseleave",
+    () => {
+
+      cards.forEach((other) => {
+        other.style.opacity = "";
+      });
+
+    }
+  );
+});
 
 
-        const rotateX =
-          (
-            (y - centerY) /
-            centerY
-          ) * -2;
+/* =========================================================
+   8. CURSOR TRACKING FOR MATRIX RAIN
+   ========================================================= */
 
+window.addEventListener(
+  "mousemove",
+  (event) => {
 
-        const rotateY =
-          (
-            (x - centerX) /
-            centerX
-          ) * 2;
-
-
-        card.style.transform =
-          `perspective(1000px)
-           rotateX(${rotateX}deg)
-           rotateY(${rotateY}deg)
-           translateY(-6px)`;
-      }
-    );
-
-
-    // ----------------------------------------
-    // Hover
-    // ----------------------------------------
-
-    card.addEventListener(
-      "mouseenter",
-      () => {
-
-        worldCards.forEach(
-          (otherCard) => {
-
-            if (
-              otherCard !== card
-            ) {
-
-              otherCard.style.opacity =
-                "0.62";
-
-              otherCard.style.filter =
-                "brightness(0.75)";
-            }
-          }
-        );
-      }
-    );
-
-
-    // ----------------------------------------
-    // Leave
-    // ----------------------------------------
-
-    card.addEventListener(
-      "mouseleave",
-      () => {
-
-        card.style.transform =
-          "";
-
-        worldCards.forEach(
-          (otherCard) => {
-
-            otherCard.style.opacity =
-              "";
-
-            otherCard.style.filter =
-              "";
-          }
-        );
-      }
-    );
+    mouseX = event.clientX;
+    mouseY = event.clientY;
   }
 );
 
 
-// ============================================
-// KEYBOARD SELECTION
-// ============================================
-//
-// Optional game-like interaction:
-//
-// ← / → selects a world
-// Enter enters the selected world
-// ============================================
+window.addEventListener(
+  "mouseleave",
+  () => {
 
-let selectedCardIndex = 0;
+    mouseX = -1000;
+    mouseY = -1000;
+  }
+);
 
 
-function updateSelectedCard() {
+/* =========================================================
+   9. KEYBOARD NAVIGATION
+   ========================================================= */
 
-  worldCards.forEach(
-    (card, index) => {
+document.addEventListener(
+  "keydown",
+  (event) => {
 
-      if (
-        index === selectedCardIndex
-      ) {
+    if (
+      event.key === "ArrowLeft" ||
+      event.key === "ArrowRight"
+    ) {
 
-        card.style.transform =
-          "translateY(-6px)";
+      event.preventDefault();
 
-        card.style.filter =
-          "brightness(1.12)";
+      if (event.key === "ArrowLeft") {
+        cards[0].focus();
+      } else {
+        cards[1].focus();
       }
     }
-  );
-}
 
 
-if (worldCards.length > 0) {
+    if (event.key === "Enter") {
 
-  window.addEventListener(
-    "keydown",
-    (event) => {
+      const focused =
+        document.activeElement;
 
       if (
-        event.key === "ArrowRight"
+        focused &&
+        focused.classList.contains("world-card")
       ) {
-
-        selectedCardIndex =
-          Math.min(
-            selectedCardIndex + 1,
-            worldCards.length - 1
-          );
-
-        updateSelectedCard();
-      }
-
-
-      if (
-        event.key === "ArrowLeft"
-      ) {
-
-        selectedCardIndex =
-          Math.max(
-            selectedCardIndex - 1,
-            0
-          );
-
-        updateSelectedCard();
-      }
-
-
-      if (
-        event.key === "Enter"
-      ) {
-
-        worldCards[
-          selectedCardIndex
-        ].click();
+        focused.click();
       }
     }
-  );
-}
+  }
+);
+
+
+/* =========================================================
+   10. INITIALIZE
+   ========================================================= */
+
+resizeMatrix();
+
+drawMatrix();
