@@ -1008,9 +1008,19 @@
 
   document.querySelector(".contact-form")?.addEventListener("submit", (event) => {
     event.preventDefault();
-    const status = document.querySelector(".form-status");
-    if (status) status.textContent = "Message saved for now — connect links below are live soon.";
-    event.target.reset();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const subject = encodeURIComponent(`Portfolio contact from ${data.get("name")}`);
+    const body = encodeURIComponent([
+      `Name: ${data.get("name")}`,
+      `Email: ${data.get("email")}`,
+      `Contact number or LinkedIn: ${data.get("contact")}`,
+      "",
+      String(data.get("message") || "")
+    ].join("\n"));
+    window.location.href = `mailto:deepthi.sudharsan@gmail.com?subject=${subject}&body=${body}`;
+    const status = form.querySelector(".form-status");
+    if (status) status.textContent = "Opening your email client…";
   });
 
   startMatrixRain();
