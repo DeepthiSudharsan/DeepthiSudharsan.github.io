@@ -462,27 +462,67 @@
           // A bold filled airplane reads at ASCII resolution much better.
           polygon([[164, 198], [316, 182], [286, 72], [316, 82], [376, 178], [550, 154], [576, 174], [402, 216], [470, 294], [432, 286], [354, 228], [238, 258], [260, 218]], true);
           break;
-        case "books":
-          // Open book with two clear pages and a central spine.
-          polygon([[360, 94], [220, 62], [178, 278], [360, 316], [542, 278], [500, 62]], false);
-          line(360, 94, 360, 316);
-          line(214, 126, 330, 150);
-          line(202, 176, 330, 198);
-          line(390, 150, 506, 126);
-          line(390, 198, 518, 176);
+        case "openbook":
+          // An open book with a strong centre seam and bookmark.
+          polygon([[360, 112], [214, 76], [174, 276], [360, 316], [546, 276], [506, 76]], false);
+          line(360, 112, 360, 316);
+          break;
+        case "suitcase":
+          // Suitcase with a handle, latch and two strong travel straps.
+          ctx.beginPath();
+          ctx.roundRect(214, 106, 292, 194, 24);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(360, 104, 58, Math.PI, 0);
+          ctx.stroke();
+          line(288, 112, 288, 292);
+          line(432, 112, 432, 292);
+          ctx.fillRect(342, 184, 36, 42);
+          line(250, 302, 250, 326);
+          line(470, 302, 470, 326);
+          break;
+        case "library":
+          // A compact bookshelf: shelves plus distinct upright books.
+          ctx.strokeRect(180, 74, 360, 252);
+          line(180, 150, 540, 150);
+          line(180, 226, 540, 226);
+          [220, 268, 322, 382, 430, 480].forEach((x, index) => {
+            const top = index % 2 === 0 ? 90 : 166;
+            const height = index % 2 === 0 ? 60 : 54;
+            ctx.fillRect(x, top, 28, height);
+          });
+          [238, 300, 362, 424, 496].forEach((x, index) => {
+            const top = index % 2 === 0 ? 242 : 88;
+            const height = index % 2 === 0 ? 62 : 58;
+            ctx.fillRect(x, top, 22, height);
+          });
+          break;
+        case "chat":
+          // Two overlapping speech bubbles read as conversation and meetups.
+          ctx.beginPath();
+          ctx.roundRect(168, 82, 246, 142, 28);
+          ctx.stroke();
+          polygon([[214, 224], [214, 274], [278, 224]], true);
+          ctx.beginPath();
+          ctx.roundRect(306, 144, 246, 142, 28);
+          ctx.stroke();
+          polygon([[472, 286], [472, 326], [420, 286]], true);
           break;
         case "community":
-          // A central person supported by two connected people.
-          circle(360, 82, 42, true);
-          circle(232, 154, 37, true);
-          circle(488, 154, 37, true);
+          // Keep the old name as a compatibility alias for this new mark.
+          polygon([[156, 156], [246, 156], [326, 218], [360, 198], [394, 218], [474, 156], [564, 156], [516, 252], [426, 252], [360, 302], [294, 252], [204, 252]], true);
+          break;
+        case "camera":
+          // Camera body, raised viewfinder, lens, and flash.
           ctx.beginPath();
-          ctx.arc(360, 276, 104, Math.PI, Math.PI * 2);
-          ctx.arc(232, 294, 82, Math.PI, Math.PI * 2);
-          ctx.arc(488, 294, 82, Math.PI, Math.PI * 2);
+          ctx.roundRect(178, 116, 364, 198, 28);
           ctx.stroke();
-          line(320, 112, 264, 138);
-          line(400, 112, 456, 138);
+          ctx.beginPath();
+          ctx.roundRect(274, 78, 104, 52, 14);
+          ctx.stroke();
+          ctx.strokeRect(438, 140, 52, 34);
+          circle(360, 216, 78);
+          circle(360, 216, 48);
           break;
         case "hobbies":
         default:
@@ -549,30 +589,6 @@
     if (copy) copy.textContent = item.label;
     if (description) description.textContent = item.description;
 
-    const collagePositions = [
-      [13, 18],
-      [38, 9],
-      [68, 12],
-      [87, 35],
-      [15, 75]
-    ];
-
-    document.querySelectorAll(".halo-image").forEach((image, imageIndex) => {
-      const itemIndex = (index + imageIndex - 2 + config.items.length) % config.items.length;
-      const source = config.items[itemIndex];
-      const gallery = source.gallery || [source.image];
-      const [left, top] = collagePositions[imageIndex % collagePositions.length];
-      const imageSource = `${root}/${gallery[imageIndex % gallery.length]}`;
-      if (image.dataset.source !== imageSource) {
-        image.src = imageSource;
-        image.dataset.source = imageSource;
-      }
-      image.alt = source.label;
-      image.classList.toggle("is-current", itemIndex === index);
-      image.style.left = `${left}%`;
-      image.style.top = `${top}%`;
-      image.style.animationDelay = `${imageIndex * -1.7}s`;
-    });
   }
 
   function setupControls(ascii) {

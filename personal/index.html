@@ -24,29 +24,24 @@
       </header>
 
       <section class="world-stage" aria-label="Personal interests navigator">
-        <div class="halo-carousel" aria-hidden="true">
-          <img class="halo-image" alt="">
-          <img class="halo-image" alt="">
-          <img class="halo-image" alt="">
-          <img class="halo-image" alt="">
-          <img class="halo-image" alt="">
+        <div class="ascii-nav">
+          <button class="stage-arrow" type="button" data-previous aria-label="Previous category">‹</button>
+          <canvas id="asciiStage" aria-label="Select a personal category"></canvas>
+          <button class="stage-arrow" type="button" data-next aria-label="Next category">›</button>
         </div>
-        <canvas id="asciiStage" aria-label="Select a personal category"></canvas>
         <div class="stage-copy">
           <div class="stage-category">TRAVEL</div>
           <p class="stage-description">Places, routes and the stories they leave behind.</p>
         </div>
-        <div class="stage-controls">
-          <button class="stage-button" type="button" data-previous aria-label="Previous category">‹</button>
-          <button class="stage-button" type="button" data-lock>🔓 AUTO</button>
-          <button class="stage-button" type="button" data-next aria-label="Next category">›</button>
+        <div class="stage-lock-row">
+          <button class="stage-button stage-lock" type="button" data-lock aria-label="Lock category rotation">🔓 AUTO</button>
         </div>
       </section>
 
       <section class="world-section" id="about">
         <div class="section-label">ABOUT THIS WORLD</div>
         <h2>The parts that make the person.</h2>
-        <p class="about-copy">Outside work, I am usually following a <a class="about-link" href="travel.html" data-image="assets/gallery/gallery_image_25.jpeg" data-preview="Places, routes and the stories they leave behind.">new route</a>, carrying a <a class="about-link" href="books.html" data-image="assets/gallery/gallery_image_30.jpeg" data-preview="Books, notes and ideas that stay with me.">book</a>, showing up for <a class="about-link" href="communities.html" data-image="assets/gallery/gallery_image_16.jpeg" data-preview="People, communities and the spaces between us.">community</a> or making time for <a class="about-link" href="hobbies.html" data-image="assets/gallery/gallery_image_27.jpeg" data-preview="Small hobbies and wonderfully unnecessary rabbit holes.">small hobbies</a>.</p>
+        <p class="about-copy">Outside work, I am usually following a <a class="about-link" href="travel.html" data-image="assets/gallery/gallery_image_25.jpeg" data-preview="Places, routes and the stories they leave behind.">new route</a>, carrying a <a class="about-link" href="books.html" data-image="assets/gallery/gallery_image_30.jpeg" data-preview="Books, notes and ideas that stay with me.">book</a>, showing up for <a class="about-link" href="communities.html" data-image="assets/gallery/gallery_image_16.jpeg" data-preview="Meetups, people and the spaces between us.">meetups and people</a> or making time for <a class="about-link" href="hobbies.html" data-image="assets/gallery/gallery_image_27.jpeg" data-preview="Small hobbies and wonderfully unnecessary rabbit holes.">small hobbies</a>.</p>
       </section>
 
       <section class="world-section contact-layout" id="contact">
@@ -69,10 +64,10 @@
   </div>
 
   <script>window.WORLD_CONFIG = { items: [
-    { label: "TRAVEL", artText: "GO", description: "Places, routes and the stories they leave behind.", gallery: ["assets/gallery/gallery_image_25.jpeg", "assets/gallery/gallery_image_26.jpeg", "assets/gallery/gallery_image_27.jpeg", "assets/gallery/gallery_image_28.jpeg", "assets/gallery/gallery_image_29.jpeg"], page: "personal/travel.html" },
-    { label: "BOOKS", artText: "READ", description: "Books, notes and ideas that stay with me.", gallery: ["assets/gallery/gallery_image_30.jpeg", "assets/gallery/gallery_image_31.jpeg", "assets/gallery/gallery_image_12.jpeg", "assets/gallery/gallery_image_18.jpeg"], page: "personal/books.html" },
-    { label: "COMMUNITIES", artText: "US", description: "People and the spaces between us.", gallery: ["assets/gallery/gallery_image_0.jpeg", "assets/gallery/gallery_image_11.jpeg", "assets/gallery/gallery_image_16.jpeg", "assets/gallery/gallery_image_20.png"], page: "personal/communities.html" },
-    { label: "HOBBIES", artText: "PLAY", description: "Small hobbies and unnecessary rabbit holes.", gallery: ["assets/gallery/gallery_image_2.jpeg", "assets/gallery/gallery_image_4.jpeg", "assets/gallery/gallery_image_9.jpeg", "assets/gallery/gallery_image_14.png"], page: "personal/hobbies.html" }
+    { label: "TRAVEL", shape: "suitcase", description: "Places, routes and the stories they leave behind.", gallery: ["assets/gallery/gallery_image_25.jpeg", "assets/gallery/gallery_image_26.jpeg", "assets/gallery/gallery_image_27.jpeg", "assets/gallery/gallery_image_28.jpeg", "assets/gallery/gallery_image_29.jpeg"], page: "personal/travel.html" },
+    { label: "BOOKS", shape: "openbook", description: "Books, notes and ideas that stay with me.", gallery: ["assets/gallery/gallery_image_30.jpeg", "assets/gallery/gallery_image_31.jpeg", "assets/gallery/gallery_image_12.jpeg", "assets/gallery/gallery_image_18.jpeg"], page: "personal/books.html" },
+    { label: "MEETUPS / PEOPLE", shape: "chat", description: "People, gatherings and the spaces between us.", gallery: ["assets/gallery/gallery_image_0.jpeg", "assets/gallery/gallery_image_11.jpeg", "assets/gallery/gallery_image_16.jpeg", "assets/gallery/gallery_image_20.png"], page: "personal/communities.html" },
+    { label: "HOBBIES", shape: "camera", description: "Small hobbies and unnecessary rabbit holes.", gallery: ["assets/gallery/gallery_image_2.jpeg", "assets/gallery/gallery_image_4.jpeg", "assets/gallery/gallery_image_9.jpeg", "assets/gallery/gallery_image_14.png"], page: "personal/hobbies.html" }
   ] };</script>
   <script src="../js/world.js"></script>
 </body>
