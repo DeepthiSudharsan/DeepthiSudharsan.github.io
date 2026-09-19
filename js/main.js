@@ -210,14 +210,16 @@ const FIELD_CHARS =
   "·•";
 
 
-const FIELD_WIDTH = 58;
-const FIELD_HEIGHT = 28;
+// Keep the grid dense enough to feel like a texture, but not so dense that
+// the characters become unreadable inside the cards.
+const FIELD_WIDTH = 52;
+const FIELD_HEIGHT = 26;
 
-const FIELD_BASE_ALPHA = 0.045;
-const FIELD_SHAPE_ALPHA = 0.88;
+const FIELD_BASE_ALPHA = 0.035;
+const FIELD_SHAPE_ALPHA = 0.92;
 
-const SHAPE_DISPLAY_TIME = 2600;
-const SHAPE_TRANSITION_TIME = 1200;
+const SHAPE_DISPLAY_TIME = 2400;
+const SHAPE_TRANSITION_TIME = 1500;
 
 
 /* ---------------------------------------------------------
@@ -269,8 +271,12 @@ function createTextMask(text) {
 
   const offscreen = document.createElement("canvas");
 
-  offscreen.width = 1000;
-  offscreen.height = 500;
+  // Render at a higher resolution, then average each grid cell. Sampling one
+  // pixel per cell made thin parts of letters disappear unpredictably.
+  const scale = 8;
+
+  offscreen.width = FIELD_WIDTH * scale;
+  offscreen.height = FIELD_HEIGHT * scale;
 
   const ctx = offscreen.getContext("2d");
 
@@ -285,43 +291,44 @@ function createTextMask(text) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
+  const maxFontSize = offscreen.height * 0.78;
+  let fontSize = maxFontSize;
+
   ctx.font =
-    'bold 245px "Arial Black", Arial, sans-serif';
+    `900 ${fontSize}px "Arial Black", Arial, sans-serif`;
+
+  const measuredWidth = ctx.measureText(text).width;
+
+  if (measuredWidth > offscreen.width * 0.88) {
+    fontSize *= (offscreen.width * 0.88) / measuredWidth;
+    ctx.font =
+      `900 ${fontSize}px "Arial Black", Arial, sans-serif`;
+  }
 
   ctx.fillText(
     text,
     offscreen.width / 2,
-    offscreen.height / 2
+    offscreen.height / 2 + fontSize * 0.04
   );
 
-  const pixels = ctx.getImageData(
-    0,
-    0,
-    offscreen.width,
-    offscreen.height
-  );
+  const pixels = ctx.getImageData(0, 0, offscreen.width, offscreen.height);
 
   for (let row = 0; row < FIELD_HEIGHT; row++) {
     for (let col = 0; col < FIELD_WIDTH; col++) {
+      let alphaTotal = 0;
 
-      const px = Math.floor(
-        (col + 0.5) *
-        offscreen.width /
-        FIELD_WIDTH
-      );
+      for (let sampleY = 0; sampleY < scale; sampleY++) {
+        for (let sampleX = 0; sampleX < scale; sampleX++) {
+          const px = col * scale + sampleX;
+          const py = row * scale + sampleY;
+          alphaTotal += pixels.data[(py * offscreen.width + px) * 4 + 3];
+        }
+      }
 
-      const py = Math.floor(
-        (row + 0.5) *
-        offscreen.height /
-        FIELD_HEIGHT
-      );
+      const averageAlpha = alphaTotal / (255 * scale * scale);
 
-      const index =
-        (py * offscreen.width + px) * 4;
-
-      const alpha = pixels.data[index + 3] / 255;
-
-      mask[row][col] = alpha;
+      // Increase separation between the faint atmosphere and the actual form.
+      mask[row][col] = Math.pow(averageAlpha, 0.72);
     }
   }
 
@@ -372,7 +379,7 @@ function createHeartMask() {
 function createNetworkMask() {
   const mask = createEmptyMask();
 
-  function point(x, y, radius = 1.6) {
+  function point(x, y, radius = 1.9) {
     for (let row = 0; row < FIELD_HEIGHT; row++) {
       for (let col = 0; col < FIELD_WIDTH; col++) {
 
@@ -389,7 +396,7 @@ function createNetworkMask() {
     }
   }
 
-  function line(x1, y1, x2, y2, thickness = 0.85) {
+  function line(x1, y1, x2, y2, thickness = 1.05) {
 
     const steps = 100;
 
@@ -484,12 +491,12 @@ function createNetworkMask() {
       nodes[a][1],
       nodes[b][0],
       nodes[b][1],
-      0.7
+      1.05
     );
   });
 
   nodes.forEach(([x, y]) => {
-    point(x, y, 1.75);
+    point(x, y, 2.0);
   });
 
   return softenMask(mask);
@@ -846,8 +853,8 @@ class ASCIIField {
 
     const fontSize =
       Math.min(
-        cellHeight * 1.18,
-        cellWidth * 1.45
+        cellHeight * 1.08,
+        cellWidth / 0.62
       );
 
     ctx.font =
@@ -954,8 +961,8 @@ class ASCIIField {
         */
 
         alpha *=
-          0.88 +
-          shimmer * 0.16;
+          0.86 +
+          shimmer * 0.2;
 
 
         alpha =
@@ -986,7 +993,7 @@ class ASCIIField {
           ) / 2;
 
 
-        if (shapeStrength > 0.45) {
+        if (shapeStrength > 0.16) {
 
           /*
              Shape characters:
@@ -1009,7 +1016,7 @@ class ASCIIField {
             `rgba(${r}, ${g}, ${b}, ${alpha * 0.35})`;
 
           ctx.shadowBlur =
-            shapeStrength * 5;
+            shapeStrength * 4;
 
         } else {
 
