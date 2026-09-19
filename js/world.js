@@ -11,6 +11,13 @@
 
   if (!config) return;
 
+  const mentorshipIndex = config.items.findIndex((item) => item.label === "MENTORSHIP");
+  const awardsIndex = config.items.findIndex((item) => item.label === "AWARDS");
+  if (mentorshipIndex >= 0 && awardsIndex > mentorshipIndex) {
+    const [awards] = config.items.splice(awardsIndex, 1);
+    config.items.splice(mentorshipIndex, 0, awards);
+  }
+
   document.querySelectorAll(".world-footer").forEach((footer) => {
     footer.textContent = "DEEPTHI SUDHARSAN";
   });
@@ -652,17 +659,30 @@
     setText(text) {
       this.text = text.toUpperCase();
       this.canvas.setAttribute("aria-label", `${text} category`);
-      const source = this.text.split("").map((letter) => this.patterns[letter] || ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]);
-      const sourceWidth = source.length * 5 + Math.max(0, source.length - 1);
       this.mask = Array.from({ length: this.rows * this.cols }, () => 0);
-      for (let row = 0; row < this.rows; row++) {
-        for (let col = 0; col < this.cols; col++) {
-          const sourceCol = Math.min(sourceWidth - 1, Math.floor(col * sourceWidth / this.cols));
-          const letterIndex = Math.floor(sourceCol / 6);
-          const letterCol = sourceCol % 6;
-          this.mask[row * this.cols + col] = source[letterIndex]?.[row]?.[letterCol] === "1" ? 1 : 0;
+      const lines = this.text === "MENTORSHIP"
+        ? ["MENTOR", "SHIP"]
+        : this.text === "MEETUPS / PEOPLE"
+          ? ["MEETUPS", "PEOPLE"]
+          : [this.text];
+      lines.forEach((line, lineIndex) => {
+        const source = line.split("").map((letter) => this.patterns[letter] || ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]);
+        const sourceWidth = source.length * 5 + Math.max(0, source.length - 1);
+        const drawWidth = Math.min(this.cols, sourceWidth);
+        const startCol = Math.floor((this.cols - drawWidth) / 2);
+        const outputRows = lines.length === 1 ? this.rows : 3;
+        const startRow = lines.length === 1 ? 0 : lineIndex * 4;
+        for (let row = 0; row < outputRows; row++) {
+          const patternRow = lines.length === 1 ? row : [0, 3, 6][row];
+          for (let offset = 0; offset < drawWidth; offset++) {
+            const sourceCol = Math.min(sourceWidth - 1, Math.floor(offset * sourceWidth / drawWidth));
+            const letterIndex = Math.floor(sourceCol / 6);
+            const letterCol = sourceCol % 6;
+            const targetRow = startRow + row;
+            if (source[letterIndex]?.[patternRow]?.[letterCol] === "1") this.mask[targetRow * this.cols + startCol + offset] = 1;
+          }
         }
-      }
+      });
     }
 
     draw(time) {
@@ -679,8 +699,7 @@
         const inside = this.mask[index] || 0;
         const shimmer = (Math.sin(time * 0.0015 + cell.phase) + 1) / 2;
         if (inside > 0.18) {
-          const categoryGlyphs = "@#%*+=";
-          cell.char = categoryGlyphs[Math.floor((time * 0.002 + cell.phase + index) % categoryGlyphs.length)];
+          cell.char = Math.floor(time * 0.001 + cell.phase) % 9 === 0 ? "@" : "#";
         } else if (Math.random() < 0.025) {
           cell.char = randomChar();
         }
@@ -711,6 +730,11 @@
     const items = document.querySelector("[data-category-items]");
     const link = document.querySelector("[data-category-link]");
     const showcase = document.querySelector("[data-research-showcase]");
+    const mentorshipShowcase = document.querySelector("[data-mentorship-showcase]");
+    const mentorshipStats = document.querySelector("[data-mentorship-stats]");
+    const mentorshipCountries = document.querySelector("[data-mentorship-countries]");
+    const mentorshipProfiles = document.querySelector("[data-mentorship-profiles]");
+    const mentorshipTestimonials = document.querySelector("[data-mentorship-testimonials]");
     const standardContent = document.querySelector(".category-content");
     const papers = document.querySelector("[data-research-papers]");
     const talks = document.querySelector("[data-research-talks]");
@@ -718,8 +742,10 @@
 
     const content = item.content || { intro: item.description, items: [] };
     const isResearch = item.special === "research";
+    const isMentorship = Boolean(content.mentorship);
     if (showcase) showcase.hidden = !isResearch;
-    if (standardContent) standardContent.hidden = isResearch;
+    if (mentorshipShowcase) mentorshipShowcase.hidden = !isMentorship;
+    if (standardContent) standardContent.hidden = isResearch || isMentorship;
     if (title) title.textContent = item.label;
     if (intro) intro.textContent = content.intro;
     if (kicker) kicker.textContent = item.label;
@@ -739,6 +765,92 @@
     if (link) {
       link.hidden = false;
       link.href = `${root}/${item.page}`;
+    }
+
+    if (isMentorship && mentorshipShowcase) {
+      const mentorship = content.mentorship;
+      const stats = mentorship.stats;
+      mentorshipStats.innerHTML = "";
+      const countryBreakdown = mentorship.countries.map((country) => `${country.flag} ${country.name} · ${country.count}`).join(" · ");
+      [["STUDENTS", stats.students, stats.studentsByPlatform.join(" · ")], ["HOURS TAUGHT", stats.hours, stats.hoursByPlatform.join(" · ")], ["COUNTRIES", stats.countries, countryBreakdown], ["RATING · 62 REVIEWS", stats.rating, stats.ratingBreakdown.join(" · ")], ["TESTIMONIALS", stats.testimonials, "Preply · 4 · Topmate · 56 · Unstop · 1"]].forEach(([label, value, tooltip]) => {
+        const card = document.createElement("div");
+        card.className = "mentorship-stat";
+        if (tooltip) {
+          card.dataset.tooltip = tooltip;
+          card.title = tooltip;
+        }
+        const number = document.createElement("strong");
+        number.textContent = value;
+        const caption = document.createElement("span");
+        caption.textContent = label;
+        card.append(number, caption);
+        mentorshipStats.appendChild(card);
+      });
+      const updated = document.createElement("span");
+      updated.className = "mentorship-updated";
+      updated.textContent = `STATS LAST UPDATED · ${stats.updated}`;
+      mentorshipStats.appendChild(updated);
+
+      mentorshipCountries.innerHTML = "";
+      mentorship.countries.forEach((country) => {
+        const entry = document.createElement("div");
+        entry.className = "mentorship-country";
+        entry.innerHTML = `<span class="mentorship-flag" aria-hidden="true">${country.flag}</span><strong>${country.count}</strong><span>${country.name}</span>`;
+        mentorshipCountries.appendChild(entry);
+      });
+
+      mentorshipProfiles.innerHTML = "";
+      mentorship.profiles.forEach((profile) => {
+        const card = document.createElement("a");
+        card.className = "mentorship-profile";
+        card.href = profile.href;
+        card.target = "_blank";
+        card.rel = "noreferrer";
+        card.innerHTML = `<strong>${profile.name} ↗</strong><span>${profile.detail}</span><em>BOOK A SESSION</em>`;
+        mentorshipProfiles.appendChild(card);
+      });
+
+      let testimonialPage = 0;
+      const testimonialsPerPage = 8;
+      const renderTestimonials = () => {
+        mentorshipTestimonials.innerHTML = "";
+        const label = document.createElement("div");
+        label.className = "mentorship-section-label";
+        label.textContent = "TESTIMONIALS";
+        mentorshipTestimonials.appendChild(label);
+        const start = testimonialPage * testimonialsPerPage;
+        mentorship.testimonials.slice(start, start + testimonialsPerPage).forEach((testimonial) => {
+          const card = document.createElement("article");
+          card.className = "mentorship-testimonial";
+          const quote = document.createElement("p");
+          quote.textContent = `“${testimonial.quote}”`;
+          const footer = document.createElement("footer");
+          const person = document.createElement("strong");
+          const details = document.createElement("span");
+          person.textContent = testimonial.name;
+          details.textContent = `${testimonial.country} · ${testimonial.platform} · ${testimonial.rating} · ${testimonial.date}`;
+          footer.append(person, details);
+          card.append(quote, footer);
+          mentorshipTestimonials.appendChild(card);
+        });
+        const totalPages = Math.ceil(mentorship.testimonials.length / testimonialsPerPage);
+        const controls = document.createElement("div");
+        controls.className = "mentorship-testimonial-controls";
+        const previous = document.createElement("button");
+        const next = document.createElement("button");
+        const page = document.createElement("span");
+        previous.type = next.type = "button";
+        previous.textContent = "‹";
+        next.textContent = "›";
+        page.textContent = `PAGE ${testimonialPage + 1}/${totalPages} · ${mentorship.testimonials.length} LOADED / ${stats.testimonials} TOTAL`;
+        previous.disabled = testimonialPage === 0;
+        next.disabled = testimonialPage === totalPages - 1;
+        previous.addEventListener("click", () => { testimonialPage -= 1; renderTestimonials(); });
+        next.addEventListener("click", () => { testimonialPage += 1; renderTestimonials(); });
+        controls.append(previous, page, next);
+        mentorshipTestimonials.appendChild(controls);
+      };
+      renderTestimonials();
     }
 
     if (isResearch) {
