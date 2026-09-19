@@ -101,8 +101,13 @@
       this.maskCanvas.height = 360;
       this.maskCtx.clearRect(0, 0, 720, 360);
       // Use the same high-resolution approach as the successful 9—5 artwork:
-      // draw a clean silhouette first, then reduce it into the ASCII grid.
-      this.drawShape(item.shape);
+      // draw a clean typographic mark or silhouette first, then reduce it into
+      // the ASCII grid.
+      if (item.artText) {
+        this.drawTextMask(item.artText);
+      } else {
+        this.drawShape(item.shape);
+      }
 
       const pixels = this.maskCtx.getImageData(0, 0, 720, 360).data;
       this.maskGrid = new Float32Array(this.cols * this.rows);
@@ -129,6 +134,23 @@
           this.maskGrid[row * this.cols + col] = Math.min(1, total / count * 1.65);
         }
       }
+    }
+
+    drawTextMask(text) {
+      const ctx = this.maskCtx;
+      ctx.fillStyle = "#fff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      let fontSize = text.length > 5 ? 150 : 210;
+      ctx.font = `900 ${fontSize}px Arial Black, Arial, sans-serif`;
+
+      while (ctx.measureText(text).width > 620) {
+        fontSize -= 5;
+        ctx.font = `900 ${fontSize}px Arial Black, Arial, sans-serif`;
+      }
+
+      ctx.fillText(text, 360, 180 + fontSize * 0.03);
     }
 
     drawAsciiShape(shape) {

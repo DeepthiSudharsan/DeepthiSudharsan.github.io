@@ -1,27 +1,86 @@
 # Deepthi Sudharsan | Portfolio
 
-Welcome to my portfolio! This repository contains the source code for my personal website, showcasing my journey as an applied AI engineer.
+An interactive portfolio for Deepthi Sudharsan, an applied AI engineer working across AI products, research, communication and mentorship.
 
-## 👋 About Me
-I am **Deepthi Sudharsan**, an **applied AI engineer** focused on bridging **AI innovation** and **real product impact**. I am an AI Engineer at RiskSpan, with prior experience as a Data Scientist at InvestCloud, Research Fellow at Microsoft Research India, Technology Consulting Intern at PwC India, and MLE Intern at TMLC. I hold a B.Tech in Artificial Intelligence.
+The site is designed as a two-world experience:
 
-## 🚀 Built With
-This portfolio was built using **Google Antigravity**, a powerful agentic AI coding assistant.
+- **AI 9—5 / Professional** — product, research, podcast and talks, mentorship, and awards.
+- **5—9 / Personal** — travel, books, communities, and hobbies.
 
-## 🌐 Deployed Version
-The live version of this portfolio is hosted on GitHub Pages:
-👉 **[deepthisudharsan.github.io](https://deepthisudharsan.github.io/)**
+Both worlds use a translucent pastel Matrix rain background, dynamic ASCII typography, orbiting gallery imagery, category navigation, hover previews, and contact sections.
 
-### 🧭 How to Navigate
-- **Portfolio Home**: The main landing page features an interactive experience showcasing my journey. Just scroll to explore!
-- **Interactivity**: You can click on the 3D cards to explore specific sections like Research, Experience, and Skills.
-- **Navigation Menu**: Use the "Navigate ▾" dropdown at the top left to switch between the main **Portfolio** and my **CV / Resume**.
+## Run locally
 
-## 🛠️ Troubleshooting & Caching
-If you've visited the site before and things look outdated or elements aren't loading correctly, it's likely due to your browser's cache.
+From the repository root, start a local static server:
 
-- **Hard Refresh**: Press `Ctrl + Shift + R` (Windows/Linux) or `Cmd + Shift + R` (Mac) to bypass the cache and load the latest version.
-- **Deployment Delay**: GitHub Pages can take a few minutes to reflect new changes after a push. You can monitor the progress in the **Actions** tab of this repository.
+```bash
+python3 -m http.server 8000 && open http://localhost:8000
+```
+
+Then open [http://localhost:8000](http://localhost:8000) in your browser.
+
+The local server is recommended because the site uses relative asset paths and shared JavaScript files across the root, professional, and personal pages.
+
+Press `Ctrl + C` in the terminal to stop the server.
+
+## Project structure
+
+```text
+.
+├── index.html                  # Choose-your-world landing page
+├── css/
+│   ├── style.css               # Root landing-page styles
+│   └── world.css               # Shared professional/personal styles
+├── js/
+│   ├── main.js                 # Root page Matrix rain and ASCII cards
+│   └── world.js                # Shared world-page animation and navigation
+├── professional/
+│   ├── index.html              # Professional world
+│   ├── build.html              # Product
+│   ├── research.html           # Research
+│   ├── speak.html              # Podcast and talks
+│   ├── mentor.html             # Mentorship
+│   └── awards.html             # Awards
+├── personal/
+│   ├── index.html              # Personal world
+│   ├── travel.html
+│   ├── books.html
+│   ├── communities.html
+│   └── hobbies.html
+└── assets/
+    ├── gallery/                # Orbiting gallery imagery
+    ├── home-page-cards/        # Category and detail-page artwork
+    ├── publications/
+    ├── companies/
+    └── backgrounds/
+```
+
+## Navigation
+
+On the root page, choose either Professional or Personal. Inside each world:
+
+- The central ASCII artwork changes categories automatically.
+- The gallery images orbit around the artwork.
+- Use the lock button to pause automatic category changes.
+- Once locked, use the previous and next controls to browse manually.
+- Click the central artwork to open the selected category page.
+- Hover over dotted-underlined About links to preview related content.
+
+## Deployment
+
+The live version is hosted on GitHub Pages:
+
+[deepthisudharsan.github.io](https://deepthisudharsan.github.io/)
+
+## Troubleshooting
+
+If the site appears outdated after a deployment, perform a hard refresh:
+
+- macOS: `Cmd + Shift + R`
+- Windows/Linux: `Ctrl + Shift + R`
+
+GitHub Pages may also take a few minutes to publish changes after a push.
 
 ---
-Built with ❤️ and Antigravity.
+
+Built with ❤️ and Codex.
