@@ -5,9 +5,9 @@ An interactive portfolio for Deepthi Sudharsan, an applied AI engineer working a
 The site is designed as a two-world experience:
 
 - **9—5 / Professional** — product, research, podcast and talks, mentorship, and awards.
-- **5—9 / Personal** — travel, books, communities, and hobbies.
+- **5—9 / Personal** — travel, books, meetups / people, and hobbies.
 
-Both worlds use a translucent pastel Matrix rain background, dynamic ASCII typography, orbiting gallery imagery, category navigation, hover previews, and contact sections.
+Both worlds use a translucent pastel Matrix rain background, dynamic ASCII typography, arrow-based category navigation, inline content panels, and contact sections.
 
 ## Run locally
 
@@ -45,10 +45,10 @@ Press `Ctrl + C` in the terminal to stop the server.
 │   ├── index.html              # Personal world
 │   ├── travel.html
 │   ├── books.html
-│   ├── communities.html
+│   ├── communities.html         # Meetups / People
 │   └── hobbies.html
 └── assets/
-    ├── gallery/                # Orbiting gallery imagery
+    ├── gallery/                # Supporting gallery imagery
     ├── home-page-cards/        # Category and detail-page artwork
     ├── publications/
     ├── companies/
@@ -57,14 +57,12 @@ Press `Ctrl + C` in the terminal to stop the server.
 
 ## Navigation
 
-On the root page, choose either Professional or Personal. Inside each world:
+On the root page, choose either Professional or Personal. The root page also contains the single shared About section. Inside each world:
 
 - The central ASCII artwork changes categories automatically.
-- The gallery images orbit around the artwork.
-- Use the lock button to pause automatic category changes.
-- Once locked, use the previous and next controls to browse manually.
-- Click the central artwork to open the selected category page.
-- Hover over dotted-underlined About links to preview related content.
+- Use the previous and next controls beside the ASCII artwork to browse categories.
+- The selected category's content appears inline below the artwork.
+- Use `OPEN CATEGORY` when a dedicated detail page is needed.
 
 ## Deployment
 

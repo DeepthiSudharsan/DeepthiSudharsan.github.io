@@ -33,15 +33,19 @@
           <div class="stage-category">TRAVEL</div>
           <p class="stage-description">Places, routes and the stories they leave behind.</p>
         </div>
-        <div class="stage-lock-row">
-          <button class="stage-button stage-lock" type="button" data-lock aria-label="Lock category rotation">🔓 AUTO</button>
-        </div>
       </section>
 
-      <section class="world-section" id="about">
-        <div class="section-label">ABOUT THIS WORLD</div>
-        <h2>The parts that make the person.</h2>
-        <p class="about-copy">Outside work, I am usually following a <a class="about-link" href="travel.html" data-image="assets/gallery/gallery_image_25.jpeg" data-preview="Places, routes and the stories they leave behind.">new route</a>, carrying a <a class="about-link" href="books.html" data-image="assets/gallery/gallery_image_30.jpeg" data-preview="Books, notes and ideas that stay with me.">book</a>, showing up for <a class="about-link" href="communities.html" data-image="assets/gallery/gallery_image_16.jpeg" data-preview="Meetups, people and the spaces between us.">meetups and people</a> or making time for <a class="about-link" href="hobbies.html" data-image="assets/gallery/gallery_image_27.jpeg" data-preview="Small hobbies and wonderfully unnecessary rabbit holes.">small hobbies</a>.</p>
+      <section class="category-panel" id="category-content" aria-live="polite">
+        <div>
+          <div class="section-label">SELECTED THREAD</div>
+          <h2 data-category-title>TRAVEL</h2>
+          <p class="category-intro" data-category-intro>Places, routes and the stories they leave behind.</p>
+        </div>
+        <div class="category-content">
+          <h3 data-category-kicker>PERSONAL INDEX</h3>
+          <div class="category-items" data-category-items></div>
+          <a class="category-link" data-category-link href="travel.html">OPEN CATEGORY →</a>
+        </div>
       </section>
 
       <section class="world-section contact-layout" id="contact">
@@ -55,7 +59,7 @@
           <label>NAME<input name="name" autocomplete="name" required></label>
           <label>EMAIL<input type="email" name="email" autocomplete="email" required></label>
           <label>MESSAGE<textarea name="message" required></textarea></label>
-          <button class="world-submit" type="submit">SEND TRANSMISSION →</button>
+          <button class="world-submit" type="submit">SEND MESSAGE →</button>
           <div class="form-status" aria-live="polite"></div>
         </form>
       </section>
@@ -64,10 +68,10 @@
   </div>
 
   <script>window.WORLD_CONFIG = { items: [
-    { label: "TRAVEL", shape: "suitcase", description: "Places, routes and the stories they leave behind.", gallery: ["assets/gallery/gallery_image_25.jpeg", "assets/gallery/gallery_image_26.jpeg", "assets/gallery/gallery_image_27.jpeg", "assets/gallery/gallery_image_28.jpeg", "assets/gallery/gallery_image_29.jpeg"], page: "personal/travel.html" },
-    { label: "BOOKS", shape: "openbook", description: "Books, notes and ideas that stay with me.", gallery: ["assets/gallery/gallery_image_30.jpeg", "assets/gallery/gallery_image_31.jpeg", "assets/gallery/gallery_image_12.jpeg", "assets/gallery/gallery_image_18.jpeg"], page: "personal/books.html" },
-    { label: "MEETUPS / PEOPLE", shape: "chat", description: "People, gatherings and the spaces between us.", gallery: ["assets/gallery/gallery_image_0.jpeg", "assets/gallery/gallery_image_11.jpeg", "assets/gallery/gallery_image_16.jpeg", "assets/gallery/gallery_image_20.png"], page: "personal/communities.html" },
-    { label: "HOBBIES", shape: "camera", description: "Small hobbies and unnecessary rabbit holes.", gallery: ["assets/gallery/gallery_image_2.jpeg", "assets/gallery/gallery_image_4.jpeg", "assets/gallery/gallery_image_9.jpeg", "assets/gallery/gallery_image_14.png"], page: "personal/hobbies.html" }
+    { label: "TRAVEL", shape: "suitcase", description: "Places, routes and the stories they leave behind.", content: { intro: "Travel gives me a reason to look more closely at ordinary details.", items: [["Routes", "Places, walks and itineraries worth remembering."], ["Field notes", "Photographs, observations and stories from the road."]], page: "personal/travel.html" } },
+    { label: "BOOKS", shape: "openbook", description: "Books, notes and ideas that stay with me.", content: { intro: "Books are some of my favourite ways to borrow another person’s attention.", items: [["Reading list", "Books I am reading, recommending or returning to."], ["Notes", "Passages and ideas that stayed after the last page."]], page: "personal/books.html" } },
+    { label: "MEETUPS / PEOPLE", shape: "chat", description: "People, gatherings and the spaces between us.", content: { intro: "The best parts of a place are often the people who gather there.", items: [["Meetups", "Gatherings, communities and conversations worth showing up for."], ["People", "A growing archive of collaborators, friends and generous minds."]], page: "personal/communities.html" } },
+    { label: "HOBBIES", shape: "camera", description: "Small hobbies and unnecessary rabbit holes.", content: { intro: "Not everything needs to be productive to be worth keeping.", items: [["Current obsessions", "Small creative detours and things I am learning for fun."], ["Rabbit holes", "Collections, experiments and delightful distractions."]], page: "personal/hobbies.html" } }
   ] };</script>
   <script src="../js/world.js"></script>
 </body>

@@ -12,7 +12,18 @@
   if (!config) return;
 
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=-:;.,~^<>[]{}·•";
-  const pastel = ["#bcecff", "#d8c6ff", "#ffc6df", "#c8f4dd", "#ffe5a8"];
+  const matrixCharacters =
+    "अआइईउऊएकखगघचछजझटठडढणतथदधनपफबभमयरलवशसह" +
+    "அஆஇஈஉஊஎஏகசடதநபமயரலழளறன" +
+    "ಅಆಇಈಉಊಎಏಕಖಗಚಜಟಡತದನಪಬಮಯರಲವಶಸಹ" +
+    "അആഇഈഉഊഎഏകഗചജടഡതദനപബമയരലവശസഹ" +
+    "అఆఇఈఉఊఎఏకఖగచజటడతదనపబమయరలవశసహ" +
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" +
+    "{}[]()<>/\\|=+-*:;,$#@%&_!?~^∆∇λπΣΩ∞≈≠≤≥→←↑↓∫√µ·•°✦+*░▒";
+  const pastel = [
+    "#9BE7FF", "#AEEBFF", "#C7B5FF", "#D8B4FF", "#FFB6D9", "#FFC1DF",
+    "#A8F0D0", "#9DEFD2", "#FFE6A3", "#FFD9A3", "#BFD2FF", "#E7B8FF"
+  ];
 
   function randomChar() { return chars[Math.floor(Math.random() * chars.length)]; }
 
@@ -53,7 +64,7 @@
           if (y < -20 || y > height + 20) continue;
           ctx.globalAlpha = Math.max(0.025, 0.16 - trail * 0.009);
           ctx.fillStyle = pastel[(column + trail) % pastel.length];
-          ctx.fillText(randomChar(), x, y);
+          ctx.fillText(matrixCharacters[Math.floor(Math.random() * matrixCharacters.length)], x, y);
         }
         drops[column] += 0.35 + Math.random() * 0.7;
         if (drops[column] > height + 180) drops[column] = -Math.random() * 300;
@@ -591,26 +602,49 @@
 
   }
 
+  function renderCategoryPanel(item) {
+    const panel = document.querySelector(".category-panel");
+    const title = document.querySelector("[data-category-title]");
+    const intro = document.querySelector("[data-category-intro]");
+    const kicker = document.querySelector("[data-category-kicker]");
+    const items = document.querySelector("[data-category-items]");
+    const link = document.querySelector("[data-category-link]");
+
+    const content = item.content || { intro: item.description, items: [] };
+    if (title) title.textContent = item.label;
+    if (intro) intro.textContent = content.intro;
+    if (kicker) kicker.textContent = item.label;
+    if (items) {
+      items.innerHTML = "";
+      content.items.forEach(([heading, detail]) => {
+        const entry = document.createElement("div");
+        entry.className = "category-item";
+        const entryHeading = document.createElement("strong");
+        const entryDetail = document.createElement("span");
+        entryHeading.textContent = heading;
+        entryDetail.textContent = detail;
+        entry.append(entryHeading, entryDetail);
+        items.appendChild(entry);
+      });
+    }
+    if (link) {
+      link.hidden = false;
+      link.href = `${root}/${item.page}`;
+    }
+  }
+
   function setupControls(ascii) {
-    let locked = false;
-    const lockButton = document.querySelector("[data-lock]");
     const previous = document.querySelector("[data-previous]");
     const next = document.querySelector("[data-next]");
 
     function updateControls() {
-      if (lockButton) lockButton.textContent = locked ? "🔒 LOCKED" : "🔓 AUTO";
-      if (previous) previous.disabled = !locked;
-      if (next) next.disabled = !locked;
+      if (previous) previous.disabled = false;
+      if (next) next.disabled = false;
+      renderCategoryPanel(config.items[ascii.index]);
     }
 
-    lockButton?.addEventListener("click", () => { locked = !locked; updateControls(); });
-    previous?.addEventListener("click", () => { if (locked) ascii.next(-1); });
-    next?.addEventListener("click", () => { if (locked) ascii.next(1); });
-    stage?.addEventListener("click", (event) => {
-      if (event.target.closest("button")) return;
-      window.location.href = `${root}/${config.items[ascii.index].page}`;
-    });
-    setInterval(() => { if (!locked) ascii.next(1); }, 4800);
+    previous?.addEventListener("click", () => { ascii.next(-1); updateControls(); });
+    next?.addEventListener("click", () => { ascii.next(1); updateControls(); });
     updateControls();
   }
 
@@ -640,5 +674,4 @@
   window.renderWorld = renderWorld;
   renderWorld(0);
   if (ascii) setupControls(ascii);
-  setupAboutPreview();
 }());

@@ -33,15 +33,19 @@
           <div class="stage-category">PRODUCT</div>
           <p class="stage-description">Things I have built, shaped and shipped.</p>
         </div>
-        <div class="stage-lock-row">
-          <button class="stage-button stage-lock" type="button" data-lock aria-label="Lock category rotation">🔓 AUTO</button>
-        </div>
       </section>
 
-      <section class="world-section" id="about">
-        <div class="section-label">ABOUT THIS WORLD</div>
-        <h2>The professional side of the story.</h2>
-        <p class="about-copy">I work at the intersection of <a class="about-link" href="build.html" data-image="assets/gallery/gallery_image_0.jpeg" data-preview="Product thinking, prototypes and useful tools.">AI products</a>, <a class="about-link" href="research.html" data-image="assets/gallery/gallery_image_5.jpeg" data-preview="Research questions, papers and experiments.">research</a> and communication. I also make room for <a class="about-link" href="mentor.html" data-image="assets/gallery/gallery_image_15.png" data-preview="Mentoring, teaching and learning in public.">mentorship</a>, <a class="about-link" href="speak.html" data-image="assets/gallery/gallery_image_10.jpeg" data-preview="Conversations, talks and ideas worth sharing.">conversations</a> and the occasional <a class="about-link" href="awards.html" data-image="assets/gallery/gallery_image_20.png" data-preview="Milestones and recognitions along the way.">milestone</a>.</p>
+      <section class="category-panel" id="category-content" aria-live="polite">
+        <div>
+          <div class="section-label">SELECTED THREAD</div>
+          <h2 data-category-title>PRODUCT</h2>
+          <p class="category-intro" data-category-intro>Things I have built, shaped and shipped.</p>
+        </div>
+        <div class="category-content">
+          <h3 data-category-kicker>PROFESSIONAL INDEX</h3>
+          <div class="category-items" data-category-items></div>
+          <a class="category-link" data-category-link href="build.html">OPEN CATEGORY →</a>
+        </div>
       </section>
 
       <section class="world-section contact-layout" id="contact">
@@ -55,7 +59,7 @@
           <label>NAME<input name="name" autocomplete="name" required></label>
           <label>EMAIL<input type="email" name="email" autocomplete="email" required></label>
           <label>MESSAGE<textarea name="message" required></textarea></label>
-          <button class="world-submit" type="submit">SEND TRANSMISSION →</button>
+          <button class="world-submit" type="submit">SEND MESSAGE →</button>
           <div class="form-status" aria-live="polite"></div>
         </form>
       </section>
@@ -64,11 +68,11 @@
   </div>
 
   <script>window.WORLD_CONFIG = { items: [
-    { label: "PRODUCT", shape: "package", description: "Things I have built, shaped and shipped.", gallery: ["assets/gallery/gallery_image_0.jpeg", "assets/gallery/gallery_image_1.png", "assets/gallery/gallery_image_2.jpeg", "assets/gallery/gallery_image_3.jpg", "assets/gallery/gallery_image_4.jpeg"], page: "professional/build.html" },
-    { label: "RESEARCH", shape: "research", description: "Questions, papers and experiments.", gallery: ["assets/gallery/gallery_image_5.jpeg", "assets/gallery/gallery_image_6.jpeg", "assets/gallery/gallery_image_7.png", "assets/gallery/gallery_image_8.jpeg", "assets/gallery/gallery_image_9.jpeg"], page: "professional/research.html" },
-    { label: "PODCAST", shape: "podcast", description: "Conversations, talks and ideas worth sharing.", gallery: ["assets/gallery/gallery_image_10.jpeg", "assets/gallery/gallery_image_11.jpeg", "assets/gallery/gallery_image_12.jpeg", "assets/gallery/gallery_image_13.jpeg", "assets/gallery/gallery_image_14.png"], page: "professional/speak.html" },
-    { label: "MENTORSHIP", shape: "mentorship", description: "Teaching, mentoring and learning in public.", gallery: ["assets/gallery/gallery_image_15.png", "assets/gallery/gallery_image_16.jpeg", "assets/gallery/gallery_image_17.jpeg", "assets/gallery/gallery_image_18.jpeg", "assets/gallery/gallery_image_19.jpeg"], page: "professional/mentor.html" },
-    { label: "AWARDS", shape: "award", description: "Milestones and recognitions along the way.", gallery: ["assets/gallery/gallery_image_20.png", "assets/gallery/gallery_image_21.jpeg", "assets/gallery/gallery_image_22.jpeg", "assets/gallery/gallery_image_23.jpeg", "assets/gallery/gallery_image_24.jpeg"], page: "professional/awards.html" }
+    { label: "PRODUCT", shape: "package", description: "Things I have built, shaped and shipped.", content: { intro: "I like turning ambiguous problems into useful, humane products.", items: [["Product experiments", "Prototypes, systems and tools built around real needs."], ["Selected work", "Case studies and projects will live here as the archive grows."]], page: "professional/build.html" } },
+    { label: "RESEARCH", shape: "research", description: "Questions, papers and experiments.", content: { intro: "Research is where I slow down, ask better questions and follow the evidence.", items: [["Papers and publications", "Work across AI, food computing, law, culture and indigenous datasets."], ["Research notes", "Experiments, datasets and ideas still in motion."]], page: "professional/research.html" } },
+    { label: "PODCAST", shape: "podcast", description: "Conversations, talks and ideas worth sharing.", content: { intro: "I enjoy making difficult ideas approachable through conversation and storytelling.", items: [["Talks and panels", "Speaking, workshops and conversations with curious people."], ["Podcast notes", "Episodes and ideas worth returning to."]], page: "professional/speak.html" } },
+    { label: "MENTORSHIP", shape: "mentorship", description: "Teaching, mentoring and learning in public.", content: { intro: "Good mentorship makes a path feel more visible without choosing it for someone.", items: [["Mentoring", "Guidance for people exploring AI, research and early careers."], ["Teaching", "Workshops, tutoring and resources for learning together."]], page: "professional/mentor.html" } },
+    { label: "AWARDS", shape: "award", description: "Milestones and recognitions along the way.", content: { intro: "A small record of the opportunities and recognitions that shaped the work.", items: [["Recognition", "Awards, fellowships and milestones will be collected here."], ["What came next", "The projects and people each milestone opened up."]], page: "professional/awards.html" } }
   ] };</script>
   <script src="../js/world.js"></script>
 </body>
