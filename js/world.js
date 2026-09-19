@@ -11,7 +11,9 @@
 
   if (!config) return;
 
-  const mentorshipIndex = config.items.findIndex((item) => item.label === "MENTORSHIP");
+  const mentorItem = config.items.find((item) => item.label === "MENTORSHIP");
+  if (mentorItem) mentorItem.label = "MENTOR";
+  const mentorshipIndex = config.items.findIndex((item) => item.label === "MENTOR");
   const awardsIndex = config.items.findIndex((item) => item.label === "AWARDS");
   if (mentorshipIndex >= 0 && awardsIndex > mentorshipIndex) {
     const [awards] = config.items.splice(awardsIndex, 1);
@@ -94,7 +96,8 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d");
       this.items = items;
-      this.index = 0;
+      const savedIndex = Number.parseInt(window.localStorage.getItem(`deepthi:${page}:category`), 10);
+      this.index = Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < items.length ? savedIndex : 0;
       this.maskCanvas = document.createElement("canvas");
       this.maskCtx = this.maskCanvas.getContext("2d");
       this.cols = 48;
@@ -568,6 +571,7 @@
 
     next(direction) {
       this.index = (this.index + direction + this.items.length) % this.items.length;
+      window.localStorage.setItem(`deepthi:${page}:category`, String(this.index));
       this.setMask();
       renderWorld(this.index);
     }
@@ -659,54 +663,34 @@
     setText(text) {
       this.text = text.toUpperCase();
       this.canvas.setAttribute("aria-label", `${text} category`);
-      this.mask = Array.from({ length: this.rows * this.cols }, () => 0);
-      const lines = this.text === "MENTORSHIP"
-        ? ["MENTOR", "SHIP"]
+      const lines = this.text === "MENTOR"
+        ? ["MENTOR"]
         : this.text === "MEETUPS / PEOPLE"
           ? ["MEETUPS", "PEOPLE"]
           : [this.text];
+      this.asciiLines = [];
       lines.forEach((line, lineIndex) => {
         const source = line.split("").map((letter) => this.patterns[letter] || ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]);
-        const sourceWidth = source.length * 5 + Math.max(0, source.length - 1);
-        const drawWidth = Math.min(this.cols, sourceWidth);
-        const startCol = Math.floor((this.cols - drawWidth) / 2);
-        const outputRows = lines.length === 1 ? this.rows : 3;
-        const startRow = lines.length === 1 ? 0 : lineIndex * 4;
-        for (let row = 0; row < outputRows; row++) {
-          const patternRow = lines.length === 1 ? row : [0, 3, 6][row];
-          for (let offset = 0; offset < drawWidth; offset++) {
-            const sourceCol = Math.min(sourceWidth - 1, Math.floor(offset * sourceWidth / drawWidth));
-            const letterIndex = Math.floor(sourceCol / 6);
-            const letterCol = sourceCol % 6;
-            const targetRow = startRow + row;
-            if (source[letterIndex]?.[patternRow]?.[letterCol] === "1") this.mask[targetRow * this.cols + startCol + offset] = 1;
-          }
-        }
+        const patternRows = lines.length === 1 ? [0, 1, 2, 3, 4, 5, 6] : [0, 3, 6];
+        patternRows.forEach((patternRow) => {
+          this.asciiLines.push(source.map((glyph) => glyph[patternRow]).join(" ").replaceAll("0", " ").replaceAll("1", "#"));
+        });
+        if (lineIndex < lines.length - 1) this.asciiLines.push("");
       });
     }
 
     draw(time) {
       const ctx = this.ctx;
       ctx.clearRect(0, 0, this.width, this.height);
-      const cellWidth = this.width / this.cols;
-      const cellHeight = this.height / this.rows;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `${Math.max(8, cellHeight * 0.8)}px "Courier New", monospace`;
-      this.cells.forEach((cell, index) => {
-        const row = Math.floor(index / this.cols);
-        const col = index % this.cols;
-        const inside = this.mask[index] || 0;
-        const shimmer = (Math.sin(time * 0.0015 + cell.phase) + 1) / 2;
-        if (inside > 0.18) {
-          cell.char = Math.floor(time * 0.001 + cell.phase) % 9 === 0 ? "@" : "#";
-        } else if (Math.random() < 0.025) {
-          cell.char = randomChar();
-        }
-        ctx.fillStyle = inside > 0.18
-          ? `rgba(226, 232, 255, ${0.72 + shimmer * 0.25})`
-          : "rgba(185, 204, 235, 0.018)";
-        ctx.fillText(cell.char, (col + 0.5) * cellWidth, (row + 0.5) * cellHeight);
+      const lineHeight = this.height / Math.max(1, this.asciiLines.length);
+      ctx.font = `700 ${Math.max(8, Math.min(13, lineHeight * 0.78))}px "Courier New", monospace`;
+      this.asciiLines.forEach((line, index) => {
+        const shimmer = (Math.sin(time * 0.0015 + index) + 1) / 2;
+        const displayLine = line.replace(/#/g, (_, characterIndex) => (Math.floor(time * 0.001 + characterIndex) % 13 === 0 ? "@" : "#"));
+        ctx.fillStyle = `rgba(226, 232, 255, ${0.78 + shimmer * 0.18})`;
+        ctx.fillText(displayLine, this.width / 2, (index + 0.5) * lineHeight);
       });
       requestAnimationFrame((nextTime) => this.draw(nextTime));
     }
@@ -772,7 +756,8 @@
       const stats = mentorship.stats;
       mentorshipStats.innerHTML = "";
       const countryBreakdown = mentorship.countries.map((country) => `${country.flag} ${country.name} · ${country.count}`).join(" · ");
-      [["STUDENTS", stats.students, stats.studentsByPlatform.join(" · ")], ["HOURS TAUGHT", stats.hours, stats.hoursByPlatform.join(" · ")], ["COUNTRIES", stats.countries, countryBreakdown], ["RATING · 62 REVIEWS", stats.rating, stats.ratingBreakdown.join(" · ")], ["TESTIMONIALS", stats.testimonials, "Preply · 4 · Topmate · 56 · Unstop · 1"]].forEach(([label, value, tooltip]) => {
+      const testimonialTotal = mentorship.testimonials.length;
+      [["STUDENTS", stats.students, stats.studentsByPlatform.join(" · ")], ["HOURS TAUGHT", stats.hours, stats.hoursByPlatform.join(" · ")], ["COUNTRIES", stats.countries, countryBreakdown], ["RATING · 62 REVIEWS", stats.rating, stats.ratingBreakdown.join(" · ")], ["TESTIMONIALS", testimonialTotal, "Preply · 4 · Topmate · 55 · Unstop · 1"]].forEach(([label, value, tooltip]) => {
         const card = document.createElement("div");
         card.className = "mentorship-stat";
         if (tooltip) {
@@ -810,9 +795,12 @@
         mentorshipProfiles.appendChild(card);
       });
 
-      let testimonialPage = 0;
+      const testimonialStateKey = `deepthi:${page}:mentorship-testimonial-page`;
+      let testimonialPage = Number.parseInt(window.localStorage.getItem(testimonialStateKey), 10) || 0;
       const testimonialsPerPage = 8;
       const renderTestimonials = () => {
+        const totalPages = Math.max(1, Math.ceil(mentorship.testimonials.length / testimonialsPerPage));
+        testimonialPage = Math.min(testimonialPage, totalPages - 1);
         mentorshipTestimonials.innerHTML = "";
         const label = document.createElement("div");
         label.className = "mentorship-section-label";
@@ -833,7 +821,6 @@
           card.append(quote, footer);
           mentorshipTestimonials.appendChild(card);
         });
-        const totalPages = Math.ceil(mentorship.testimonials.length / testimonialsPerPage);
         const controls = document.createElement("div");
         controls.className = "mentorship-testimonial-controls";
         const previous = document.createElement("button");
@@ -842,11 +829,23 @@
         previous.type = next.type = "button";
         previous.textContent = "‹";
         next.textContent = "›";
-        page.textContent = `PAGE ${testimonialPage + 1}/${totalPages} · ${mentorship.testimonials.length} LOADED / ${stats.testimonials} TOTAL`;
+        page.textContent = `PAGE ${testimonialPage + 1}/${totalPages} · ${testimonialTotal} TOTAL`;
         previous.disabled = testimonialPage === 0;
         next.disabled = testimonialPage === totalPages - 1;
-        previous.addEventListener("click", () => { testimonialPage -= 1; renderTestimonials(); });
-        next.addEventListener("click", () => { testimonialPage += 1; renderTestimonials(); });
+        const changeTestimonialPage = (direction, event) => {
+          event.preventDefault();
+          const scrollPosition = window.scrollY;
+          event.currentTarget.blur();
+          testimonialPage += direction;
+          window.localStorage.setItem(testimonialStateKey, String(testimonialPage));
+          document.documentElement.style.scrollBehavior = "auto";
+          renderTestimonials();
+          window.scrollTo(0, scrollPosition);
+          requestAnimationFrame(() => window.scrollTo(0, scrollPosition));
+          window.setTimeout(() => { document.documentElement.style.scrollBehavior = ""; }, 0);
+        };
+        previous.addEventListener("click", (event) => changeTestimonialPage(-1, event));
+        next.addEventListener("click", (event) => changeTestimonialPage(1, event));
         controls.append(previous, page, next);
         mentorshipTestimonials.appendChild(controls);
       };
@@ -1015,7 +1014,7 @@
     originalRenderWorld(index);
     if (categoryArt) categoryArt.setText(config.items[index].label);
   };
-  renderWorld(0);
+  renderWorld(ascii ? ascii.index : 0);
   if (ascii) setupControls(ascii);
   setupTalkPreview();
 }());
