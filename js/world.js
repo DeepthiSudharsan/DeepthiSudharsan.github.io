@@ -795,8 +795,7 @@
         mentorshipProfiles.appendChild(card);
       });
 
-      const testimonialStateKey = `deepthi:${page}:mentorship-testimonial-page`;
-      let testimonialPage = Number.parseInt(window.localStorage.getItem(testimonialStateKey), 10) || 0;
+      let testimonialPage = 0;
       const testimonialsPerPage = 8;
       const renderTestimonials = () => {
         const totalPages = Math.max(1, Math.ceil(mentorship.testimonials.length / testimonialsPerPage));
@@ -807,7 +806,8 @@
         label.textContent = "TESTIMONIALS";
         mentorshipTestimonials.appendChild(label);
         const start = testimonialPage * testimonialsPerPage;
-        mentorship.testimonials.slice(start, start + testimonialsPerPage).forEach((testimonial) => {
+        const pageTestimonials = mentorship.testimonials.slice(start, start + testimonialsPerPage);
+        pageTestimonials.forEach((testimonial) => {
           const card = document.createElement("article");
           card.className = "mentorship-testimonial";
           const quote = document.createElement("p");
@@ -821,6 +821,12 @@
           card.append(quote, footer);
           mentorshipTestimonials.appendChild(card);
         });
+        for (let index = pageTestimonials.length; index < testimonialsPerPage; index += 1) {
+          const spacer = document.createElement("article");
+          spacer.className = "mentorship-testimonial mentorship-testimonial-spacer";
+          spacer.setAttribute("aria-hidden", "true");
+          mentorshipTestimonials.appendChild(spacer);
+        }
         const controls = document.createElement("div");
         controls.className = "mentorship-testimonial-controls";
         const previous = document.createElement("button");
@@ -837,7 +843,6 @@
           const scrollPosition = window.scrollY;
           event.currentTarget.blur();
           testimonialPage += direction;
-          window.localStorage.setItem(testimonialStateKey, String(testimonialPage));
           document.documentElement.style.scrollBehavior = "auto";
           renderTestimonials();
           window.scrollTo(0, scrollPosition);
@@ -848,6 +853,10 @@
         next.addEventListener("click", (event) => changeTestimonialPage(1, event));
         controls.append(previous, page, next);
         mentorshipTestimonials.appendChild(controls);
+        if (!mentorshipTestimonials.dataset.lockedHeight) {
+          mentorshipTestimonials.dataset.lockedHeight = "true";
+          mentorshipTestimonials.style.minHeight = `${mentorshipTestimonials.offsetHeight}px`;
+        }
       };
       renderTestimonials();
     }
