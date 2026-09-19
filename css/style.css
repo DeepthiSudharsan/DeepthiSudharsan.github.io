@@ -1,0 +1,643 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(112, 205, 255, 0.10),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(255, 119, 198, 0.08),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(181, 135, 255, 0.07),
+      transparent 30%
+    ),
+    #05070c;
+
+  color: #ffffff;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   MATRIX BACKGROUND
+========================================================= */
+
+#matrixCanvas {
+
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  /*
+    Brighter than before.
+    Still translucent so the content remains dominant.
+  */
+
+  opacity: 0.68;
+}
+
+
+/* =========================================================
+   PORTAL
+========================================================= */
+
+.portal {
+
+  position: relative;
+
+  z-index: 2;
+
+  width:
+    min(
+      1180px,
+      calc(100% - 48px)
+    );
+
+  min-height: 100vh;
+
+  margin: 0 auto;
+
+  padding:
+    80px 0 35px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.portal-header {
+
+  max-width: 760px;
+
+  margin:
+    0 auto 70px;
+
+  text-align: center;
+}
+
+
+.eyebrow {
+
+  margin: 0 0 24px;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+
+  font-size: 11px;
+
+  letter-spacing: 0.28em;
+
+  color:
+    rgba(255, 255, 255, 0.52);
+}
+
+
+.portal-header h1 {
+
+  margin: 0;
+
+  font-size:
+    clamp(48px, 7vw, 88px);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.055em;
+
+  font-weight: 600;
+}
+
+
+.portal-header h1 span {
+
+  color:
+    rgba(255, 255, 255, 0.38);
+}
+
+
+.intro {
+
+  max-width: 500px;
+
+  margin:
+    30px auto 0;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+
+  color:
+    rgba(255, 255, 255, 0.58);
+}
+
+
+/* =========================================================
+   WORLD SELECTOR
+========================================================= */
+
+.world-selector {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 22px;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   WORLD CARD
+========================================================= */
+
+.world-card {
+
+  position: relative;
+
+  min-height: 560px;
+
+  padding: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  text-decoration: none;
+
+  color: white;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.12);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    transform 500ms
+      cubic-bezier(.2,.8,.2,1),
+    border-color 500ms ease,
+    background 500ms ease;
+
+  cursor: pointer;
+}
+
+
+/* Different silhouettes */
+
+.professional-card {
+
+  border-radius:
+    34px 8px 34px 8px;
+}
+
+.personal-card {
+
+  border-radius:
+    8px 34px 8px 34px;
+}
+
+
+/* =========================================================
+   CARD GLOW
+========================================================= */
+
+.world-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 380px;
+  height: 380px;
+
+  border-radius: 50%;
+
+  top: 35%;
+  left: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  filter: blur(100px);
+
+  opacity: 0;
+
+  transition:
+    opacity 600ms ease;
+
+  pointer-events: none;
+}
+
+
+.professional-card::before {
+
+  background:
+    rgba(76, 201, 255, 0.18);
+}
+
+
+.personal-card::before {
+
+  background:
+    rgba(255, 112, 197, 0.18);
+}
+
+
+.world-card:hover {
+
+  transform:
+    translateY(-7px);
+
+  border-color:
+    rgba(255, 255, 255, 0.28);
+}
+
+
+.world-card:hover::before {
+
+  opacity: 1;
+}
+
+
+/* =========================================================
+   TOPLINE
+========================================================= */
+
+.world-topline {
+
+  position: relative;
+
+  z-index: 5;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.15em;
+
+  color:
+    rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================================
+   ASCII ART CONTAINER
+========================================================= */
+
+.ascii-art-container {
+
+  position: relative;
+
+  height: 350px;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+
+/*
+   The canvas itself is the artwork.
+
+   No giant 9—5 image is being placed on top.
+*/
+
+.ascii-art {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  image-rendering: auto;
+}
+
+
+/*
+   Tiny label that tells the visitor
+   which world they're looking at.
+
+   This is deliberately subtle.
+*/
+
+.art-caption {
+
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+
+  font-size: 13px;
+
+  letter-spacing: 0.35em;
+
+  color:
+    rgba(255, 255, 255, 0.13);
+
+  pointer-events: none;
+
+  transition:
+    color 400ms ease;
+}
+
+
+.world-card:hover .art-caption {
+
+  color:
+    rgba(255, 255, 255, 0.22);
+}
+
+
+/* =========================================================
+   BOTTOM
+========================================================= */
+
+.world-bottom {
+
+  position: relative;
+
+  z-index: 5;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding-top: 20px;
+}
+
+
+.world-bottom h2 {
+
+  margin:
+    0 0 9px;
+
+  font-size: 25px;
+
+  font-weight: 500;
+
+  letter-spacing: -0.025em;
+}
+
+
+.world-bottom p {
+
+  max-width: 330px;
+
+  margin: 0;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  color:
+    rgba(255, 255, 255, 0.48);
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.enter-arrow {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.15);
+
+  border-radius: 50%;
+
+  font-size: 19px;
+
+  color:
+    rgba(255, 255, 255, 0.65);
+
+  transition:
+    transform 400ms ease,
+    background 400ms ease;
+}
+
+
+.world-card:hover .enter-arrow {
+
+  transform:
+    translate(3px, -3px);
+
+  background:
+    rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.portal-footer {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-top: 42px;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 0.16em;
+
+  color:
+    rgba(255, 255, 255, 0.27);
+}
+
+
+.footer-dot {
+
+  color:
+    rgba(255, 255, 255, 0.13);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+
+  .portal {
+
+    width:
+      min(
+        calc(100% - 28px),
+        560px
+      );
+
+    padding-top: 55px;
+  }
+
+
+  .portal-header {
+
+    margin-bottom: 45px;
+  }
+
+
+  .portal-header h1 {
+
+    font-size:
+      clamp(46px, 14vw, 70px);
+  }
+
+
+  .world-selector {
+
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+  }
+
+
+  .world-card {
+
+    min-height: 500px;
+  }
+
+
+  .ascii-art-container {
+
+    height: 310px;
+  }
+
+
+  .portal-footer {
+
+    flex-wrap: wrap;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}

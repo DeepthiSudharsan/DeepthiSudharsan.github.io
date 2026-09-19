@@ -1,313 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deepthi Sudharsan | Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/png" href="assets/misc-supporting-assets/Deepthi-ID-photo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
-        rel="stylesheet">
-    <!-- Browser Caching Prevention -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Deepthi Sudharsan</title>
+
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
-    <div class="nav-dropdown">
-        <div class="dropdown-btn">Navigate ▾</div>
-        <div class="dropdown-content">
-            <a href="index.html" class="active">Portfolio</a>
-            <a href="cv.html">CV / Resume</a>
+
+  <!-- Background Matrix Rain -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <main class="portal">
+
+    <header class="portal-header">
+      <p class="eyebrow">DEEPTHI SUDHARSAN</p>
+
+      <h1>
+        Two sides of<br />
+        <span>the same person.</span>
+      </h1>
+
+      <p class="intro">
+        AI, research, building, people, books, places,
+        and everything in between.
+      </p>
+    </header>
+
+
+    <!-- WORLD SELECTOR -->
+
+    <section class="world-selector">
+
+      <!-- PROFESSIONAL -->
+
+      <a
+        class="world-card professional-card"
+        href="professional/index.html"
+        aria-label="Enter professional 9 to 5 world"
+      >
+
+        <div class="world-topline">
+          <span>01</span>
+          <span>AI · WORK · BUILD</span>
         </div>
-    </div>
-    <div class="viewport">
-        <div class="scroll-container">
 
-            <!-- Sticky Track for the 3D Scene -->
-            <div class="content-track">
-                <div class="sticky-scene">
-                    <section class="hero-section">
-                        <h1 class="main-title">Deepthi Sudharsan</h1>
-                        <div class="about-container">
-                            <div class="profile-photo">
-                                <img src="assets/misc-supporting-assets/Deepthi-ID-photo.png" alt="Deepthi Sudharsan">
-                            </div>
-                            <div class="about-section">
-                                <p>I am <span class="highlight">Deepthi Sudharsan</span>, an <span
-                                        class="highlight">applied
-                                        AI engineer</span> focused on bridging <span class="highlight">AI
-                                        innovation</span>
-                                    and <span class="highlight">real product impact</span>.</p>
-                                <p>I am an <span class="highlight">AI Engineer at RiskSpan</span>, with prior
-                                    experience as a <span class="highlight">Data Scientist at InvestCloud</span>, <span
-                                        class="highlight">Research Fellow at Microsoft Research India</span>, <span
-                                        class="highlight">Technology Consulting Intern at PwC India</span>, and <span
-                                        class="highlight">MLE Intern at TMLC</span>. I hold a <span
-                                        class="highlight">B.Tech
-                                        in Artificial Intelligence</span>.</p>
-                            </div>
-                        </div>
-                        <div class="gallery-ticker-wrap">
-                            <div class="gallery-ticker" id="galleryTicker">
-                                <!-- Images will be injected here -->
-                            </div>
-                        </div>
-                        <p class="subtitle">Scroll to explore the journey</p>
-                    </section>
+        <div class="ascii-world">
 
-                    <div class="scene">
-                        <div class="table-surface"></div>
-                        <div class="cards-container" id="cardsContainer">
-                            <!-- Cards will be injected here by JS -->
-                        </div>
-                        <div class="instruction-overlay">Select a card</div>
-                    </div>
-                </div>
-            </div>
+          <div class="ascii-pixels pixels-one">
+            · · ･ · ｡ · · ･
+          </div>
 
-            <!-- Content flowing naturally after the 3D scene unpins -->
+          <div class="ascii-pixels pixels-two">
+            +  ·  ×  ·  +  ·
+          </div>
 
-            <!-- Experience Ticker -->
-            <section class="ticker-section">
-                <div class="ticker-wrap">
-                    <div class="ticker">
-                        <a href="https://www.riskspan.com/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/riskspan.jpeg" class="ticker-logo" alt="RiskSpan Logo">
-                            RiskSpan
-                        </a>
-                        <a href="https://www.investcloud.com/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/investcloud.jpeg" class="ticker-logo" alt="InvestCloud Logo">
-                            InvestCloud
-                        </a>
-                        <a href="https://www.microsoft.com/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/microsoft.png" class="ticker-logo" alt="Microsoft Logo">
-                            Microsoft
-                        </a>
-                        <a href="https://www.pwc.in/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/pwc.png" class="ticker-logo" alt="PwC Logo">
-                            PwC
-                        </a>
-                        <a href="https://www.themlco.com/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/tmlc.jpeg" class="ticker-logo" alt="TMLC Logo">
-                            TMLC
-                        </a>
-                        <!-- Duplicated for seamless loop -->
-                        <a href="https://www.riskspan.com/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/riskspan.jpeg" class="ticker-logo" alt="RiskSpan Logo">
-                            RiskSpan
-                        </a>
-                        <a href="https://www.investcloud.com/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/investcloud.jpeg" class="ticker-logo" alt="InvestCloud Logo">
-                            InvestCloud
-                        </a>
-                        <a href="https://www.microsoft.com/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/microsoft.png" class="ticker-logo" alt="Microsoft Logo">
-                            Microsoft
-                        </a>
-                        <a href="https://www.pwc.in/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/pwc.png" class="ticker-logo" alt="PwC Logo">
-                            PwC
-                        </a>
-                        <a href="https://www.themlco.com/" target="_blank" class="ticker__item">
-                            <img src="assets/companies/tmlc.jpeg" class="ticker-logo" alt="TMLC Logo">
-                            TMLC
-                        </a>
-                    </div>
-                </div>
-            </section>
+          <div class="ascii-main professional-ascii">
+            <span>9</span>
+            <span class="dash">—</span>
+            <span>5</span>
+          </div>
 
-            <!-- News / Updates Timeline -->
-            <section class="timeline-section">
-                <h2 class="section-title">Latest Updates</h2>
-                <div class="timeline">
-                    <!-- Expanded Recent Items -->
-                    <div class="timeline-item">
-                        <div class="date">Apr 2026</div>
-                        <div class="content">Our paper <strong>“UPDESH: Synthesizing Grounded Instruction Tuning Data
-                                for 13 Indic Languages”</strong> has been accepted to <strong>ACL 2026 (main)</strong>.
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Apr 2026</div>
-                        <div class="content">Selected as a <strong>Global Ambassador</strong> for WomenTech Network.
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Mar 2026</div>
-                        <div class="content">Featured by <strong>Google Developer Groups - India</strong> for my work in
-                            making technology truly global.
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Feb 2026</div>
-                        <div class="content">Joined <strong>RiskSpan</strong> as an <strong>AI Engineer</strong>.
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Jan 2026</div>
-                        <div class="content">Paper on <strong>Agentic Visual Storytelling</strong> accepted at
-                            <strong>AAAI EGSAI 2026</strong>.
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Dec 2025</div>
-                        <div class="content">Joined <strong>InvestCloud</strong> as a Data Scientist in the Wealth
-                            Management team.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Dec 2025</div>
-                        <div class="content">Paper accepted & published at <strong>IJCNLP–AACL 2025</strong> on
-                            <em>ELR-1000</em>, a community-generated multimodal dataset for endangered Indic languages.
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Nov 2025</div>
-                        <div class="content">Presented <strong>Kahani</strong> at <strong>ACM COMPASS 2025</strong>.
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Nov 2025</div>
-                        <div class="content">Selected for <strong>McKinsey & Company’s</strong> Next Generation Women
-                            Leaders (APAC 2025).</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="date">Oct 2025</div>
-                        <div class="content">Paper accepted at <strong>MMFood 2025</strong> on Indigenous Indian
-                            datasets.</div>
-                    </div>
+          <div class="ascii-pixels pixels-three">
+            ｡ ·  +  ·  ･  ×
+          </div>
 
-                    <!-- Collapsible Past Items -->
-                    <div class="timeline-past" id="timelinePast">
-                        <div class="timeline-item">
-                            <div class="date">Sep 2025</div>
-                            <div class="content">Selected as an <strong>Advancing Inclusion Scholar</strong> for Grace
-                                Hopper Celebration India 2025.</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">Aug 2025</div>
-                            <div class="content">Presented research at <strong>IndiaHCI 2025</strong> and
-                                <strong>BeyondCHI 2025</strong>.
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">Jul 2025</div>
-                            <div class="content">Completed Research Fellowship at <strong>Microsoft Research
-                                    India</strong>.</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">Nov 2024</div>
-                            <div class="content">Presented <strong>Kahani</strong> at the <strong>Cohere4AI Monthly
-                                    Gathering</strong>.</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">Nov 2024</div>
-                            <div class="content">Attended <strong>Grace Hopper Celebration India 2024</strong> as an
-                                Advancing Inclusion Scholar.</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">Oct 2024</div>
-                            <div class="content"><strong>Kahani</strong> visual storytelling pipeline released as an
-                                arXiv preprint.</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">Sep 2024</div>
-                            <div class="content"><strong>Kahani</strong> Paper accepted at <strong>ACM COMPASS
-                                    2025</strong>.</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">Jul 2023</div>
-                            <div class="content">Joined as a <strong>Research Fellow</strong> at <strong>Microsoft
-                                    Research India</strong>.</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">2023</div>
-                            <div class="content">Published peer-reviewed research across NLP, computer vision, and
-                                signal/image processing.</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">2023</div>
-                            <div class="content">Interned as a <strong>Technology Consulting Intern</strong> at
-                                <strong>PwC India</strong>.
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="date">2023</div>
-                            <div class="content">Worked as an <strong>MLE Intern</strong> at <strong>TMLC</strong>,
-                                building applied ML systems.</div>
-                        </div>
-                    </div>
+          <div class="ascii-pixels pixels-four">
+            · ･ · ｡ · ･ ·
+          </div>
 
-                    <div class="timeline-toggle-wrapper">
-                        <button class="timeline-toggle" id="timelineToggle" onclick="toggleTimeline()">
-                            See Past Updates
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <script>
-                function toggleTimeline() {
-                    const past = document.getElementById('timelinePast');
-                    const btn = document.getElementById('timelineToggle');
-                    past.classList.toggle('expanded');
-
-                    if (past.classList.contains('expanded')) {
-                        btn.innerText = 'Show Less';
-                        btn.classList.add('active');
-                    } else {
-                        btn.innerText = 'See Past Updates';
-                        btn.classList.remove('active');
-                    }
-                }
-            </script>
-
-            <!-- Contact / Footer -->
-            <section class="connect-section">
-                <h2>Let's Connect</h2>
-                <div class="connect-links">
-                    <a href="mailto:deepthi.sudharsan@gmail.com" class="connect-btn">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                        </svg>
-                        Email
-                    </a>
-                    <a href="https://www.linkedin.com/in/deepthisudharsan/" target="_blank" class="connect-btn">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5V13.2a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.07h2.79v-4.67c0-.67.06-1.34.42-1.81c.36-.47.88-.67 1.33-.67c1.03 0 1.5 1.05 1.5 2.12v5.03h2.84M6.27 9.07c.96 0 1.53-.65 1.53-1.47c0-.85-.57-1.48-1.53-1.48c-.97 0-1.54.63-1.54 1.48c0 .82.57 1.47 1.54 1.47v.01M5 18.5h2.53V10.4H5v8.1Z" />
-                        </svg>
-                        LinkedIn
-                    </a>
-                    <a href="https://topmate.io/deepthi_sudharsan" target="_blank" class="connect-btn">
-                        <img src="assets/misc-supporting-assets/topmate-logo.png" alt="Topmate">
-                        Topmate
-                    </a>
-                </div>
-            </section>
-
-            <footer
-                style="margin-top: 4rem; padding-bottom: 3rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2rem;">
-                <p
-                    style="color: #555; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    Built using Google's AntiGravity
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        style="vertical-align: middle;">
-                        <path d="M12 4L4 20H8L12 11L16 20H20L12 4Z" fill="currentColor" />
-                        <circle cx="12" cy="2" r="2" fill="#ffd700" />
-                    </svg>
-                </p>
-            </footer>
         </div>
-    </div>
 
-    <script src="script.js"></script>
+        <div class="world-bottom">
+          <div>
+            <h2>Professional</h2>
+            <p>
+              The work I build, research, teach,
+              speak about and obsess over.
+            </p>
+          </div>
+
+          <span class="enter-arrow">↗</span>
+        </div>
+
+      </a>
+
+
+      <!-- PERSONAL -->
+
+      <a
+        class="world-card personal-card"
+        href="personal/index.html"
+        aria-label="Enter personal 5 to 9 world"
+      >
+
+        <div class="world-topline">
+          <span>02</span>
+          <span>LIFE · LEISURE · ELSEWHERE</span>
+        </div>
+
+        <div class="ascii-world">
+
+          <div class="ascii-pixels pixels-one">
+            ｡ · ･  ♡  · ｡ ·
+          </div>
+
+          <div class="ascii-pixels pixels-two">
+            ✦  ·  +  ·  ✦  ·
+          </div>
+
+          <div class="ascii-main personal-ascii">
+            <span>5</span>
+            <span class="dash">—</span>
+            <span>9</span>
+          </div>
+
+          <div class="ascii-pixels pixels-three">
+            ·  ♡  ·  ｡  +  ·
+          </div>
+
+          <div class="ascii-pixels pixels-four">
+            ✦ · ･ · ｡ · ･
+          </div>
+
+        </div>
+
+        <div class="world-bottom">
+          <div>
+            <h2>Personal</h2>
+            <p>
+              Books, travel, communities, hobbies
+              and the things that make life feel bigger.
+            </p>
+          </div>
+
+          <span class="enter-arrow">↗</span>
+        </div>
+
+      </a>
+
+    </section>
+
+
+    <footer class="portal-footer">
+
+      <span>AI ENGINEER · RESEARCHER · BUILDER</span>
+
+      <span class="footer-dot">·</span>
+
+      <span>© 2026</span>
+
+    </footer>
+
+  </main>
+
+
+  <script src="js/main.js"></script>
+
 </body>
-
 </html>
