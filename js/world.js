@@ -11,6 +11,10 @@
 
   if (!config) return;
 
+  document.querySelectorAll(".world-footer").forEach((footer) => {
+    footer.textContent = "DEEPTHI SUDHARSAN";
+  });
+
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=-:;.,~^<>[]{}·•";
   const matrixCharacters =
     "अआइईउऊएकखगघचछजझटठडढणतथदधनपफबभमयरलवशसह" +
@@ -592,6 +596,103 @@
     }
   }
 
+  class AsciiCategoryArt {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.text = "";
+      this.cols = 48;
+      this.rows = 7;
+      this.cells = Array.from({ length: this.cols * this.rows }, () => ({ char: randomChar(), phase: Math.random() * Math.PI * 2 }));
+      this.patterns = {
+        A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+        B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+        C: ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+        D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+        E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+        F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+        G: ["01111", "10000", "10000", "10111", "10001", "10001", "01111"],
+        H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+        I: ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+        J: ["00111", "00010", "00010", "00010", "00010", "10010", "01100"],
+        K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+        L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+        M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+        N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+        O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+        P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+        Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
+        R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+        S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+        T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+        U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+        V: ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+        W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+        X: ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+        Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+        Z: ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+        "/": ["00001", "00010", "00010", "00100", "01000", "01000", "10000"]
+      };
+      this.mask = [];
+      this.resize();
+      window.addEventListener("resize", () => this.resize());
+      requestAnimationFrame((time) => this.draw(time));
+    }
+
+    resize() {
+      const rect = this.canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.width = rect.width;
+      this.height = rect.height;
+      this.canvas.width = this.width * dpr;
+      this.canvas.height = this.height * dpr;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    setText(text) {
+      this.text = text.toUpperCase();
+      this.canvas.setAttribute("aria-label", `${text} category`);
+      const source = this.text.split("").map((letter) => this.patterns[letter] || ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]);
+      const sourceWidth = source.length * 5 + Math.max(0, source.length - 1);
+      this.mask = Array.from({ length: this.rows * this.cols }, () => 0);
+      for (let row = 0; row < this.rows; row++) {
+        for (let col = 0; col < this.cols; col++) {
+          const sourceCol = Math.min(sourceWidth - 1, Math.floor(col * sourceWidth / this.cols));
+          const letterIndex = Math.floor(sourceCol / 6);
+          const letterCol = sourceCol % 6;
+          this.mask[row * this.cols + col] = source[letterIndex]?.[row]?.[letterCol] === "1" ? 1 : 0;
+        }
+      }
+    }
+
+    draw(time) {
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, this.width, this.height);
+      const cellWidth = this.width / this.cols;
+      const cellHeight = this.height / this.rows;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `${Math.max(8, cellHeight * 0.8)}px "Courier New", monospace`;
+      this.cells.forEach((cell, index) => {
+        const row = Math.floor(index / this.cols);
+        const col = index % this.cols;
+        const inside = this.mask[index] || 0;
+        const shimmer = (Math.sin(time * 0.0015 + cell.phase) + 1) / 2;
+        if (inside > 0.18) {
+          const categoryGlyphs = "@#%*+=";
+          cell.char = categoryGlyphs[Math.floor((time * 0.002 + cell.phase + index) % categoryGlyphs.length)];
+        } else if (Math.random() < 0.025) {
+          cell.char = randomChar();
+        }
+        ctx.fillStyle = inside > 0.18
+          ? `rgba(226, 232, 255, ${0.72 + shimmer * 0.25})`
+          : "rgba(185, 204, 235, 0.018)";
+        ctx.fillText(cell.char, (col + 0.5) * cellWidth, (row + 0.5) * cellHeight);
+      });
+      requestAnimationFrame((nextTime) => this.draw(nextTime));
+    }
+  }
+
   function renderWorld(index) {
     if (!config.items.length) return;
     const item = config.items[index];
@@ -609,14 +710,22 @@
     const kicker = document.querySelector("[data-category-kicker]");
     const items = document.querySelector("[data-category-items]");
     const link = document.querySelector("[data-category-link]");
+    const showcase = document.querySelector("[data-research-showcase]");
+    const standardContent = document.querySelector(".category-content");
+    const papers = document.querySelector("[data-research-papers]");
+    const talks = document.querySelector("[data-research-talks]");
+    const reviewing = document.querySelector("[data-research-reviewing]");
 
     const content = item.content || { intro: item.description, items: [] };
+    const isResearch = item.special === "research";
+    if (showcase) showcase.hidden = !isResearch;
+    if (standardContent) standardContent.hidden = isResearch;
     if (title) title.textContent = item.label;
     if (intro) intro.textContent = content.intro;
     if (kicker) kicker.textContent = item.label;
     if (items) {
       items.innerHTML = "";
-      content.items.forEach(([heading, detail]) => {
+      (content.items || []).forEach(([heading, detail]) => {
         const entry = document.createElement("div");
         entry.className = "category-item";
         const entryHeading = document.createElement("strong");
@@ -630,6 +739,67 @@
     if (link) {
       link.hidden = false;
       link.href = `${root}/${item.page}`;
+    }
+
+    if (isResearch) {
+      const addListItem = (parent, entryData) => {
+        const [heading, detail] = Array.isArray(entryData)
+          ? entryData
+          : [entryData.title, entryData.detail];
+        const entry = document.createElement("article");
+        entry.className = "research-entry";
+        if (entryData.image) {
+          const image = document.createElement("img");
+          image.src = `${root}/${entryData.image}`;
+          image.alt = `${heading} talk`;
+          entry.appendChild(image);
+          entry.classList.add("research-talk");
+          entry.tabIndex = 0;
+          entry.setAttribute("aria-label", `${heading} preview`);
+        }
+        const entryHeading = document.createElement("strong");
+        const entryDetail = document.createElement("span");
+        entryHeading.textContent = heading;
+        entryDetail.textContent = detail;
+        entry.append(entryHeading);
+        if (!entryData.image) entry.appendChild(entryDetail);
+        parent.appendChild(entry);
+      };
+
+      if (papers) {
+        papers.innerHTML = "";
+        content.papers.forEach((paper) => {
+          const card = document.createElement("article");
+          card.className = "research-paper";
+          const image = document.createElement("img");
+          image.src = `${root}/${paper.image}`;
+          image.alt = "";
+          const body = document.createElement("div");
+          const title = document.createElement("strong");
+          const meta = document.createElement("span");
+          const authors = document.createElement("span");
+          title.textContent = paper.title;
+          meta.textContent = paper.meta;
+          authors.className = "research-authors";
+          authors.textContent = paper.authors || "Authors listed in the linked publication record.";
+          body.append(title, meta, authors);
+          if (paper.href && paper.href !== "#") {
+            const link = document.createElement("a");
+            link.href = paper.href;
+            link.target = "_blank";
+            link.rel = "noreferrer";
+            link.textContent = paper.linkLabel || "READ PAPER ↗";
+            body.append(link);
+          }
+          card.append(image, body);
+          papers.appendChild(card);
+        });
+      }
+      [ [talks, content.talks], [reviewing, content.reviewing] ].forEach(([parent, entries]) => {
+        if (!parent) return;
+        parent.innerHTML = "";
+        entries.forEach((entry) => addListItem(parent, entry));
+      });
     }
   }
 
@@ -646,6 +816,51 @@
     previous?.addEventListener("click", () => { ascii.next(-1); updateControls(); });
     next?.addEventListener("click", () => { ascii.next(1); updateControls(); });
     updateControls();
+  }
+
+  function setupTalkPreview() {
+    const preview = document.createElement("aside");
+    preview.className = "research-talk-preview";
+    preview.innerHTML = "<button type=\"button\" aria-label=\"Close image preview\">×</button><img alt=\"\"><strong></strong>";
+    document.body.appendChild(preview);
+    const image = preview.querySelector("img");
+    const title = preview.querySelector("strong");
+    const close = preview.querySelector("button");
+    let pinned = false;
+
+    const show = (entry) => {
+      const source = entry.querySelector("img");
+      const heading = entry.querySelector("strong");
+      if (!source) return;
+      image.src = source.src;
+      image.alt = source.alt;
+      title.textContent = heading?.textContent || "Research talk";
+      preview.classList.add("visible");
+    };
+    const hide = () => {
+      if (!pinned) preview.classList.remove("visible");
+    };
+
+    document.addEventListener("mouseover", (event) => {
+      const entry = event.target.closest(".research-talk");
+      if (entry && !entry.contains(event.relatedTarget)) show(entry);
+    });
+    document.addEventListener("mouseout", (event) => {
+      const entry = event.target.closest(".research-talk");
+      if (entry && !entry.contains(event.relatedTarget)) hide();
+    });
+    document.addEventListener("click", (event) => {
+      const entry = event.target.closest(".research-talk");
+      if (!entry) return;
+      pinned = !pinned;
+      show(entry);
+      preview.classList.toggle("pinned", pinned);
+      if (!pinned) preview.classList.remove("visible");
+    });
+    close.addEventListener("click", () => {
+      pinned = false;
+      preview.classList.remove("visible", "pinned");
+    });
   }
 
   function setupAboutPreview() {
@@ -671,7 +886,15 @@
 
   startMatrixRain();
   const ascii = stage ? new AsciiStage(stage, config.items) : null;
+  const categoryCanvas = document.querySelector("[data-ascii-category]");
+  const categoryArt = categoryCanvas ? new AsciiCategoryArt(categoryCanvas) : null;
   window.renderWorld = renderWorld;
+  const originalRenderWorld = renderWorld;
+  renderWorld = (index) => {
+    originalRenderWorld(index);
+    if (categoryArt) categoryArt.setText(config.items[index].label);
+  };
   renderWorld(0);
   if (ascii) setupControls(ascii);
+  setupTalkPreview();
 }());

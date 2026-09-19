@@ -1216,3 +1216,31 @@ document.addEventListener(
 resizeMatrix();
 
 drawMatrix();
+
+/* =========================================================
+   11. LANDING ABOUT LINK PREVIEWS
+   ========================================================= */
+
+const landingPreviewLinks = document.querySelectorAll(".landing-about a[data-preview]");
+
+if (landingPreviewLinks.length) {
+  const landingPreview = document.createElement("div");
+  landingPreview.className = "landing-preview";
+  document.body.appendChild(landingPreview);
+
+  landingPreviewLinks.forEach((link) => {
+    link.addEventListener("mouseenter", () => {
+      landingPreview.textContent = link.dataset.preview;
+      landingPreview.classList.add("visible");
+    });
+
+    link.addEventListener("mousemove", (event) => {
+      landingPreview.style.left = `${event.clientX + 16}px`;
+      landingPreview.style.top = `${event.clientY + 16}px`;
+    });
+
+    link.addEventListener("mouseleave", () => {
+      landingPreview.classList.remove("visible");
+    });
+  });
+}

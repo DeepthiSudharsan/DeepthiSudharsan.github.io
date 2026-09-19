@@ -12,7 +12,7 @@
   <div class="world-shell">
     <nav class="world-nav" aria-label="Primary navigation">
       <a href="../index.html">← CHOOSE WORLD</a>
-      <span class="world-name">AI 9—5 / PROFESSIONAL</span>
+      <span class="world-name">PROFESSIONAL</span>
       <a href="#contact">CONTACT ↓</a>
     </nav>
 
@@ -26,25 +26,40 @@
       <section class="world-stage" aria-label="Professional work navigator">
         <div class="ascii-nav">
           <button class="stage-arrow" type="button" data-previous aria-label="Previous category">‹</button>
-          <canvas id="asciiStage" aria-label="Select a professional category"></canvas>
+          <div class="ascii-art-core">
+            <canvas id="asciiStage" aria-label="Select a professional category"></canvas>
+            <canvas class="ascii-category-art" data-ascii-category aria-label="Product category"></canvas>
+          </div>
           <button class="stage-arrow" type="button" data-next aria-label="Next category">›</button>
-        </div>
-        <div class="stage-copy">
-          <div class="stage-category">PRODUCT</div>
-          <p class="stage-description">Things I have built, shaped and shipped.</p>
         </div>
       </section>
 
       <section class="category-panel" id="category-content" aria-live="polite">
-        <div>
-          <div class="section-label">SELECTED THREAD</div>
-          <h2 data-category-title>PRODUCT</h2>
-          <p class="category-intro" data-category-intro>Things I have built, shaped and shipped.</p>
-        </div>
         <div class="category-content">
           <h3 data-category-kicker>PROFESSIONAL INDEX</h3>
           <div class="category-items" data-category-items></div>
           <a class="category-link" data-category-link href="build.html">OPEN CATEGORY →</a>
+        </div>
+        <div class="research-showcase" data-research-showcase hidden>
+          <div class="research-metrics">
+            <a class="research-metrics-source" href="https://scholar.google.com/citations?user=yf3Qxr0AAAAJ&amp;hl=en" target="_blank" rel="noreferrer">GOOGLE SCHOLAR ↗</a>
+            <div class="research-metric"><strong data-scholar-citations>52</strong><span>CITATIONS</span></div>
+            <div class="research-metric"><strong data-scholar-hindex>5</strong><span>H-INDEX</span></div>
+            <div class="research-metric"><strong data-scholar-i10>2</strong><span>I10-INDEX</span></div>
+            <span class="research-metrics-date">LAST UPDATED · 19 SEP 2026</span>
+          </div>
+          <div class="research-column">
+            <div class="research-column-label">PAPERS</div>
+            <div class="research-paper-list" data-research-papers></div>
+          </div>
+          <div class="research-column">
+            <div class="research-column-label">TALKS</div>
+            <div class="research-list" data-research-talks></div>
+          </div>
+          <div class="research-column">
+            <div class="research-column-label">REVIEWER</div>
+            <div class="research-list" data-research-reviewing></div>
+          </div>
         </div>
       </section>
 
@@ -64,12 +79,29 @@
         </form>
       </section>
     </main>
-    <footer class="world-footer">DEEPTHI SUDHARSAN · AI 9—5</footer>
+    <footer class="world-footer">DEEPTHI SUDHARSAN</footer>
   </div>
 
   <script>window.WORLD_CONFIG = { items: [
     { label: "PRODUCT", shape: "package", description: "Things I have built, shaped and shipped.", content: { intro: "I like turning ambiguous problems into useful, humane products.", items: [["Product experiments", "Prototypes, systems and tools built around real needs."], ["Selected work", "Case studies and projects will live here as the archive grows."]], page: "professional/build.html" } },
-    { label: "RESEARCH", shape: "research", description: "Questions, papers and experiments.", content: { intro: "Research is where I slow down, ask better questions and follow the evidence.", items: [["Papers and publications", "Work across AI, food computing, law, culture and indigenous datasets."], ["Research notes", "Experiments, datasets and ideas still in motion."]], page: "professional/research.html" } },
+    { label: "RESEARCH", shape: "research", description: "Questions, papers and experiments.", special: "research", content: { intro: "Research is where I slow down, ask better questions and follow the evidence.", page: "professional/research.html", papers: [
+      { title: "Evaluating AI-Generated Images of Cultural Artifacts with Community-Informed Rubrics", meta: "FAccT 2026", authors: "Nari Johnson · Deepthi Sudharsan · Hamna · Samantha Dalal · Theo Holroyd · Anja Thieme · Hoda Heidari · Daniela Massiceti · Jennifer Wortman Vaughan · Cecily Morrison", image: "assets/publications/selected/community.png", href: "https://arxiv.org/abs/2604.02406" },
+      { title: "UPDESH: Synthesizing Grounded Instruction Tuning Data for 13 Indic Languages", meta: "ACL 2026", authors: "Pranjal A. Chitale · Varun Gumma · Sanchit Ahuja · Prashant Kodali · Manan Uppadhyay · Deepthi Sudharsan · Sunayana Sitaram", image: "assets/publications/selected/data-pipeline.png", href: "https://arxiv.org/abs/2509.21294" },
+      { title: "Agentic Framework for Culturally Grounded Visual Story Generation", meta: "AAAI 2026", authors: "Hamna · Deepthi Sudharsan · Aayush Jansari · Aasim Baig Mirza · Advait Bhat · Vivek Seshadri · Mohit Jain · Kalika Bali", image: "assets/publications/selected/storytelling.png", href: "https://mohitjaindr.github.io/pdfs/w13-aaai-2026.pdf" },
+      { title: "KAHANI: Culturally-Nuanced Visual Storytelling Pipeline for Non-Western Cultures", meta: "ACM COMPASS 2025", authors: "Hamna · Deepthi Sudharsan · Agrima Seth · Ritvik Budhiraja · Deepika Khullar · Vyshak Jain · Kalika Bali · Aditya Vashistha · Sameer Segal", image: "assets/publications/selected/storytelling.png", href: "https://arxiv.org/abs/2410.19419" },
+      { title: "What's Not on the Plate? Rethinking Food Computing through Indigenous Indian Datasets", meta: "MMFood 2025", authors: "Pamir Gogoi · Neha Joshi · Ayushi Pandey · Deepthi Sudharsan · Saransh Kumar Gupta · Lipika Dey · Partha Pratim Das · Kalika Bali · Vivek Seshadri", image: "assets/publications/selected/food.png", href: "https://arxiv.org/abs/2509.16286" },
+      { title: "ELR-1000: A Community-Generated Dataset for Endangered Indic Indigenous Languages", meta: "IJCNLP–AACL 2025", authors: "Neha Joshi · Pamir Gogoi · Aasim Mirza · Aayush Jansari · Aditya Yadavalli · Ayushi Pandey · Arunima Shukla · Deepthi Sudharsan · Kalika Bali · Vivek Seshadri", image: "assets/publications/selected/indic-languages.png", href: "https://arxiv.org/abs/2512.01077" },
+      { title: "Coconut Tree Detection Using Deep Learning Models", meta: "A&CI 2022", authors: "Deepthi Sudharsan · K. Harish · U. Asmitha · S. Roshan Tushar · H. Theivaprakasham · V. Sowmya · V. V. Sajith Variyar · Krishnamoorthy Deva Kumar · Vinayakumar Ravi", image: "assets/publications/selected/coconut.png", href: "https://doi.org/10.1007/978-3-031-40688-1_21" },
+      { title: "DistilRoBERTa Based Sentence Embedding for Rhetorical Role Labelling of Legal Case Documents", meta: "FIRE 2021", authors: "Deepthi Sudharsan · U. Asmitha · Premjith B. · Soman K. P.", image: "assets/publications/selected/legal.png", href: "https://ceur-ws.org/Vol-3159/T2-3.pdf" },
+      { title: "Analysis of Machine Learning and Deep Learning Algorithms for Detection of Brain Disorders Using MRI Data", meta: "ISCMM 2021", authors: "Deepthi Sudharsan · S. Isha Indhu · Kavya S. Kumar · Lakshaya Karthikeyan · L. Srividhya · V. Sowmya · E. A. Gopalakrishnan · K. P. Soman", image: "assets/publications/selected/brain.png", href: "https://www.microsoft.com/en-us/research/publication/analysis-of-machine-learning-and-deep-learning-algorithms-for-detection-of-brain-disorders-using-mri-data/" }
+    ], talks: [
+      { title: "IndiaHCI 2025", detail: "Research presentation on culturally grounded AI and inclusive evaluation.", image: "assets/research-talks/indiahci.jpeg" },
+      { title: "BeyondCHI 2025", detail: "A conversation about design, culture and building for people usually left out.", image: "assets/research-talks/beyondchi.jpeg" },
+      { title: "ACM COMPASS 2025", detail: "Presented KAHANI and its culturally nuanced visual storytelling pipeline.", image: "assets/research-talks/compass.jpeg" },
+      { title: "Cohere4AI Monthly Gathering 2024", detail: "Shared early work and lessons from the KAHANI preprint.", image: "assets/research-talks/cohere4ai.jpeg" }
+    ], reviewing: [
+      ["NeurIPS 2026 · Global South AI", "Reviewer for research connecting machine learning with the realities and priorities of the Global South."]
+    ] } },
     { label: "PODCAST", shape: "podcast", description: "Conversations, talks and ideas worth sharing.", content: { intro: "I enjoy making difficult ideas approachable through conversation and storytelling.", items: [["Talks and panels", "Speaking, workshops and conversations with curious people."], ["Podcast notes", "Episodes and ideas worth returning to."]], page: "professional/speak.html" } },
     { label: "MENTORSHIP", shape: "mentorship", description: "Teaching, mentoring and learning in public.", content: { intro: "Good mentorship makes a path feel more visible without choosing it for someone.", items: [["Mentoring", "Guidance for people exploring AI, research and early careers."], ["Teaching", "Workshops, tutoring and resources for learning together."]], page: "professional/mentor.html" } },
     { label: "AWARDS", shape: "award", description: "Milestones and recognitions along the way.", content: { intro: "A small record of the opportunities and recognitions that shaped the work.", items: [["Recognition", "Awards, fellowships and milestones will be collected here."], ["What came next", "The projects and people each milestone opened up."]], page: "professional/awards.html" } }

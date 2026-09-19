@@ -12,7 +12,7 @@
   <div class="world-shell">
     <nav class="world-nav" aria-label="Primary navigation">
       <a href="../index.html">← CHOOSE WORLD</a>
-      <span class="world-name">5—9 / PERSONAL</span>
+      <span class="world-name">PERSONAL</span>
       <a href="#contact">CONTACT ↓</a>
     </nav>
 
@@ -26,21 +26,15 @@
       <section class="world-stage" aria-label="Personal interests navigator">
         <div class="ascii-nav">
           <button class="stage-arrow" type="button" data-previous aria-label="Previous category">‹</button>
-          <canvas id="asciiStage" aria-label="Select a personal category"></canvas>
+          <div class="ascii-art-core">
+            <canvas id="asciiStage" aria-label="Select a personal category"></canvas>
+            <canvas class="ascii-category-art" data-ascii-category aria-label="Travel category"></canvas>
+          </div>
           <button class="stage-arrow" type="button" data-next aria-label="Next category">›</button>
-        </div>
-        <div class="stage-copy">
-          <div class="stage-category">TRAVEL</div>
-          <p class="stage-description">Places, routes and the stories they leave behind.</p>
         </div>
       </section>
 
       <section class="category-panel" id="category-content" aria-live="polite">
-        <div>
-          <div class="section-label">SELECTED THREAD</div>
-          <h2 data-category-title>TRAVEL</h2>
-          <p class="category-intro" data-category-intro>Places, routes and the stories they leave behind.</p>
-        </div>
         <div class="category-content">
           <h3 data-category-kicker>PERSONAL INDEX</h3>
           <div class="category-items" data-category-items></div>
@@ -64,7 +58,7 @@
         </form>
       </section>
     </main>
-    <footer class="world-footer">DEEPTHI SUDHARSAN · 5—9</footer>
+    <footer class="world-footer">DEEPTHI SUDHARSAN</footer>
   </div>
 
   <script>window.WORLD_CONFIG = { items: [
