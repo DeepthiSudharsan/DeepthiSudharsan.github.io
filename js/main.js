@@ -332,7 +332,9 @@ function createTextMask(text) {
     }
   }
 
-  return softenMask(mask);
+  // The supersampled average already gives the letters anti-aliased edges.
+  // Do not blur it a second time: that makes the 9 and the separator merge.
+  return mask;
 }
 
 
@@ -349,8 +351,10 @@ function createHeartMask() {
       const x =
         (col / (FIELD_WIDTH - 1)) * 2.8 - 1.4;
 
+      // The mathematical heart uses positive Y upwards. Canvas Y points
+      // downwards, so invert the row mapping to keep the point at the bottom.
       const y =
-        (row / (FIELD_HEIGHT - 1)) * 2.4 - 1.2;
+        1.2 - (row / (FIELD_HEIGHT - 1)) * 2.4;
 
       /*
          Classic implicit heart equation.
@@ -559,12 +563,12 @@ function softenMask(mask) {
    ========================================================= */
 
 const professionalShapes = [
-  createTextMask("9—5"),
-  createNetworkMask()
+  createTextMask("9 - 5"),
+  createTextMask("AI")
 ];
 
 const personalShapes = [
-  createTextMask("5—9"),
+  createTextMask("5 - 9"),
   createHeartMask()
 ];
 
