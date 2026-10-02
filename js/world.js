@@ -96,7 +96,7 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d");
       this.items = items;
-      const savedIndex = page === "professional" ? 0 : Number.parseInt(window.localStorage.getItem(`deepthi:${page}:category`), 10);
+      const savedIndex = Number.parseInt(window.localStorage.getItem(`deepthi:${page}:category`), 10);
       this.index = Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < items.length ? savedIndex : 0;
       this.maskCanvas = document.createElement("canvas");
       this.maskCtx = this.maskCanvas.getContext("2d");
@@ -745,7 +745,9 @@
     if (mentorshipShowcase) mentorshipShowcase.hidden = !isMentorship;
     if (awardsShowcase) awardsShowcase.hidden = !isAwards;
     if (backgroundShowcase) backgroundShowcase.hidden = !isBackground;
-    if (standardContent) standardContent.hidden = isResearch || isMentorship || isAwards || isBackground;
+    const talksShowcase = document.querySelector("[data-talks-showcase]");
+    if (talksShowcase) talksShowcase.hidden = item.special !== "talks";
+    if (standardContent) standardContent.hidden = isResearch || isMentorship || isAwards || isBackground || item.special === "talks";
     if (title) title.textContent = item.label;
     if (intro) intro.textContent = content.intro;
     if (kicker) kicker.textContent = item.label;
@@ -1131,6 +1133,62 @@
     };
 
     years.forEach((year) => {
+      const button = yearNav.querySelector(`button[data-year="${year}"]`) || document.createElement("button");
+      button.type = "button";
+      button.className = "honors-year";
+      button.dataset.year = year;
+      button.textContent = year;
+      button.setAttribute("aria-selected", "false");
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        renderYear(year);
+      });
+      if (!button.parentElement) yearNav.append(button);
+    });
+    renderYear(years[0]);
+  }
+
+  function setupTalksTimeline() {
+    const timeline = document.querySelector("[data-talks-timeline]");
+    if (!timeline) return;
+    const talks = config.items.find((item) => item.special === "talks")?.content?.talks || [];
+    const grouped = talks.reduce((groups, talk) => {
+      (groups[talk.year] ||= []).push(talk);
+      return groups;
+    }, {});
+    const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
+    const yearNav = timeline.querySelector("[data-talks-years]");
+    const list = timeline.querySelector("[data-talks-list]");
+    const selectedYear = timeline.querySelector("[data-talks-selected-year]");
+    if (!years.length || !yearNav || !list || !selectedYear) return;
+
+    const renderYear = (year) => {
+      selectedYear.textContent = year;
+      list.replaceChildren();
+      grouped[year].forEach((talk) => {
+        const card = document.createElement("article");
+        card.className = "honor-card talk-card";
+        if (talk.image) {
+          const image = document.createElement("img");
+          image.className = "talk-image";
+          image.src = `${root}/${talk.image}`;
+          image.alt = talk.title;
+          card.append(image);
+        }
+        const title = document.createElement("h2");
+        title.textContent = talk.title;
+        card.append(title);
+        list.append(card);
+      });
+      yearNav.querySelectorAll("button").forEach((button) => {
+        const selected = button.dataset.year === year;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-selected", String(selected));
+      });
+    };
+
+    years.forEach((year) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "honors-year";
@@ -1174,4 +1232,5 @@
   if (ascii) setupControls(ascii);
   setupTalkPreview();
   setupHonorsTimeline();
+  setupTalksTimeline();
 }());
