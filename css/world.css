@@ -92,6 +92,18 @@ body.world-page {
   background: transparent;
 }
 
+.background-section { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); padding: 44px 0 52px; border-top: 1px solid rgba(215,225,255,0.1); border-bottom: 1px solid rgba(215,225,255,0.1); }
+.background-column { min-width: 0; }
+.background-label { margin-bottom: 24px; color: var(--world-accent-strong); font: 0.7rem "Courier New", monospace; letter-spacing: 0.28em; }
+.background-list { display: grid; gap: 18px; margin: 0; }
+.background-entry { display: grid; grid-template-columns: 132px 1fr; gap: 18px; padding-top: 16px; border-top: 1px solid rgba(215,225,255,0.1); }
+.background-entry dt { color: var(--world-accent); font: 0.7rem "Courier New", monospace; letter-spacing: 0.08em; }
+.background-entry dd { margin: 0; color: var(--world-muted); line-height: 1.55; }
+.background-entry strong { display: block; color: #f5f7ff; font-weight: 450; }
+.background-entry dd > span { display: block; margin-top: 4px; }
+.background-logo { display: block; width: 34px; height: 34px; margin-bottom: 10px; object-fit: contain; border-radius: 6px; }
+.background-showcase { grid-column: 1 / -1; min-width: 0; }
+
 .world-stage::before {
   content: "";
   position: absolute;
@@ -388,6 +400,7 @@ body.world-page {
 .honor-media { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .honor-media-link { padding: 9px 11px; border: 1px solid var(--world-line); border-radius: 8px; color: var(--world-muted); text-decoration: none; font: 0.68rem "Courier New", monospace; }
 .honor-media-link:hover { color: var(--world-accent); border-color: var(--world-accent); }
+.awards-showcase .honors-timeline { border-top: 0; }
 .honor-media-image { width: 120px; margin: 0; }
 .honor-media-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--world-line); }
 .honor-video { width: min(100%, 520px); aspect-ratio: 16 / 9; border: 1px solid var(--world-line); border-radius: 8px; background: #05060b; }
@@ -397,6 +410,8 @@ body.world-page {
 @media (max-width: 760px) {
   .world-stage { min-height: 295px; padding-top: 6px; }
   .contact-layout { grid-template-columns: 1fr; gap: 38px; }
+  .background-section { grid-template-columns: 1fr; gap: 38px; }
+  .background-entry { grid-template-columns: 110px 1fr; }
   .category-panel { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 60px; }
   .research-showcase { grid-template-columns: 1fr; }
   .research-paper-list { grid-template-columns: 1fr 1fr; }

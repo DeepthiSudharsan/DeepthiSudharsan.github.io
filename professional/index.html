@@ -18,7 +18,7 @@
 
     <main>
       <header class="world-hero">
-        <div class="world-kicker">WORLD 01 · WORK IN PROGRESS</div>
+        <div class="world-kicker">WORLD 01 · PROFESSIONAL</div>
         <h1>Ideas made useful.</h1>
         <p class="lede">A working map of my experiments across artificial intelligence, research, products, conversations and the people I learn with.</p>
       </header>
@@ -38,6 +38,12 @@
         <div class="category-content">
           <h3 data-category-kicker>PROFESSIONAL INDEX</h3>
           <div class="category-items" data-category-items></div>
+        </div>
+        <div class="background-showcase" data-background-showcase hidden>
+          <section class="background-section" aria-label="Education and work experience">
+            <div class="background-column"><div class="background-label">EDUCATION</div><dl class="background-list" data-background-education></dl></div>
+            <div class="background-column"><div class="background-label">WORK EXPERIENCE</div><dl class="background-list" data-background-work></dl></div>
+          </section>
         </div>
         <div class="research-showcase" data-research-showcase hidden>
           <div class="research-metrics">
@@ -99,6 +105,7 @@
 
   <script src="../js/awards-data.js?v=2"></script>
   <script>window.WORLD_CONFIG = { items: [
+    { label: "BACKGROUND", shape: "background", description: "Education, work experience and the path so far.", special: "background", content: { intro: "", items: [], background: { education: [{ period: "2019 — 2023", title: "B.Tech in Artificial Intelligence", detail: "Amrita Vishwa Vidyapeetham", image: "assets/education/amrita.png" }], work: [{ period: "FEBRUARY 2026 — NOW", title: "AI Engineer", detail: "RiskSpan", image: "assets/companies/riskspan.jpeg" }, { period: "DECEMBER 2025 — FEBRUARY 2026", title: "Data Scientist · Wealth Management", detail: "InvestCloud", image: "assets/companies/investcloud.jpeg" }, { period: "JULY 2023 — JULY 2025", title: "Research Fellow", detail: "Microsoft Research India", image: "assets/companies/microsoft.png" }, { period: "JANUARY 2023 — JULY 2023", title: "Technology Consulting Intern", detail: "PwC India", image: "assets/companies/pwc.png" }, { period: "OCTOBER 2021 — DECEMBER 2021", title: "Machine Learning Engineer Intern", detail: "TMLC", image: "assets/companies/tmlc.jpeg" }] } } },
     { label: "PRODUCT", shape: "package", description: "Things I have built, shaped and shipped.", content: { intro: "I like turning ambiguous problems into useful, humane products.", items: [["Product experiments", "Prototypes, systems and tools built around real needs."], ["Selected work", "Case studies and projects will live here as the archive grows."]], page: "professional/build.html" } },
     { label: "RESEARCH", shape: "research", description: "Questions, papers and experiments.", special: "research", content: { intro: "Research is where I slow down, ask better questions and follow the evidence.", page: "professional/research.html", papers: [
       { title: "Evaluating AI-Generated Images of Cultural Artifacts with Community-Informed Rubrics", meta: "FAccT 2026", authors: "Nari Johnson · Deepthi Sudharsan · Hamna · Samantha Dalal · Theo Holroyd · Anja Thieme · Hoda Heidari · Daniela Massiceti · Jennifer Wortman Vaughan · Cecily Morrison", image: "assets/publications/selected/community.png", href: "https://arxiv.org/abs/2604.02406" },

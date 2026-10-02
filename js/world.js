@@ -96,7 +96,7 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d");
       this.items = items;
-      const savedIndex = Number.parseInt(window.localStorage.getItem(`deepthi:${page}:category`), 10);
+      const savedIndex = page === "professional" ? 0 : Number.parseInt(window.localStorage.getItem(`deepthi:${page}:category`), 10);
       this.index = Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < items.length ? savedIndex : 0;
       this.maskCanvas = document.createElement("canvas");
       this.maskCtx = this.maskCanvas.getContext("2d");
@@ -432,6 +432,17 @@
       };
 
       switch (shape) {
+        case "background":
+          // Two open columns represent education and work experience.
+          ctx.strokeRect(188, 92, 132, 190);
+          ctx.strokeRect(400, 92, 132, 190);
+          line(212, 132, 296, 132);
+          line(424, 132, 508, 132);
+          line(212, 174, 296, 174);
+          line(424, 174, 508, 174);
+          line(212, 216, 296, 216);
+          line(424, 216, 508, 216);
+          break;
         case "package":
           // A three-dimensional product box rather than a flat rectangle.
           polygon([[360, 58], [510, 116], [360, 178], [210, 116]]);
@@ -715,6 +726,7 @@
     const showcase = document.querySelector("[data-research-showcase]");
     const mentorshipShowcase = document.querySelector("[data-mentorship-showcase]");
     const awardsShowcase = document.querySelector("[data-awards-showcase]");
+    const backgroundShowcase = document.querySelector("[data-background-showcase]");
     const mentorshipStats = document.querySelector("[data-mentorship-stats]");
     const mentorshipCountries = document.querySelector("[data-mentorship-countries]");
     const mentorshipProfiles = document.querySelector("[data-mentorship-profiles]");
@@ -728,10 +740,12 @@
     const isResearch = item.special === "research";
     const isMentorship = Boolean(content.mentorship);
     const isAwards = item.label === "AWARDS AND HONORS" || item.label === "AWARDS & HONORS";
+    const isBackground = item.special === "background";
     if (showcase) showcase.hidden = !isResearch;
     if (mentorshipShowcase) mentorshipShowcase.hidden = !isMentorship;
     if (awardsShowcase) awardsShowcase.hidden = !isAwards;
-    if (standardContent) standardContent.hidden = isResearch || isMentorship || isAwards;
+    if (backgroundShowcase) backgroundShowcase.hidden = !isBackground;
+    if (standardContent) standardContent.hidden = isResearch || isMentorship || isAwards || isBackground;
     if (title) title.textContent = item.label;
     if (intro) intro.textContent = content.intro;
     if (kicker) kicker.textContent = item.label;
@@ -747,6 +761,38 @@
         entry.append(entryHeading, entryDetail);
         items.appendChild(entry);
       });
+    }
+
+    if (isBackground && backgroundShowcase) {
+      const education = backgroundShowcase.querySelector("[data-background-education]");
+      const work = backgroundShowcase.querySelector("[data-background-work]");
+      const renderBackground = (target, entries = []) => {
+        if (!target) return;
+        target.replaceChildren();
+        entries.forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "background-entry";
+          const period = document.createElement("dt");
+          period.textContent = entry.period;
+          const detail = document.createElement("dd");
+          if (entry.image) {
+            const image = document.createElement("img");
+            image.src = `${root}/${entry.image}`;
+            image.alt = `${entry.detail} logo`;
+            image.className = "background-logo";
+            detail.append(image);
+          }
+          const title = document.createElement("strong");
+          title.textContent = entry.title;
+          const organization = document.createElement("span");
+          organization.textContent = entry.detail;
+          detail.append(title, organization);
+          row.append(period, detail);
+          target.append(row);
+        });
+      };
+      renderBackground(education, content.background?.education);
+      renderBackground(work, content.background?.work);
     }
     if (isMentorship && mentorshipShowcase) {
       const mentorship = content.mentorship;
