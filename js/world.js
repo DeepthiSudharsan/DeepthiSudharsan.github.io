@@ -14,7 +14,7 @@
   const mentorItem = config.items.find((item) => item.label === "MENTORSHIP");
   if (mentorItem) mentorItem.label = "MENTOR";
   const mentorshipIndex = config.items.findIndex((item) => item.label === "MENTOR");
-  const awardsIndex = config.items.findIndex((item) => item.label === "AWARDS");
+  const awardsIndex = config.items.findIndex((item) => item.label === "AWARDS & HONORS" || item.label === "AWARDS");
   if (mentorshipIndex >= 0 && awardsIndex > mentorshipIndex) {
     const [awards] = config.items.splice(awardsIndex, 1);
     config.items.splice(mentorshipIndex, 0, awards);
@@ -712,9 +712,9 @@
     const intro = document.querySelector("[data-category-intro]");
     const kicker = document.querySelector("[data-category-kicker]");
     const items = document.querySelector("[data-category-items]");
-    const link = document.querySelector("[data-category-link]");
     const showcase = document.querySelector("[data-research-showcase]");
     const mentorshipShowcase = document.querySelector("[data-mentorship-showcase]");
+    const awardsShowcase = document.querySelector("[data-awards-showcase]");
     const mentorshipStats = document.querySelector("[data-mentorship-stats]");
     const mentorshipCountries = document.querySelector("[data-mentorship-countries]");
     const mentorshipProfiles = document.querySelector("[data-mentorship-profiles]");
@@ -727,9 +727,11 @@
     const content = item.content || { intro: item.description, items: [] };
     const isResearch = item.special === "research";
     const isMentorship = Boolean(content.mentorship);
+    const isAwards = item.label === "AWARDS AND HONORS" || item.label === "AWARDS & HONORS";
     if (showcase) showcase.hidden = !isResearch;
     if (mentorshipShowcase) mentorshipShowcase.hidden = !isMentorship;
-    if (standardContent) standardContent.hidden = isResearch || isMentorship;
+    if (awardsShowcase) awardsShowcase.hidden = !isAwards;
+    if (standardContent) standardContent.hidden = isResearch || isMentorship || isAwards;
     if (title) title.textContent = item.label;
     if (intro) intro.textContent = content.intro;
     if (kicker) kicker.textContent = item.label;
@@ -746,11 +748,6 @@
         items.appendChild(entry);
       });
     }
-    if (link) {
-      link.hidden = false;
-      link.href = `${root}/${item.page}`;
-    }
-
     if (isMentorship && mentorshipShowcase) {
       const mentorship = content.mentorship;
       const stats = mentorship.stats;
@@ -1006,6 +1003,100 @@
     });
   }
 
+  function setupHonorsTimeline() {
+    const timeline = document.querySelector("[data-honors-timeline]");
+    if (!timeline || !window.AWARDS_DATA) return;
+    const years = Object.keys(window.AWARDS_DATA).sort((a, b) => Number(b) - Number(a));
+    const yearNav = timeline.querySelector("[data-honors-years]");
+    const list = timeline.querySelector("[data-honors-list]");
+    const selectedYear = timeline.querySelector("[data-honors-selected-year]");
+    if (!years.length || !yearNav || !list) return;
+
+    const renderMedia = (media = []) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "honor-media";
+      media.forEach((item) => {
+        if (item.type === "image" && item.src) {
+          const figure = document.createElement("figure");
+          figure.className = "honor-media-image";
+          const image = document.createElement("img");
+          image.src = item.src;
+          image.alt = item.label || "Award media";
+          figure.append(image);
+          wrapper.append(figure);
+        } else if (item.type === "video" && item.href && item.href !== "#") {
+          const match = item.href.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|live\/))([^?&/]+)/);
+          if (match) {
+            const frame = document.createElement("iframe");
+            frame.className = "honor-video";
+            frame.src = `https://www.youtube.com/embed/${match[1]}`;
+            frame.title = item.label || "Award video";
+            frame.loading = "lazy";
+            frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            frame.allowFullscreen = true;
+            wrapper.append(frame);
+          }
+          const link = document.createElement("a");
+          link.className = "honor-media-link";
+          link.href = item.href;
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          link.textContent = `VIDEO ↗  ${item.label || "Open video"}`;
+          wrapper.append(link);
+        } else if (["linkedin", "article", "social"].includes(item.type) && item.href && item.href !== "#") {
+          const link = document.createElement("a");
+          link.className = "honor-media-link";
+          link.href = item.href;
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          link.textContent = `${item.type.toUpperCase()} ↗  ${item.label || "Open media"}`;
+          wrapper.append(link);
+        }
+      });
+      return wrapper.childElementCount ? wrapper : null;
+    };
+
+    const renderYear = (year) => {
+      selectedYear.textContent = year;
+      list.replaceChildren();
+      window.AWARDS_DATA[year].forEach((award) => {
+        const card = document.createElement("article");
+        card.className = "honor-card";
+        const meta = document.createElement("div");
+        meta.className = "honor-card-meta";
+        meta.textContent = `${award.issuer || "Recognition"} · ${award.date || year}`;
+        const title = document.createElement("h2");
+        title.textContent = award.title;
+        card.append(meta, title);
+        if (award.description) {
+          const description = document.createElement("p");
+          description.textContent = award.description;
+          card.append(description);
+        }
+        const media = renderMedia(award.media);
+        if (media) card.append(media);
+        list.append(card);
+      });
+      yearNav.querySelectorAll("button").forEach((button) => {
+        const selected = button.dataset.year === year;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-selected", String(selected));
+      });
+    };
+
+    years.forEach((year) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "honors-year";
+      button.dataset.year = year;
+      button.textContent = year;
+      button.setAttribute("aria-selected", "false");
+      button.addEventListener("click", () => renderYear(year));
+      yearNav.append(button);
+    });
+    renderYear(years[0]);
+  }
+
   document.querySelector(".contact-form")?.addEventListener("submit", (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -1036,4 +1127,5 @@
   renderWorld(ascii ? ascii.index : 0);
   if (ascii) setupControls(ascii);
   setupTalkPreview();
+  setupHonorsTimeline();
 }());
