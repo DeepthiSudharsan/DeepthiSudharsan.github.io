@@ -96,7 +96,7 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d");
       this.items = items;
-      const savedIndex = Number.parseInt(window.localStorage.getItem(`deepthi:${page}:category`), 10);
+      const savedIndex = page === "professional" ? NaN : Number.parseInt(window.localStorage.getItem(`deepthi:${page}:category`), 10);
       this.index = Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < items.length ? savedIndex : 0;
       this.maskCanvas = document.createElement("canvas");
       this.maskCtx = this.maskCanvas.getContext("2d");
@@ -582,7 +582,7 @@
 
     next(direction) {
       this.index = (this.index + direction + this.items.length) % this.items.length;
-      window.localStorage.setItem(`deepthi:${page}:category`, String(this.index));
+      if (page !== "professional") window.localStorage.setItem(`deepthi:${page}:category`, String(this.index));
       this.setMask();
       renderWorld(this.index);
     }
