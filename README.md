@@ -39,8 +39,7 @@ Expandable panels close when they move outside the viewport. Research paper read
 ├── js/
 │   ├── main.js                 # Portfolio data, rendering, interactions, and Matrix animation
 │   ├── awards-data.js           # Shared awards data
-│   ├── testimonials-data.js     # Mentorship testimonial records
-│   └── testimonials-additions.js# Additional testimonial records
+│   └── testimonials-data.js     # All mentorship testimonial records
 └── assets/
     ├── achievements/            # Achievement images
     ├── awards/                  # Award imagery
