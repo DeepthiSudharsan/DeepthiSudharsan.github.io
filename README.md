@@ -1,27 +1,84 @@
 # Deepthi Sudharsan | Portfolio
 
-Welcome to my portfolio! This repository contains the source code for my personal website, showcasing my journey as an applied AI engineer.
+An interactive, single-page portfolio for Deepthi Sudharsan: an AI engineer, researcher, product builder, speaker, and mentor.
 
-## 👋 About Me
-I am **Deepthi Sudharsan**, an **applied AI engineer** focused on bridging **AI innovation** and **real product impact**. I am an AI Engineer at RiskSpan, with prior experience as a Data Scientist at InvestCloud, Research Fellow at Microsoft Research India, Technology Consulting Intern at PwC India, and MLE Intern at TMLC. I hold a B.Tech in Artificial Intelligence.
+The site presents portfolio content through a terminal-inspired interface with expandable data lists, a multilingual animated hero, profile imagery, Matrix-style background animation, searchable mentorship testimonials, embedded media, paper viewers, and external credential links.
 
-## 🚀 Built With
-This portfolio was built using **Google Antigravity**, a powerful agentic AI coding assistant.
+## Run locally
 
-## 🌐 Deployed Version
-The live version of this portfolio is hosted on GitHub Pages:
-👉 **[deepthisudharsan.github.io](https://deepthisudharsan.github.io/)**
+From the repository root, start a local static server:
 
-### 🧭 How to Navigate
-- **Portfolio Home**: The main landing page features an interactive experience showcasing my journey. Just scroll to explore!
-- **Interactivity**: You can click on the 3D cards to explore specific sections like Research, Experience, and Skills.
-- **Navigation Menu**: Use the "Navigate ▾" dropdown at the top left to switch between the main **Portfolio** and my **CV / Resume**.
+```bash
+python3 -m http.server 8000
+```
 
-## 🛠️ Troubleshooting & Caching
-If you've visited the site before and things look outdated or elements aren't loading correctly, it's likely due to your browser's cache.
+Then open [http://localhost:8000](http://localhost:8000) in a browser. A local server is recommended so relative asset paths, JavaScript data files, iframes, and external embeds work consistently.
 
-- **Hard Refresh**: Press `Ctrl + Shift + R` (Windows/Linux) or `Cmd + Shift + R` (Mac) to bypass the cache and load the latest version.
-- **Deployment Delay**: GitHub Pages can take a few minutes to reflect new changes after a push. You can monitor the progress in the **Actions** tab of this repository.
+Press `Ctrl + C` to stop the server.
+
+## Current portfolio sections
+
+The main page is driven by `js/main.js` and includes:
+
+- `aboutdeepthi` — experience, education, and skills
+- `work` — products, research, and mentoring
+- `talksandmedia` — interviews and podcasts, talks and presentations, courses, and other media
+- `accolades` — awards, recognitions, achievements, and certifications
+- `misc` — volunteering and recommendations
+- `contact` — email and LinkedIn actions
+
+Expandable panels close when they move outside the viewport. Research paper readers and embedded media are also closed when scrolled out of view.
+
+## Project structure
+
+```text
+.
+├── index.html                  # Single-page portfolio shell
+├── css/
+│   └── style.css               # Portfolio layout, components, and responsive styles
+├── js/
+│   ├── main.js                 # Portfolio data, rendering, interactions, and Matrix animation
+│   ├── awards-data.js           # Shared awards data
+│   └── testimonials-data.js     # All mentorship testimonial records
+└── assets/
+    ├── achievements/            # Achievement images
+    ├── awards/                  # Award imagery
+    ├── companies/               # Company logos
+    ├── education/               # Education imagery
+    ├── profile/                 # Profile image
+    ├── publications/selected/   # Research paper thumbnails
+    ├── recognition/             # Recognition media
+    └── research-talks/          # Talk and presentation images
+```
+
+## Updating content
+
+Most visible content is maintained in the `DATA` object in `js/main.js`. The main maintenance areas are:
+
+- `DATA.experience`, `DATA.education`, and `DATA.skills`
+- `DATA.products` and `DATA.research`
+- `DATA.talks_and_media`
+- `DATA.awards`, `DATA.recognitions`, `DATA.achievements`, and `DATA.certifications`
+- `DATA.volunteering` and `DATA.recommendations`
+- `DATA.mentorship`, including platform totals and country-level student counts
+
+When adding an image, place it in the appropriate `assets/` subdirectory and reference its relative path from the data record. Mentorship totals and country counts are derived from the platform dictionaries rather than maintained separately.
+
+## Deployment
+
+The site is designed for static hosting, including GitHub Pages:
+
+[deepthisudharsan.github.io](https://deepthisudharsan.github.io/)
+
+## Troubleshooting
+
+If the site appears outdated after deployment, perform a hard refresh:
+
+- macOS: `Cmd + Shift + R`
+- Windows/Linux: `Ctrl + Shift + R`
+
+GitHub Pages may take a few minutes to publish changes after a push.
 
 ---
-Built with ❤️ and Antigravity.
+
+Built with love and AI.
