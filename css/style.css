@@ -48,3 +48,5 @@
 .credential-list .credential-link{display:inline-flex!important;width:max-content;margin-top:8px;color:var(--cyan);font:11px "Courier New",monospace;text-decoration:none;opacity:.72;transition:color .2s ease,opacity .2s ease,transform .2s ease}.credential-list .credential-link:hover{color:var(--pink);opacity:1;transform:translateX(2px)}
 .topline{display:none}
 .json-object{display:flex;align-items:center;flex-wrap:wrap;gap:18px 28px}.json-object>div{display:flex;align-items:center;min-width:0}
+.testimonial-results{max-height:520px;scrollbar-color:rgba(188,236,255,.5) rgba(255,255,255,.04)}
+@media(max-width:640px){.testimonial-results{max-height:420px}}
