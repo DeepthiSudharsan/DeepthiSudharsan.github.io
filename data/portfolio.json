@@ -1,0 +1,1312 @@
+{
+  "profile": {
+    "name": "Deepthi Sudharsan",
+    "role": "AI engineer, researcher, mentor",
+    "location": "India",
+    "focus": [
+      "applied AI",
+      "culturally grounded systems",
+      "human-centred technology"
+    ]
+  },
+  "education": [
+    {
+      "period": "2019 — 2023",
+      "title": "B.Tech in Artificial Intelligence",
+      "org": "Amrita Vishwa Vidyapeetham",
+      "logo": "assets/education/amrita.png"
+    }
+  ],
+  "experience": [
+    {
+      "period": "FEB 2026 — NOW",
+      "title": "AI Engineer",
+      "org": "RiskSpan",
+      "logo": "assets/companies/riskspan.jpeg"
+    },
+    {
+      "period": "DEC 2025 — FEB 2026",
+      "title": "Data Scientist",
+      "org": "InvestCloud",
+      "logo": "assets/companies/investcloud.jpeg"
+    },
+    {
+      "period": "JUL 2023 — JUL 2025",
+      "title": "Research Fellow",
+      "org": "Microsoft Research India",
+      "logo": "assets/companies/microsoft.png"
+    },
+    {
+      "period": "JAN 2023 — JUL 2023",
+      "title": "Technology Consulting Intern",
+      "org": "PwC India",
+      "logo": "assets/companies/pwc.png"
+    },
+    {
+      "period": "OCT 2021 — DEC 2021",
+      "title": "Machine Learning Engineer Intern",
+      "org": "TMLC",
+      "logo": "assets/companies/tmlc.jpeg"
+    }
+  ],
+  "skills": [
+    "Python",
+    "Artificial intelligence",
+    "Java",
+    "Machine Learning",
+    "Deep Learning",
+    "Generative AI",
+    "Agentic AI",
+    "NLP",
+    "Computer Vision",
+    "Human-Computer Interaction",
+    "Research",
+    "Product thinking",
+    "PydanticAI",
+    "LangGraph",
+    "LangFuse",
+    "LiteLLM",
+    "GPT",
+    "Claude",
+    "LLaMA",
+    "Gemma",
+    "Phi",
+    "Stable Diffusion (SDXL, SD3)",
+    "FLUX",
+    "DALL-E 3",
+    "AutoGen",
+    "LangChain",
+    "LlamaIndex",
+    "Scikit-learn",
+    "TensorFlow",
+    "Keras",
+    "OpenCV",
+    "PyCaret",
+    "Azure (OpenAI, Cognitive Services, Communication Services, DevOps)",
+    "AWS (Bedrock, Comprehend, S3)",
+    "Docker",
+    "Kubernetes",
+    "FastAPI",
+    "Astronomer (Apache Airflow)"
+  ],
+  "products": [
+    {
+      "period": "FEB 2026 — PRESENT",
+      "company": "RiskSpan",
+      "role": "AI Engineer",
+      "title": "Edge Platform multi-agent AI systems",
+      "detail": "Designed and shipped multi-agent AI systems powering deal and remittance extraction, loan tape and lease processing using AWS Bedrock models, PydanticAI, and LiteLLM.",
+      "impact": "Prompt caching cut LLM inference cost by up to 75% on deal extraction and 67% on remittance extraction, while reducing latency by up to 26%.",
+      "tags": [
+        "AWS BEDROCK",
+        "PYDANTICAI",
+        "LITELLM"
+      ]
+    },
+    {
+      "period": "FEB 2026 — PRESENT",
+      "company": "RiskSpan",
+      "role": "AI Engineer",
+      "title": "Edge Platform guardrails and observability",
+      "detail": "Implemented PII detection and redaction guardrails using AWS Comprehend, and added per-service and per-tenant cost and latency observability with Langfuse.",
+      "impact": "End-to-end traceability made it possible to track issues, identify where they arose, monitor services and tenants more closely, and improve debugging and operational follow-up.",
+      "tags": [
+        "PII",
+        "AWS COMPREHEND",
+        "LANGFUSE",
+        "OBSERVABILITY"
+      ]
+    },
+    {
+      "period": "FEB 2026 — PRESENT",
+      "company": "RiskSpan",
+      "role": "AI Engineer",
+      "title": "Edge Platform agentic evaluation",
+      "detail": "Built an agentic evaluation and benchmarking framework across all Edge Platform products.",
+      "impact": "Created a consistent way to compare system behaviour and monitor quality across products as they evolved.",
+      "tags": [
+        "AGENTIC AI",
+        "EVALUATION",
+        "BENCHMARKING"
+      ]
+    },
+    {
+      "period": "DEC 2025 — JAN 2026",
+      "company": "InvestCloud",
+      "role": "Data Scientist",
+      "title": "Digital Wealth multi-agent assistant",
+      "detail": "Built end-to-end evaluation workflows for the multi-agent LangGraph wealth management assistant in the Digital Wealth platform.",
+      "tags": [
+        "LANGGRAPH",
+        "EVALUATION",
+        "WEALTH MANAGEMENT"
+      ]
+    },
+    {
+      "period": "JUL 2023 — JUL 2025",
+      "company": "Microsoft Research India",
+      "role": "Research Fellow",
+      "title": "Kahani: culturally adaptive visual storytelling",
+      "detail": "Built Kahani, a multi-agent AI visual storytelling system for culturally adaptive financial literacy.",
+      "impact": "Outperformed GPT-4 on 27 of 36 comparisons. AAAI EGSAI 2026; COMPASS 2025.",
+      "tags": [
+        "MULTI-AGENT AI",
+        "CULTURAL AI",
+        "VISUAL STORYTELLING"
+      ]
+    },
+    {
+      "period": "JUL 2023 — JUL 2025",
+      "company": "Microsoft Research India",
+      "role": "Research Fellow",
+      "title": "HyWay privacy-preserving event summarization",
+      "detail": "Built AI-powered privacy-preserving event summarization tools for HyWay, a hybrid interaction platform.",
+      "impact": "The platform was used by 1000+ participants at MLADS and TAB, including Satya Nadella and Peter Lee.",
+      "tags": [
+        "PRIVACY-PRESERVING AI",
+        "EVENT SUMMARIZATION",
+        "HYBRID INTERACTION"
+      ]
+    },
+    {
+      "period": "JUL 2023 — JUL 2025",
+      "company": "Microsoft Research India",
+      "role": "Research Fellow",
+      "title": "Azure Maps and Microsoft Places onboarding assistant",
+      "detail": "Developed a CAD DWG map onboarding assistant for Azure Maps and Microsoft Places using Vision-Language Models.",
+      "impact": "Reduced latency by 75%.",
+      "tags": [
+        "VISION-LANGUAGE MODELS",
+        "AZURE MAPS",
+        "MICROSOFT PLACES"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "title": "Evaluating AI-Generated Images of Cultural Artifacts with Community-Informed Rubrics",
+      "venue": "FAccT 2026 · ACL EvalEval 2026",
+      "authors": "Nari Johnson · Deepthi Sudharsan · Hamna · Samantha Dalal · Theo Holroyd · Anja Thieme · Hoda Heidari · Daniela Massiceti · Jennifer Wortman Vaughan · Cecily Morrison",
+      "image": "assets/publications/selected/community.png",
+      "href": "https://arxiv.org/abs/2604.02406",
+      "pdf": "https://arxiv.org/pdf/2604.02406"
+    },
+    {
+      "title": "UPDESH: Synthesizing Grounded Instruction Tuning Data for 13 Indic Languages",
+      "venue": "ACL Main 2026",
+      "authors": "Pranjal A. Chitale · Varun Gumma · Sanchit Ahuja · Prashant Kodali · Manan Uppadhyay · Deepthi Sudharsan · Sunayana Sitaram",
+      "image": "assets/publications/selected/data-pipeline.png",
+      "href": "https://arxiv.org/abs/2509.21294",
+      "pdf": "https://arxiv.org/pdf/2509.21294"
+    },
+    {
+      "title": "Agentic Framework for Culturally Grounded Visual Story Generation",
+      "venue": "AAAI EGSAI 2026",
+      "authors": "Hamna · Deepthi Sudharsan · Aayush Jansari · Aasim Baig Mirza · Advait Bhat · Vivek Seshadri · Mohit Jain · Kalika Bali",
+      "image": "assets/publications/selected/storytelling.png",
+      "href": "https://mohitjaindr.github.io/pdfs/w13-aaai-2026.pdf",
+      "pdf": "https://mohitjaindr.github.io/pdfs/w13-aaai-2026.pdf"
+    },
+    {
+      "title": "KAHANI: Culturally-Nuanced Visual Storytelling Pipeline for Non-Western Cultures",
+      "venue": "ACM COMPASS 2025",
+      "authors": "Hamna · Deepthi Sudharsan · Agrima Seth · Ritvik Budhiraja · Deepika Khullar · Vyshak Jain · Kalika Bali · Aditya Vashistha · Sameer Segal",
+      "image": "assets/publications/selected/storytelling.png",
+      "href": "https://dl.acm.org/doi/10.1145/3715335.3735478",
+      "pdf": "https://arxiv.org/pdf/2410.19419"
+    },
+    {
+      "title": "What's Not on the Plate? Rethinking Food Computing through Indigenous Indian Datasets",
+      "venue": "MMFood 2025",
+      "authors": "Pamir Gogoi · Neha Joshi · Ayushi Pandey · Deepthi Sudharsan · Saransh Kumar Gupta · Lipika Dey · Partha Pratim Das · Kalika Bali · Vivek Seshadri",
+      "image": "assets/publications/selected/food.png",
+      "href": "https://arxiv.org/abs/2509.16286",
+      "pdf": "https://arxiv.org/pdf/2509.16286"
+    },
+    {
+      "title": "ELR-1000: A Community-Generated Dataset for Endangered Indic Indigenous Languages",
+      "venue": "IJCNLP–AACL 2025",
+      "authors": "Neha Joshi · Pamir Gogoi · Aasim Mirza · Aayush Jansari · Aditya Yadavalli · Ayushi Pandey · Arunima Shukla · Deepthi Sudharsan · Kalika Bali · Vivek Seshadri",
+      "image": "assets/publications/selected/indic-languages.png",
+      "href": "https://arxiv.org/abs/2512.01077",
+      "pdf": "https://www.arxiv.org/pdf/2512.01077"
+    },
+    {
+      "title": "Coconut Tree Detection Using Deep Learning Models",
+      "venue": "DA&CI 2022",
+      "authors": "Deepthi Sudharsan · K. Harish · U. Asmitha · S. Roshan Tushar · H. Theivaprakasham · V. Sowmya · V. V. Sajith Variyar · Krishnamoorthy Deva Kumar · Vinayakumar Ravi",
+      "image": "assets/publications/selected/coconut.png",
+      "href": "https://www.researchgate.net/publication/374256540_Coconut_Tree_Detection_Using_Deep_Learning_Models"
+    },
+    {
+      "title": "DistilRoBERTa Based Sentence Embedding for Rhetorical Role Labelling of Legal Case Documents",
+      "venue": "FIRE 2021",
+      "authors": "Deepthi Sudharsan · U. Asmitha · Premjith B. · Soman K. P.",
+      "image": "assets/publications/selected/legal.png",
+      "href": "https://ceur-ws.org/Vol-3159/T2-3.pdf",
+      "pdf": "https://ceur-ws.org/Vol-3159/T2-3.pdf"
+    },
+    {
+      "title": "Analysis of Machine Learning and Deep Learning Algorithms for Detection of Brain Disorders Using MRI Data",
+      "venue": "ISCMM 2021",
+      "authors": "Deepthi Sudharsan · S. Isha Indhu · Kavya S. Kumar · Lakshaya Karthikeyan · L. Srividhya · V. Sowmya · E. A. Gopalakrishnan · K. P. Soman",
+      "image": "assets/publications/selected/brain.png",
+      "href": "https://link.springer.com/chapter/10.1007/978-981-19-0151-5_4"
+    }
+  ],
+  "talks_and_media": {
+    "interviewsandpodcasts": [
+      {
+        "title": "Interview on YouTube",
+        "year": "YouTube",
+        "detail": "Watch the conversation.",
+        "youtubeId": "n9syomEimYs"
+      },
+      {
+        "title": "Podcast on YouTube",
+        "year": "YouTube",
+        "detail": "Watch the conversation.",
+        "youtubeId": "nELJ2b7sgyc"
+      }
+    ],
+    "talksandpresentations": [
+      {
+        "title": "Keynote speaker — Amrita Vishwa Vidyapeetham",
+        "year": "2025",
+        "detail": "Multiple-time keynote speaker at my alma mater; most recently in 2025.",
+        "image": "assets/research-talks/amrita-keynote-speaker.jpeg"
+      },
+      {
+        "title": "IndiaHCI",
+        "year": "2025",
+        "detail": "Research presentation on culturally grounded AI and inclusive evaluation.",
+        "image": "assets/research-talks/indiahci.jpeg"
+      },
+      {
+        "title": "BeyondCHI",
+        "year": "2025",
+        "detail": "A conversation about design, culture and building for people usually left out.",
+        "image": "assets/research-talks/beyondchi.jpeg"
+      },
+      {
+        "title": "ACM COMPASS",
+        "year": "2025",
+        "detail": "Presented KAHANI and its culturally nuanced visual storytelling pipeline.",
+        "image": "assets/research-talks/compass.jpeg"
+      },
+      {
+        "title": "Cohere4AI Monthly Gathering",
+        "year": "2024",
+        "detail": "Shared early work and lessons from the KAHANI preprint.",
+        "image": "assets/research-talks/cohere4ai.jpeg"
+      }
+    ],
+    "courses": [],
+    "othermedia": [
+      {
+        "title": "Who Gets Included in the AI Future?",
+        "year": "3 July 2026",
+        "detail": "GSMA Asia Pacific feature on inclusive AI, community impact and building opportunities that serve everyone.",
+        "href": "https://www.gsma.com/about-us/regions/asia-pacific/general/changetheface/who-gets-included-in-the-ai-future/"
+      },
+      {
+        "title": "ISG Women in Digital Awards brochure",
+        "year": "September 2026",
+        "detail": "ISG Women in Digital Awards brochure featuring the 2026 award recipients.",
+        "href": "https://issuu.com/informationservicesgroup/docs/isg_women_in_digital_awards_brochure_with_americas/21"
+      },
+      {
+        "title": "ISG Announces 2026 ISG Women in Digital Awards Winners for Asia Pacific",
+        "year": "17 September 2026",
+        "detail": "Financial Times announcement of the 2026 ISG Women in Digital Awards winners for Asia Pacific.",
+        "href": "https://markets.ft.com/data/announce/detail?dockey=600-202609172000BIZWIRE_USPRX____20260917_BW360352-1"
+      },
+      {
+        "title": "ISG Announces 2026 ISG Women in Digital Awards Winners for Asia Pacific",
+        "year": "17 September 2026",
+        "detail": "Business Wire announcement of the 2026 ISG Women in Digital Awards winners for Asia Pacific.",
+        "href": "https://www.businesswire.com/news/home/20260917360352/en/ISG-Announces-2026-ISG-Women-in-Digital-Awards-Winners-for-Asia-Pacific"
+      },
+      {
+        "title": "AnitaB.org India Instagram feature",
+        "year": "21 July 2025",
+        "detail": "Instagram reel from AnitaB.org India.",
+        "href": "https://www.instagram.com/reel/DMXYk2FuKj0/"
+      }
+    ]
+  },
+  "awards": [
+    {
+      "year": "2021",
+      "title": "FIRE'21 Conference Participation",
+      "issuer": "FIRE 2021 / AILA '21 Task I",
+      "date": "December 2021",
+      "description": "Presented a paper on DistilRoBERTa sentence embeddings for rhetorical role labelling of legal case documents."
+    },
+    {
+      "year": "2021",
+      "title": "ISCMM'21 Conference Certification of Authorship",
+      "issuer": "ISCMM 2021",
+      "date": "November 2021",
+      "description": "Presented research on machine learning and deep learning algorithms for detection of brain disorders using MRI data."
+    },
+    {
+      "year": "2021",
+      "title": "Amazon ML Challenge 2021 — Top 120 Participants",
+      "issuer": "HackerEarth and Amazon",
+      "date": "August 2021",
+      "description": "Placed 111th among thousands of participants.",
+      "media": [
+        {
+          "type": "linkedin",
+          "label": "LinkedIn post",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:6828194868427403265/"
+        }
+      ]
+    },
+    {
+      "year": "2021",
+      "title": "MACS DTU — SIAM DTU — BITGRIT Viral Tweets Prediction Hackathon",
+      "issuer": "bitgrit Inc.",
+      "date": "July 2021",
+      "description": "Placed 11th.",
+      "media": [
+        {
+          "type": "article",
+          "label": "Project / certificate link",
+          "href": "https://drive.google.com/file/d/16U-eWPfaBoTjyZ20tZ62KSHVpxMcPGE3/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "year": "2021",
+      "title": "APSCRIPT Hackathon — Finalist",
+      "issuer": "IEEE APSIT",
+      "date": "February 2021",
+      "description": "Certificate of Commendation for being one of the selected finalists."
+    },
+    {
+      "year": "2022",
+      "title": "Microsoft Learn Student Ambassador",
+      "issuer": "Microsoft",
+      "date": "July 2022",
+      "description": "A global group of campus leaders who help fellow students and build technical communities.",
+      "media": [
+        {
+          "type": "article",
+          "label": "Certificate",
+          "href": "https://studentambassadors.microsoft.com/certificate/c1ad8527-fdb2-41ce-bc42-0684a3950f6f"
+        }
+      ]
+    },
+    {
+      "year": "2022",
+      "title": "#SheDares Alumni",
+      "issuer": "AWS and The Dream Collective",
+      "date": "February 2022"
+    },
+    {
+      "year": "2024",
+      "title": "AnitaB.org India Advancing Inclusion Scholarship — Women & Nonbinary Enrollee",
+      "issuer": "AnitaB.org India",
+      "date": "November 2024",
+      "description": "Selected to attend the Grace Hopper Celebration — India 2024."
+    },
+    {
+      "year": "2024",
+      "title": "1st Place — Social Impact Award",
+      "issuer": "Microsoft Research EMEA hackathon",
+      "date": "October 2024",
+      "description": "Won the Social Impact Award for Kisaan Rafiki and led the low-resource ASR and TTS team for Kiswahili and Kikuyu."
+    },
+    {
+      "year": "2024",
+      "title": "1st Place — GENAI InnovateHER",
+      "issuer": "Women In Data Datathon 2024",
+      "date": "September 2024",
+      "description": "Won 1st place out of more than 90 teams.",
+      "media": [
+        {
+          "type": "video",
+          "label": "Women In Data announcement",
+          "href": "https://www.youtube.com/watch?v=GxtgQDDo40Y"
+        },
+        {
+          "type": "social",
+          "label": "Women In Data announcement on X",
+          "href": "https://x.com/womenindataorg/status/1851003561871655226"
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "title": "AnitaB.org India Advancing Inclusion Scholarship — Women & Nonbinary Enrollee",
+      "issuer": "AnitaB.org India",
+      "date": "October 2025",
+      "description": "Selected to attend the Grace Hopper Celebration — India 2025."
+    },
+    {
+      "year": "2025",
+      "title": "Attendee — Next Generation Women Leaders, Asia Pacific 2025",
+      "issuer": "McKinsey & Company",
+      "date": "May 2025",
+      "description": "Selected as one of 300 women across the APAC region."
+    },
+    {
+      "year": "2026",
+      "title": "Gold Award — Rising Star",
+      "issuer": "ISG Women in Digital Awards",
+      "date": "September 2026",
+      "media": [
+        {
+          "type": "article",
+          "label": "ISG awards brochure",
+          "href": "https://issuu.com/informationservicesgroup/docs/isg_women_in_digital_awards_brochure_with_americas/21"
+        },
+        {
+          "type": "video",
+          "label": "ISG awards ceremony",
+          "href": "https://www.youtube.com/live/iWS01imWgjs?si=bH-qORoAeI70m-GB&t=1821"
+        },
+        {
+          "type": "article",
+          "label": "Business Wire — 2026 winners",
+          "href": "https://www.businesswire.com/news/home/20260917360352/en/ISG-Announces-2026-ISG-Women-in-Digital-Awards-Winners-for-Asia-Pacific"
+        },
+        {
+          "type": "article",
+          "label": "Financial Times — 2026 winners",
+          "href": "https://markets.ft.com/data/announce/detail?dockey=600-202609172000BIZWIRE_USPRX____20260917_BW360352-1"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "title": "Silver Award — Women Digital Leadership Award",
+      "issuer": "GSMA M360 ASEAN Digital Nation Awards",
+      "date": "September 2026",
+      "media": [
+        {
+          "type": "article",
+          "label": "Women Digital Leadership Awards",
+          "href": "https://www.m360series.com/asean/women-digital-leadership-awards"
+        },
+        {
+          "type": "article",
+          "label": "GSMA — Who gets included in the AI future?",
+          "href": "https://www.gsma.com/about-us/regions/asia-pacific/general/changetheface/who-gets-included-in-the-ai-future/"
+        },
+        {
+          "type": "social",
+          "label": "GSMA APAC announcement",
+          "href": "https://x.com/gsmaapac/status/2097958230798344607"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "title": "Global Recognition Award 2026 for Innovation, Leadership and Research Excellence",
+      "issuer": "Global Recognition Awards (GRA)",
+      "date": "July 2026"
+    },
+    {
+      "year": "2026",
+      "title": "CORE Judge",
+      "issuer": "United States Artificial Intelligence Institute (USAII®)",
+      "date": "June 2026"
+    },
+    {
+      "year": "2026",
+      "title": "Recognized by Google Developer Groups India for making technology truly global",
+      "issuer": "Google Developer Groups India",
+      "date": "March 2026",
+      "media": [
+        {
+          "type": "social",
+          "label": "GDG India Instagram post",
+          "href": "https://www.instagram.com/p/DVxTkOuEeF4/?utm_source=ig_web_copy_link&stkn=NTc4MTIwNjQ2YQ=="
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Certified Scrum Product Owner (CSPO)",
+      "issuer": "Scrum Alliance",
+      "href": "https://app.badgecert.com/public/badges/fghmbjtg"
+    },
+    {
+      "title": "Deep Learning Specialization",
+      "issuer": "DeepLearning.AI · Coursera",
+      "href": "https://www.coursera.org/account/accomplishments/specialization/3TDANF38K88E"
+    },
+    {
+      "title": "IBM Data Science Specialization",
+      "issuer": "IBM · Coursera",
+      "href": "https://www.coursera.org/account/accomplishments/professional-cert/FUNZDUEKUSES?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof"
+    },
+    {
+      "title": "Complete Data Science Bootcamp",
+      "issuer": "Udemy",
+      "href": "https://www.udemy.com/certificate/UC-8fcae3b0-1198-4989-8c6b-fdf2ddef54a0/"
+    },
+    {
+      "title": "Machine Learning – Stanford Academy",
+      "issuer": "Coursera",
+      "href": "https://www.coursera.org/account/accomplishments/verify/FA2LB8B7HSER?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course"
+    }
+  ],
+  "volunteering": [
+    {
+      "title": "Women Techmakers Ambassador",
+      "org": "Women Techmakers",
+      "period": "SEP 2026 — PRESENT",
+      "detail": "Science and Technology"
+    },
+    {
+      "title": "Mentor",
+      "org": "AnitaB.org India",
+      "period": "MAY 2026 — AUG 2026",
+      "detail": "Selected as a mentor for the AnitaB.org Mentorship Cohort 2026."
+    },
+    {
+      "title": "Global Ambassador",
+      "org": "WomenTech Network",
+      "period": "APR 2026 — PRESENT",
+      "detail": "Science and Technology"
+    },
+    {
+      "title": "Mentor",
+      "org": "AnitaB.org India",
+      "period": "MAY 2025 — AUG 2025",
+      "detail": "Selected as a Mentor for Cohort 1 of the AnitaB.org India Mentorship Program 2025 to guide and empower the next generation of women technologists!"
+    },
+    {
+      "title": "C4AI Community Member",
+      "org": "Cohere",
+      "period": "SEP 2024 — PRESENT",
+      "detail": "C4AI (Cohere for AI - Open Science Initiative) Community Member"
+    },
+    {
+      "title": "MLSA Beta Ambassador",
+      "org": "Microsoft Learn Student Ambassadors",
+      "period": "OCT 2022 — JUN 2023",
+      "detail": ""
+    },
+    {
+      "title": "MLSA Alpha Ambassador",
+      "org": "Microsoft Learn Student Ambassadors",
+      "period": "JUL 2022 — OCT 2022",
+      "detail": ""
+    },
+    {
+      "title": "Microsoft Learn Student Ambassador (MLSA)",
+      "org": "Microsoft Learn Student Ambassadors",
+      "period": "JUL 2022",
+      "detail": ""
+    }
+  ],
+  "recommendations": [
+    {
+      "name": "Chockalingam Rethinasabapathi",
+      "role": "Senior Manager of Engineering & IT Transformation",
+      "context": "PWC India · August 22, 2023 · managed Deepthi directly",
+      "quote": "Deepthi has been a hard worker along with strong attitude and determination in achieving the set goals. She has been an excellent resource in ML and AI related projects. Any questions related to AI/ML, she is the GO-TO person. Team coordination is also another key skill within her. Keep up the good work and fly high."
+    },
+    {
+      "name": "Saurabh Shahane",
+      "role": "Founder and CEO, The Machine Learning Company",
+      "context": "The Machine Learning Company · March 10, 2022",
+      "quote": "Deepthi worked as a Machine Learning Intern at TMLC in my team. She possesses extraordinary knowledge and skillset. She has a clarity of mind which helps her to accomplish critical goals. She was a great performer, and she is extremely knowledgeable in Machine Learning. She was able to build end to end ML solutions and added value in the project by providing valuable insights. Due to her competent and professional working nature I highly recommend Deepthi for whichever position she chooses to pursue."
+    }
+  ],
+  "recognitions": [],
+  "achievements": [
+    {
+      "title": "Core Judge — USAII’s Global AI Hackathon",
+      "period": "2026",
+      "detail": "Served as a core judge for USAII’s Global AI Hackathon 2026.",
+      "image": "assets/achievements/usaii-global-ai-hackathon-judge-2026.jpeg"
+    },
+    {
+      "title": "Emerging Technologist Finalist — AnitaB.org Impact Awards",
+      "period": "2026",
+      "detail": "Named an Emerging Technologist finalist in the AnitaB.org Impact Awards 2026.",
+      "image": "assets/achievements/anitaborg-impact-awards-emerging-technologist-finalist-2026.jpeg"
+    },
+    {
+      "title": "Women in Tech Finalist — Most Disruptive Award",
+      "period": "2026",
+      "detail": "Named a finalist for the Most Disruptive Award at the WomenTech APAC Awards 2026.",
+      "image": "assets/achievements/womentech-most-disruptive-award-finalist-2026.jpeg"
+    },
+    {
+      "title": "Next Generation Women Leaders — APAC 2025",
+      "period": "2025",
+      "detail": "Among 300 selected globally across the APAC region for McKinsey & Company’s Next Generation Women Leaders — APAC 2025 program.",
+      "image": "assets/achievements/next-generation-women-leaders-apac-2025.jpeg"
+    },
+    {
+      "title": "Advancing Inclusion Scholar — Grace Hopper Celebration India",
+      "period": "2024–2025",
+      "detail": "Selected as an Advancing Inclusion Scholar at the 2024 and 2025 Grace Hopper Celebrations — India.",
+      "image": "assets/achievements/advancing-inclusion-scholar-ghci-2025.jpeg"
+    },
+    {
+      "title": "Social Impact Award — Microsoft Research EMEA Hackathon",
+      "period": "2024",
+      "detail": "Won the Social Impact Award for Kisaan Rafiki, a hackathon project developed in collaboration with the NGO Digital Green, while leading the low-resource ASR and TTS team.",
+      "image": "assets/achievements/kisaan-rafiki-social-impact-award-2024.jpeg"
+    },
+    {
+      "platform": "YouTube",
+      "title": "WID GenAI Datathon 2024 — 1st Place",
+      "period": "2024",
+      "embed": "https://www.youtube.com/embed/GxtgQDDo40Y?start=2",
+      "href": "https://youtu.be/GxtgQDDo40Y?si=H2lRsRNaI9--yCSl&t=2"
+    },
+    {
+      "title": "Amazon ML Challenge",
+      "period": "2021",
+      "detail": "Placed 111th out of 3,600+ teams.",
+      "image": "assets/achievements/amazon-ml-challenge-2021.jpeg"
+    },
+    {
+      "title": "DTU-BITGRIT Viral Tweets Prediction Hackathon",
+      "period": "2021",
+      "detail": "Placed 11th.",
+      "image": "assets/achievements/dtu-bitgrit-viral-tweets-2021.jpeg"
+    },
+    {
+      "title": "Google Developers ML Bootcamp — Cohort 2",
+      "period": "",
+      "detail": "Selected as an apprentice in the Google Developers ML Bootcamp Cohort 2."
+    },
+    {
+      "title": "Founder and lead — Amrita AI Club",
+      "period": "",
+      "detail": "Founded and led Amrita Vishwa Vidyapeetham’s first AI club, overseeing event planning, activities, and the core team and club members.",
+      "image": "assets/achievements/amrita-ai-club.jpeg"
+    }
+  ],
+  "recognitionMedia": [
+    {
+      "platform": "Instagram",
+      "title": "Google Developer Groups India recognition",
+      "image": "assets/recognition/gdg-india-recognition.jpeg",
+      "href": "https://www.instagram.com/p/DVxTkOuEeF4/?img_index=2"
+    },
+    {
+      "platform": "Facebook",
+      "title": "Amrita University Alumni recognition",
+      "embed": "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Famritauniversityalumni%2Fposts%2Fpfbid02A9LBRiqydZx4M9VxaBvRV4Jyhq6gieNK9DyNznMjW3Fdx4S636Z6TqkKdKymxdE5l&show_text=true&width=500",
+      "href": "https://www.facebook.com/amritauniversityalumni/posts/pfbid02A9LBRiqydZx4M9VxaBvRV4Jyhq6gieNK9DyNznMjW3Fdx4S636Z6TqkKdKymxdE5l"
+    }
+  ],
+  "mentorship": {
+    "lastModified": "2026-12-13",
+    "stats": {},
+    "platforms": {
+      "Preply": {
+        "students": 32,
+        "lessons": 118,
+        "hours": 105,
+        "testimonials": 8,
+        "ratings": 13,
+        "countries": {
+          "USA": 3,
+          "India": 8,
+          "Argentina": 1,
+          "Austria": 1,
+          "Singapore": 3,
+          "Saudi Arabia": 1,
+          "Switzerland": 1,
+          "England": 3,
+          "China": 1,
+          "UAE": 3,
+          "Romania": 1,
+          "Australia": 1,
+          "Kazakhstan": 1,
+          "Poland": 1,
+          "Netherlands": 1,
+          "Italy": 1,
+          "New Zealand": 1
+        }
+      },
+      "Topmate": {
+        "students": 94,
+        "lessons": 94,
+        "hours": 94,
+        "testimonials": 56,
+        "ratings": 57,
+        "countries": {
+          "India": 94
+        }
+      },
+      "Anitaborg": {
+        "students": 3,
+        "lessons": 18,
+        "hours": 18,
+        "testimonials": 1,
+        "ratings": 0,
+        "countries": {
+          "India": 3
+        },
+        "hasRatings": false
+      },
+      "Unstop": {
+        "students": 1,
+        "lessons": 1,
+        "hours": 1,
+        "testimonials": 1,
+        "ratings": 1,
+        "countries": {
+          "India": 1
+        }
+      },
+      "ADPList": {
+        "students": 1,
+        "lessons": 1,
+        "hours": 1,
+        "testimonials": 0,
+        "ratings": 1,
+        "countries": {
+          "India": 1
+        }
+      }
+    },
+    "countryFlags": {
+      "India": "🇮🇳",
+      "USA": "🇺🇸",
+      "Argentina": "🇦🇷",
+      "Austria": "🇦🇹",
+      "Singapore": "🇸🇬",
+      "Saudi Arabia": "🇸🇦",
+      "Switzerland": "🇨🇭",
+      "England": "🇬🇧",
+      "China": "🇨🇳",
+      "UAE": "🇦🇪",
+      "Romania": "🇷🇴",
+      "Australia": "🇦🇺",
+      "Kazakhstan": "🇰🇿",
+      "Poland": "🇵🇱",
+      "Netherlands": "🇳🇱",
+      "Italy": "🇮🇹",
+      "New Zealand": "🇳🇿"
+    },
+    "profiles": [
+      {
+        "name": "PREPLY",
+        "detail": "AI concepts, AI tools and English for AI professionals",
+        "href": "https://preply.com/en/tutor/7948020"
+      },
+      {
+        "name": "TOPMATE",
+        "detail": "Career guidance, consultations and mentoring sessions",
+        "href": "https://topmate.io/deepthi_sudharsan"
+      }
+    ],
+    "testimonials": [
+      {
+        "quote": "Deepthi is very knowledgeable, personable and patient. She makes learning AI easy and teaches me how to accomplish the tasks I require using a variety of AI tools. I would recommend her to anyone who needs to use AI for work or otherwise.",
+        "name": "John",
+        "country": "USA",
+        "platform": "Preply",
+        "rating": "5/5",
+        "date": "Dec 12, 2026"
+      },
+      {
+        "quote": "I am writing this review to help parents who are aspirational and feels theiir childs (teen age) who are very enthusiastic in learning new concepts and if the parents wish to make their kid unique in this AI world. My few weeks of experience and results with my child says: Ms.Deepthi will be the best and ultimate choice.\\n\\nMy suggestion is: Let a parent spend 2 classes with Ms.Deepthi, to explain the strengths of our child and whats best liked format of teaching and set the clear expectations what we would like to see in a 3 months period. My childs journey (and my assessment) so far is very exciting and i am sure my association will be very long period to nurture my childs future. Well done Ms.Deepthi.",
+        "name": "Siva",
+        "country": "UAE",
+        "platform": "Preply",
+        "rating": "5/5",
+        "date": "August 4, 2026 (edited)"
+      },
+      {
+        "quote": "The sessions were well structured and practical. She has a strong understanding of Agentic AI and explained the concepts clearly with hands-on examples. I appreciate the guidance and would recommend them to anyone looking to learn Agentic AI.",
+        "name": "Sandeep",
+        "country": "Poland",
+        "platform": "Preply",
+        "rating": "5/5",
+        "date": "July 29, 2026"
+      },
+      {
+        "quote": "Highly recommended, Well knowledged mentor in AIML field I told her my requirement as I only understand simple english pronounciation, as my native is tamil, fortunately she also know tamil, and immedately understood my requirement start taking the class in mixed of tamil and english, which is very comfortable for me. she gave a clear and simple explanation about each ML algorithms with example slides, also she shared relevant resources and cheatsheets for self study.",
+        "name": "Venkataram",
+        "country": "India",
+        "platform": "Preply",
+        "rating": "5/5",
+        "date": "June 27, 2026"
+      },
+      {
+        "quote": "She has good grip on agents and explains things from basics very clearly. Looking forward for more session from her to go to next level.",
+        "name": "rajasekar",
+        "country": "India",
+        "platform": "Preply",
+        "rating": "5/5",
+        "date": "June 6, 2026"
+      },
+      {
+        "quote": "The call was very insightful and it helped me clear doubts and confusion.",
+        "rating": "5/5",
+        "date": "22nd Mar, 2026",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Helped in resolving so many wrong things in my resume. Had a great discussion transforming my resume completely.",
+        "rating": "5/5",
+        "date": "17th Feb, 2026",
+        "name": "Ramkumar R",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Her suggestions for interviews and how to approach problems, especially when it came to the evaluation criteria of the interviewers were quite insightful. Would join her other sessions if possible :)",
+        "rating": "5/5",
+        "date": "8th Feb, 2026",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Deepthi ma'am was highly knowledgeable, patient, and genuinely invested in helping me reach my goals. She provided actionable insights, clear guidance, and practical tips that I could immediately apply. The structure of the session made it easy to ask questions and get personalised advice tailored to my situation. By the end of the session, I felt more confident and motivated, with a clear roadmap for my next steps. I would highly recommend booking a session with her :)",
+        "rating": "5/5",
+        "date": "1st Feb, 2026",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Very kind and helpful !!",
+        "rating": "5/5",
+        "date": "1st Feb, 2026",
+        "name": "Jaee Ponde",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "I really like the way she was so active in replying and addressing my queries before and during the session. It felt like there was an assurance always from her side. And the session ? I got many insights even though am from a different background than her's. Options that are available, how the path would look like, tools to use for finding more information etc. Answering every single query from my end to her best extent. She was friendly and talked in a calm tone and finally made sure all the things have been answered. Thank you for the session got some clarity.",
+        "rating": "5/5",
+        "date": "30th Nov, 2025",
+        "name": "Harinath S",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "she provided really insightful details, which helped me craft a better resume",
+        "rating": "5/5",
+        "date": "16th Nov, 2025",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Got so much clarity in finetuning my resume.",
+        "rating": "5/5",
+        "date": "16th Nov, 2025",
+        "name": "RAMKUMAR R",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "I had a great time talking with her, her ability to give unfiltered guidance without gate keeping knowledge has been so insightful",
+        "rating": "5/5",
+        "date": "15th Nov, 2025",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "a very insightful session.",
+        "rating": "5/5",
+        "date": "16th Aug, 2025",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Exceptional support and guidance throughout our entire interaction. Deepthi was incredibly knowledgeable and patient, answering every question I had with clarity and detail. Left feeling confident and well-informed about my next steps. Highly recommend working with her.",
+        "rating": "5/5",
+        "date": "29th Jun, 2025",
+        "name": "Gayatri",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Guided me through the interview process with spot-on insights!",
+        "rating": "5/5",
+        "date": "13th Apr, 2025",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "She clarified all my doubts thoroughly and explained everything in simple, easy-to-understand terms. Overall, it was a great experience!",
+        "rating": "5/5",
+        "date": "23rd Mar, 2025",
+        "name": "Shreya Srivastava",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Response was quick and accurate",
+        "rating": "5/5",
+        "date": "18th Mar, 2025",
+        "name": "Shreya Srivastava",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Very informative session.",
+        "rating": "5/5",
+        "date": "21st Feb, 2025",
+        "name": "Sneha",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Very insightful",
+        "rating": "5/5",
+        "date": "14th Feb, 2025",
+        "name": "Sneha",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "It was really helpful",
+        "rating": "5/5",
+        "date": "9th Feb, 2025",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "It was really insightful, detailed analysis for resume was really helpful.",
+        "rating": "5/5",
+        "date": "9th Feb, 2025",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "insightful and informative",
+        "rating": "5/5",
+        "date": "26th Jan, 2025",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Prompt and insanely helpful. Would really recommend her study prep guides!",
+        "rating": "5/5",
+        "date": "8th Jan, 2025",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "I enjoyed the session and she gave me the valuable information and also answered my queries patiently.",
+        "rating": "5/5",
+        "date": "15th Dec, 2024",
+        "name": "Lakshmi Prasanna",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "The session was great. Deepthi provided valuable insights and resources.",
+        "rating": "5/5",
+        "date": "15th Dec, 2024",
+        "name": "Lakshmi Prasanna",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Deepthi provided the resources to optimize my profile and also gave the feedback patiently and accurately.",
+        "rating": "5/5",
+        "date": "15th Dec, 2024",
+        "name": "Lakshmi Prasanna",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "I had a wonderful session with Deepthi during our career guidance talk! Her advice on preparing for Microsoft interviews was very helpful, and her support as a senior was really inspiring. Thanks so much for your support and clear guidance, Deepthi!",
+        "rating": "5/5",
+        "date": "17th Nov, 2024",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Deepthi was very patient while answering my queries. She provided detailed and helpful insights. The session helped me gain clarity about my career plans.",
+        "rating": "5/5",
+        "date": "17th Nov, 2024",
+        "name": "Bhavana Anand",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Awesome!",
+        "rating": "5/5",
+        "date": "10th Nov, 2024",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Amazing",
+        "rating": "5/5",
+        "date": "29th Sep, 2024",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "She is an excellent listener. She carefully heard all of my concerns, addressed them appropriately, and provided guidance with a clear roadmap for future applications.",
+        "rating": "5/5",
+        "date": "22nd Sep, 2024",
+        "name": "Ayush Anand",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Insightful",
+        "rating": "5/5",
+        "date": "1st Sep, 2024",
+        "name": "Anonymous",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Great session! Deepthi was friendly and helpful. She cleared all my doubts and suggested ways to improve my resume",
+        "rating": "5/5",
+        "date": "25th Aug, 2024",
+        "name": "Mikipaul",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Deepthi is an amazing mentor, she explained everything in a crystal clear way.",
+        "rating": "5/5",
+        "date": "11th Aug, 2024",
+        "name": "Dumpa Venkata Sai Jagadeesh",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Loved the clarity in the way you explained things and covered what I couldn't convey but I needed in my prep. Really friendly and helpful. Thank you for the insights!",
+        "rating": "4/5",
+        "date": "16th Jun, 2024",
+        "name": "Shresth Ojha",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Thank you Deepti for the interaction and the insights you shared were valuable!",
+        "rating": "5/5",
+        "date": "16th Jun, 2024",
+        "name": "Mathew",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Very helpful. Answered all my questions clearly and to the point.",
+        "rating": "5/5",
+        "date": "9th Jun, 2024",
+        "name": "Karthik",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "It's my first session on topmate and yes it's worth it the way she explains and share her experience is Great! a lot of good learning from her overall the session is helpful and insightful :)",
+        "rating": "5/5",
+        "date": "28th Apr, 2024",
+        "name": "Kush Prakhar",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "The session was so good, she was so patient to listen everything and gave a good idea about the job market and thank you so much for helping out",
+        "rating": "5/5",
+        "date": "7th Apr, 2024",
+        "name": "Keerthana P",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "It was good",
+        "rating": "5/5",
+        "date": "25th Feb, 2024",
+        "name": "Bhasker Sharma",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "The call was incredibly helpful; she cleared a lot of my doubts. And she was so patient with answering them. Thank you so much ma'am!!",
+        "rating": "5/5",
+        "date": "17th Feb, 2024",
+        "name": "Vishwa R",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "I have a nice discussion about the Microsoft Research Fellow programme. We discussed many different topics like day-to-day life, interview experience, etc.",
+        "rating": "5/5",
+        "date": "17th Feb, 2024",
+        "name": "CHINMAYA KUMAR MEHER",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Truly deserving of all appreciation",
+        "rating": "5/5",
+        "date": "17th Feb, 2024",
+        "name": "Ayush",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Deepti ma'am is a great mentor. She is a great person to talk to about career advice. She explained everything patiently and by herself explained the various aspects of the topic being discussed. She was precise yet elaborative about her experiences in the technology and research domain. Talking to her did provide me with a boost in my morale and I positively recommend talking to her for career advice.",
+        "rating": "5/5",
+        "date": "6th Jan, 2024",
+        "name": "Aryan Agnihotri",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Amazing pointers, very intuitive and great industrial insight. Can recommend her wholeheartedly.",
+        "rating": "5/5",
+        "date": "23rd Dec, 2023",
+        "name": "Ayush Barik",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Insightful Discussion",
+        "rating": "5/5",
+        "date": "17th Dec, 2023",
+        "name": "Venkatakrishnan",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Gained insights and was very friendly and helpful. Got all my doubts cleared and kind of motivated after listening to her.",
+        "rating": "5/5",
+        "date": "19th Nov, 2023",
+        "name": "Dinesh Kumar M R",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "It was helpful and productive advice from Deepthi",
+        "rating": "5/5",
+        "date": "19th Nov, 2023",
+        "name": "Divi Eswar Chowdary",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Deepthi is sweet and friendly to connect and resolve any queries regarding Micosoft Research (MSR) and research in general with great insights. Thank You and Best of Luck for your future endaevours.",
+        "rating": "5/5",
+        "date": "22nd Oct, 2023",
+        "name": "Rahul Dev",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Very attentive and helpful! Thanks for your time :)",
+        "rating": "5/5",
+        "date": "22nd Oct, 2023",
+        "name": "Suraj Kumar",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Your advice on job applications was really motivating and informative. I appreciate the friendly guidance you provided. It was great learning from you during our chat. Thank you, Deepthi akka",
+        "rating": "5/5",
+        "date": "22nd Oct, 2023",
+        "name": "Ameen Ashadhullah M",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "It was a wonderful discussion about the essential aspects of goal achievement and effective goal setting. I appreciate your ideas in providing encouraging and insightful knowledge during our conversation. I truly enjoyed our talk. Thank you, Deepthi.\"",
+        "rating": "5/5",
+        "date": "7th Oct, 2023",
+        "name": "sumanth",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "It was great to interact with Deepthi Ma'am and know in detail about the Microsoft Research Fellow interview process . Thanks very much for providing valuable insights",
+        "rating": "5/5",
+        "date": "23rd Sep, 2023",
+        "name": "Sayan Chaudhuri",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "It was an amazing session. I didn't know about a lot of external recruitment processes and materials which I can explore now.",
+        "rating": "5/5",
+        "date": "10th Sep, 2023",
+        "name": "Vivek Ghoshal",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Very helpful and smart.",
+        "rating": "5/5",
+        "date": "30th Jul, 2023",
+        "name": "Ansh Jaiswal",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Had an amazing experience and a delightful person she is. A lot of great insights into industry information and current trends and how to get started and continue with it. Would definitely recommend her to anyone. Ask her for study materials and notes as well, those documents are worth it 100%.",
+        "rating": "5/5",
+        "date": "29th Jul, 2023",
+        "name": "Ayush",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "The way you explained about my queries and give recommendations for study channel. I really liked that. Thank you di for the session. I will work hard 😊",
+        "rating": "5/5",
+        "date": "22nd Jul, 2023",
+        "name": "Shravani Shewale",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "Kind hearted",
+        "rating": "5/5",
+        "date": "22nd Jul, 2023",
+        "name": "Venkatakrishnan R",
+        "country": "India",
+        "platform": "Topmate"
+      },
+      {
+        "quote": "I learned so many things from her. She was friendly and made me feel conmfortable so I can ask any query I have. She also helped me throughout the session and suggested things I needed to improve my resume and LinkedIn. This was my first session and I am very satisfied with it.",
+        "name": "Iram Fatima",
+        "country": "India",
+        "platform": "Unstop",
+        "rating": "5/5",
+        "date": "Jun 05"
+      },
+      {
+        "name": "Bruce",
+        "country": "Singapore",
+        "platform": "Preply",
+        "rating": "5/5",
+        "date": "October 20, 2026",
+        "quote": "I really appreciated Deepthi’s expertise and engaging approach. She has a very friendly, helpful nature and gives great, detailed explanations. She did a fantastic job guiding us through a wide range of topics."
+      }
+    ]
+  },
+  "contact": {
+    "email": "deepthi.sudharsan@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/deepthi-sudharsan/"
+  }
+}

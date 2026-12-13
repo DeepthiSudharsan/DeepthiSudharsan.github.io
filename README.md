@@ -36,10 +36,10 @@ Expandable panels close when they move outside the viewport. Research paper read
 ├── index.html                  # Single-page portfolio shell
 ├── css/
 │   └── style.css               # Portfolio layout, components, and responsive styles
+├── data/
+│   └── portfolio.json           # Complete portfolio, awards, mentorship and testimonial data
 ├── js/
-│   ├── main.js                 # Portfolio data, rendering, interactions, and Matrix animation
-│   ├── awards-data.js           # Shared awards data
-│   └── testimonials-data.js     # All mentorship testimonial records
+│   └── main.js                  # JSON loader, interface rendering, and Matrix animation
 └── assets/
     ├── achievements/            # Achievement images
     ├── awards/                  # Award imagery
