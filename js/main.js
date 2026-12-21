@@ -1,4 +1,4 @@
-fetch('data/portfolio.json')
+fetch('data/portfolio.json?v=20261221b')
   .then((response) => {
     if (!response.ok) throw new Error(`Could not load portfolio data (${response.status})`);
     return response.json();
@@ -20,7 +20,7 @@ const loadedTestimonialCount = (platform) => (DATA.mentorship.testimonials).filt
 const mentorshipPlatformsMarkup = Object.entries(DATA.mentorship.platforms).map(([name, platform]) => { const loaded = loadedTestimonialCount(name); const testimonialLabel = loaded === platform.testimonials ? `${platform.testimonials} testimonials` : `${loaded}/${platform.testimonials} testimonials loaded`; const ratingLabel = platform.hasRatings === false ? "" : ` · ${platform.ratings} 5-star ratings`; return `<div><strong>${esc(name)}</strong><span> — ${esc(mentorshipPlatformTotals[name])} students · ${esc(platform.lessons)} lessons · ${esc(platform.hours)} hours · ${esc(testimonialLabel)}${ratingLabel}</span></div>`; }).join("");
 const mentorshipCountriesMarkup = Object.entries(mentorshipCountryTotals).sort(([, countA], [, countB]) => countB - countA).map(([name, count]) => `<span title="${esc(name)}">${DATA.mentorship.countryFlags[name] || "🌍"}<b>${esc(count)}</b></span>`).join("");
 const testimonialRecords = DATA.mentorship.testimonials.map((item, index) => ({ ...item, quote: (item.quote || "").replace(/\\n/g, "\n"), index }));
-const testimonialsMarkup = `<div class="testimonial-browser"><div class="testimonial-heading"><strong>testimonials</strong><span>search, filter, and browse ${testimonialRecords.length} reviews</span></div><div class="testimonial-tools"><input type="search" id="testimonial-search" placeholder="search by quote, name, country..." aria-label="Search testimonials"><select id="testimonial-platform" aria-label="Filter testimonials by platform"><option value="all">all platforms</option>${Object.keys(DATA.mentorship.platforms).map((platform) => `<option value="${esc(platform)}">${esc(platform)}</option>`).join("")}</select></div><div class="testimonial-results" id="testimonial-results">${testimonialRecords.map((item) => `<blockquote data-platform="${esc(item.platform || "Other")}" data-search="${esc(`${item.quote} ${item.name || ""} ${item.platform || ""} ${item.country || ""} ${item.rating || ""}`.toLowerCase())}"><p>“${esc(item.quote)}”</p><footer><strong>${esc(item.platform || "Other")}</strong> · ${esc(item.name || "Anonymous")} · ${esc(item.country || "Unknown")} · ${esc(item.rating || "")}${item.date ? ` · ${esc(item.date)}` : ""}</footer></blockquote>`).join("")}</div><div class="testimonial-count" id="testimonial-count"></div></div>`;
+const testimonialsMarkup = `<div class="testimonial-browser"><div class="testimonial-heading"><strong>testimonials</strong><span>search, filter, and browse ${testimonialRecords.length} reviews</span></div><div class="testimonial-tools"><input type="search" id="testimonial-search" placeholder="search by quote, name, country..." aria-label="Search testimonials"><select id="testimonial-platform" aria-label="Filter testimonials by platform"><option value="all">all platforms</option>${Object.keys(DATA.mentorship.platforms).map((platform) => `<option value="${esc(platform)}">${esc(platform)}</option>`).join("")}</select></div><div class="testimonial-results" id="testimonial-results">${testimonialRecords.map((item) => `<blockquote data-platform="${esc(item.platform || "Other")}" data-search="${esc(`${item.quote} ${item.name || ""} ${item.platform || ""} ${item.country || ""} ${item.rating || ""}`.toLowerCase())}"><p>“${esc(item.quote)}”</p><footer><strong>${esc(item.platform || "Other")}</strong> · ${esc(item.name || "Anonymous")} · ${esc(item.country || "Unknown")}${item.rating ? ` · ${esc(item.rating)}` : ""}${item.date ? ` · ${esc(item.date)}` : ""}</footer></blockquote>`).join("")}</div><div class="testimonial-count" id="testimonial-count"></div></div>`;
 
 const bodyFor = (list, value) => ({
   profile: `<div class="object-label">${list}.profile</div><div class="profile-object"><div><h2>${esc(DATA.profile.name)}</h2><p>${esc(DATA.profile.role)} · ${esc(DATA.profile.location)}</p></div><div class="tag-row">${DATA.profile.focus.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div>`,
@@ -44,16 +44,18 @@ const bodyFor = (list, value) => ({
 })[value];
 const LISTS = [
   { name: "aboutdeepthi", items: [["experience", "list[dict]"], ["education", "list[dict]"], ["skills", "list[str]"]] },
-  { name: "work", items: [["products", "list[dict]"], ["research", "list[dict]"], ["mentoring", "dict"]] },
-  { name: "talksandmedia", items: [["interviewsandpodcasts", "list[dict]"], ["talksandpresentations", "list[dict]"], ["courses", "list[dict]"], ["othermedia", "list[dict]"]] },
-  { name: "accolades", items: [["awards", "list[dict]"], ["recognitions", "list[dict]"], ["achievements", "list[dict]"], ["certifications", "list[dict]"]] }
-  ,{ name: "misc", items: [["volunteering", "list[dict]"], ["recommendations", "list[dict]"]] }
+  { name: "work", items: [["products", "list[dict]"], ["research", "list[dict]"]] },
+  { name: "mentorship", items: [["mentoring", "dict"]] },
+  { name: "talksandmedia", items: [["talksandpresentations", "list[dict]"], ["interviewsandpodcasts", "list[dict]"], ["courses", "list[dict]"], ["othermedia", "list[dict]"]] },
+  { name: "accolades", items: [["awards", "list[dict]"], ["recognitions", "list[dict]"], ["achievements", "list[dict]"], ["certifications", "list[dict]"]] },
+  { name: "community", items: [["volunteering", "list[dict]"], ["recommendations", "list[dict]"]] }
 ];
 const sectionLabels = {
   aboutdeepthi: "About",
-  talksandmedia: "Talks & media",
+  talksandmedia: "Speaking & media",
   accolades: "Recognition",
-  misc: "More"
+  mentorship: "Mentorship",
+  community: "Community"
 };
 const itemLabels = {
   interviewsandpodcasts: "Interviews & podcasts",
@@ -68,6 +70,7 @@ document.getElementById("portfolio-data").innerHTML = LISTS.map(renderList).join
 window.addEventListener("load", () => window.instgrm?.Embeds?.process());
 if (window.location.hash) history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
 const sectionLinks = [...document.querySelectorAll(".section-nav-link")];
+const navSections = [...document.querySelectorAll(".data-list, #contact-section")];
 const activateSection = (section, trackNavigation = false) => {
   if (!section) return;
   sectionLinks.forEach((link) => {
@@ -77,19 +80,17 @@ const activateSection = (section, trackNavigation = false) => {
   if (!trackNavigation) return;
   window.umami?.track?.("section_navigation", { section: section.dataset.sectionName || "Contact" });
 };
+const updateActiveSection = () => {
+  const marker = window.innerHeight * 0.3;
+  const activeSection = navSections.reduce((active, section) => section.getBoundingClientRect().top <= marker ? section : active, navSections[0]);
+  activateSection(activeSection);
+};
 sectionLinks.forEach((link) => link.addEventListener("click", () => {
   const section = document.getElementById(link.dataset.sectionTarget);
   section?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   activateSection(section, true);
 }));
-const sectionObserver = new IntersectionObserver((entries) => {
-  const activeSection = entries
-    .filter((entry) => entry.isIntersecting)
-    .map((entry) => entry.target)
-    .sort((first, second) => Math.abs(first.getBoundingClientRect().top - window.innerHeight * 0.3) - Math.abs(second.getBoundingClientRect().top - window.innerHeight * 0.3))[0];
-  if (activeSection) activateSection(activeSection);
-}, { rootMargin: "-30% 0px -60% 0px" });
-document.querySelectorAll(".data-list, #contact-section").forEach((section) => sectionObserver.observe(section));
+updateActiveSection();
 const testimonialSearch = document.getElementById("testimonial-search");
 const testimonialPlatform = document.getElementById("testimonial-platform");
 const testimonialResults = document.getElementById("testimonial-results");
@@ -97,7 +98,7 @@ const testimonialCount = document.getElementById("testimonial-count");
 const filterTestimonials = () => { const query = testimonialSearch.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); const queryTerms = query ? query.split(/\s+/) : []; const platform = testimonialPlatform.value; let visible = 0; testimonialResults.querySelectorAll("blockquote").forEach((item) => { const matches = (!queryTerms.length || queryTerms.every((term) => item.dataset.search.includes(term))) && (platform === "all" || item.dataset.platform === platform); item.hidden = !matches; if (matches) visible += 1; }); testimonialCount.textContent = `${visible} testimonial${visible === 1 ? "" : "s"} shown`; };
 testimonialSearch.addEventListener("input", filterTestimonials); testimonialPlatform.addEventListener("change", filterTestimonials); filterTestimonials();
 let scrollTick = false;
-window.addEventListener("scroll", () => { if (scrollTick) return; scrollTick = true; requestAnimationFrame(() => { document.querySelectorAll(".paper-reader[open]").forEach((reader) => { const bounds = reader.getBoundingClientRect(); if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) reader.open = false; }); scrollTick = false; }); }, { passive: true });
+window.addEventListener("scroll", () => { if (scrollTick) return; scrollTick = true; requestAnimationFrame(() => { updateActiveSection(); document.querySelectorAll(".paper-reader[open]").forEach((reader) => { const bounds = reader.getBoundingClientRect(); if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) reader.open = false; }); scrollTick = false; }); }, { passive: true });
 
 const contactMarkup = `<section class="secondary-script contact-script"><div class="script-label"><span class="code-keyword">contact</span> <span class="code-operator">=</span> <span class="code-bracket">{</span></div><p class="script-comment"># a small JSON-shaped interface for getting in touch</p><div class="json-object"><div><span class="json-key">"email"</span><span class="json-colon">:</span><a class="json-action email-action" href="mailto:${DATA.contact.email}" aria-label="Email Deepthi"><span class="action-icon">@</span><span>Email</span><b>↗</b></a></div><div><span class="json-key">"linkedin"</span><span class="json-colon">:</span><a class="json-action linkedin-action" href="${DATA.contact.linkedin}" target="_blank" rel="noreferrer" aria-label="Open LinkedIn profile"><span class="action-icon">in</span><span>LinkedIn</span><b>↗</b></a></div></div><span class="code-bracket script-close">}</span></section>`;
 document.getElementById("portfolio-contact").innerHTML = contactMarkup;
