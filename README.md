@@ -26,7 +26,7 @@ The main page is driven by `js/main.js` and includes:
 - `talksandmedia` — talks and presentations, interviews and podcasts, courses, and other media
 - `accolades` — awards, recognitions, achievements, and certifications
 - `community` — volunteering and recommendations
-- `contact` — email and LinkedIn actions
+- Contact links — available beside the hero introduction
 
 Portfolio sections are visible in the main scrolling page, with a sticky navigator for jumping between them. Navigator clicks are tracked as Umami `section_navigation` events without adding section fragments to the URL. Research paper readers close when scrolled out of view.
 
