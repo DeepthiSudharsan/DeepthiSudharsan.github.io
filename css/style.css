@@ -103,6 +103,39 @@
   .section-body .data-grid{grid-template-columns:1fr}
 }
 
+/* Restore the Python-list identity while keeping each section easy to scan */
+.data-list{padding-top:18px;padding-bottom:14px}
+.list-assignment{padding:0 0 5px;text-align:left;font:14px/1.5 "Courier New",monospace;letter-spacing:0}
+.list-assignment .code-keyword{color:var(--cyan)}
+.list-assignment .code-operator{color:var(--pink)}
+.list-assignment .code-bracket{color:var(--purple)}
+.portfolio-section{padding:14px 0 18px}
+.portfolio-section>h3{display:flex;align-items:baseline;justify-content:flex-start;gap:12px;margin:0 0 13px;text-align:left;font:13px/1.5 "Courier New",monospace;letter-spacing:0}
+.python-index{color:#cbd2df;font-size:12px}
+.python-index::before{content:"["}
+.python-index::after{content:"]"}
+.python-name{color:#f1f3f8}
+.python-type{margin-left:auto;color:#cbd2df;font-size:11px}
+.list-closing{padding:0;font:14px/1.5 "Courier New",monospace}
+.section-body .award-list,.section-body .achievement-list,.section-body .recommendation-list,.section-body .paper-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.section-body .award-card,.section-body .achievement-item,.section-body .recommendation-list blockquote{align-content:start;padding:14px;border:1px solid rgba(220,225,255,.2);border-radius:8px;background:rgba(255,255,255,.025)}
+.section-body .achievement-video{grid-column:1/-1}
+.section-body .achievement-list>.achievement-video{justify-self:center;width:min(100%,760px)}
+.section-body .award-image-link,.section-body .award-embed{grid-column:1/-1}
+.section-body .paper-card{height:100%;align-content:start;padding:14px;border:1px solid rgba(220,225,255,.2);border-radius:8px;background:rgba(255,255,255,.025)}
+.section-body .talk-list:not(.presentation-list){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.section-body .talk-list:not(.presentation-list) .talk-card{align-content:start;padding:14px;border:1px solid rgba(220,225,255,.2);border-radius:8px;background:rgba(255,255,255,.025)}
+.section-body .talk-list:not(.presentation-list) .othermedia-embed-card{grid-column:1/-1}
+.section-body .credential-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.section-body .credential-list article{padding:14px;border:1px solid rgba(220,225,255,.2);border-radius:8px;background:rgba(255,255,255,.025)}
+.section-body .volunteering-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.section-body .volunteering-list article{padding:14px;border:1px solid rgba(220,225,255,.2);border-radius:8px;background:rgba(255,255,255,.025)}
+@media(max-width:760px){
+  .section-body .award-list,.section-body .achievement-list,.section-body .recommendation-list,.section-body .paper-list,.section-body .talk-list:not(.presentation-list),.section-body .credential-list,.section-body .volunteering-list{grid-template-columns:1fr}
+  .section-body .talk-list:not(.presentation-list) .othermedia-embed-card{grid-column:auto}
+  .section-body .achievement-video{grid-column:auto}
+}
+
 /* Keep secondary text readable against the dark background */
 .terminal-bar,.site-footer,.site-footer span:last-child{color:#cbd2df}
 .section-body .data-period,.section-body .data-card span,.section-body .paper-meta,.section-body .paper-card small,.section-body .award-card div span{color:#cbd2df}

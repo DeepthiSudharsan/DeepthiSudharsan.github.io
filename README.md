@@ -30,6 +30,8 @@ The main page is driven by `js/main.js` and includes:
 
 Portfolio sections are visible in the main scrolling page, with a sticky navigator for jumping between them. Navigator clicks are tracked as Umami `section_navigation` events without adding section fragments to the URL. Research paper readers close when scrolled out of view.
 
+Dated portfolio entries are displayed newest first; entries without a usable date remain after dated entries.
+
 ## Project structure
 
 ```text
