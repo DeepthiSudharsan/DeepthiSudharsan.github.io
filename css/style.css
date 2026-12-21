@@ -75,7 +75,7 @@
 .section-body .panel-intro,.section-body>p{color:#d0d6e1;font-size:15px;line-height:1.75}
 .section-body .data-card strong,.section-body .paper-card strong,.section-body .talk-card strong,.section-body .award-card strong,.section-body .achievement-item strong,.section-body .volunteering-list strong{font-size:15px;line-height:1.5}
 .section-body .data-card span,.section-body .data-period,.section-body .paper-meta,.section-body .paper-card small,.section-body .talk-card span,.section-body .award-card div span,.section-body .achievement-item span,.section-body .volunteering-list span,.section-body .volunteering-list b{font-size:12px;color:#c0c8d6}
-.section-body .paper-card small,.section-body .talk-card p,.section-body .award-card p,.section-body .achievement-copy p,.section-body .volunteering-list p,.section-body .othermedia-embed-meta p{font-size:14px;line-height:1.65}
+.section-body .paper-card small{font-size:12px;line-height:1.65}.section-body .talk-card p,.section-body .award-card p,.section-body .achievement-copy p,.section-body .volunteering-list p,.section-body .othermedia-embed-meta p{font-size:14px;line-height:1.65}
 .section-body .tag-row span,.section-body .paper-reader summary,.section-body .paper-card .paper-reader-link,.section-body .credential-list .credential-link,.section-body .award-links,.section-body .recognition-card>a{font-size:12px}
 .section-body .testimonial-results blockquote p,.section-body .recommendation-list blockquote p{font-size:14px;line-height:1.7}
 .section-body .testimonial-results footer,.section-body .testimonial-count,.section-body .testimonial-heading span,.section-body .testimonial-tools input,.section-body .testimonial-tools select{font-size:12px}

@@ -1,4 +1,4 @@
-fetch('data/portfolio.json?v=20261221m')
+fetch('data/portfolio.json?v=20261221n')
   .then((response) => {
     if (!response.ok) throw new Error(`Could not load portfolio data (${response.status})`);
     return response.json();
