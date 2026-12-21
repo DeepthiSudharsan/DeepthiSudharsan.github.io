@@ -49,19 +49,55 @@ const LISTS = [
   { name: "accolades", items: [["awards", "list[dict]"], ["recognitions", "list[dict]"], ["achievements", "list[dict]"], ["certifications", "list[dict]"]] }
   ,{ name: "misc", items: [["volunteering", "list[dict]"], ["recommendations", "list[dict]"]] }
 ];
-const renderList = (list, listIndex) => `<section class="data-list" data-list="${list.name}"><div class="list-assignment"><span class="code-keyword">${list.name}</span> <span class="code-operator">=</span> <span class="code-bracket">[</span></div><div class="list-values">${list.items.map(([value, type], itemIndex) => `<button class="list-value" type="button" data-value="${value}" aria-expanded="${listIndex === 0 && itemIndex === 0}" aria-controls="${list.name}-${value}"><span class="value-index">${itemIndex}</span><span class="value-name">${value}</span><span class="value-type">${type}</span><span class="value-arrow">⌄</span></button>`).join("")}</div><div class="list-panels">${list.items.map(([value], itemIndex) => `<div class="value-body" id="${list.name}-${value}"${listIndex === 0 && itemIndex === 0 ? "" : " hidden"}>${bodyFor(list.name, value)}</div>`).join("")}</div><div class="list-closing code-bracket">]</div></section>`;
+const sectionLabels = {
+  aboutdeepthi: "About",
+  talksandmedia: "Talks & media",
+  accolades: "Recognition",
+  misc: "More"
+};
+const itemLabels = {
+  interviewsandpodcasts: "Interviews & podcasts",
+  talksandpresentations: "Talks & presentations",
+  othermedia: "Other media"
+};
+const labelFor = (value) => itemLabels[value] || value.charAt(0).toUpperCase() + value.slice(1);
+const navMarkup = LISTS.map((list) => `<button class="section-nav-link" type="button" data-section-target="${list.name}">${sectionLabels[list.name] || labelFor(list.name)}</button>`).join("");
+document.getElementById("portfolio-nav").innerHTML = `<div class="section-nav-group">${navMarkup}<button class="section-nav-link" type="button" data-section-target="contact-section">Contact</button></div>`;
+const renderList = (list) => `<section class="data-list" id="${list.name}" data-section-name="${sectionLabels[list.name] || labelFor(list.name)}" data-list="${list.name}"><h2 class="list-assignment">${sectionLabels[list.name] || labelFor(list.name)}</h2>${list.items.map(([value]) => { const sectionId = `${list.name}-${value}`; const label = labelFor(value); return `<section class="portfolio-section" id="${sectionId}" aria-labelledby="${sectionId}-heading"><h3 id="${sectionId}-heading">${label}</h3><div class="section-body">${bodyFor(list.name, value)}</div></section>`; }).join("")}</section>`;
 document.getElementById("portfolio-data").innerHTML = LISTS.map(renderList).join("");
 window.addEventListener("load", () => window.instgrm?.Embeds?.process());
+if (window.location.hash) history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+const sectionLinks = [...document.querySelectorAll(".section-nav-link")];
+const activateSection = (section, trackNavigation = false) => {
+  if (!section) return;
+  sectionLinks.forEach((link) => {
+    if (link.dataset.sectionTarget === section.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+  if (!trackNavigation) return;
+  window.umami?.track?.("section_navigation", { section: section.dataset.sectionName || "Contact" });
+};
+sectionLinks.forEach((link) => link.addEventListener("click", () => {
+  const section = document.getElementById(link.dataset.sectionTarget);
+  section?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  activateSection(section, true);
+}));
+const sectionObserver = new IntersectionObserver((entries) => {
+  const activeSection = entries
+    .filter((entry) => entry.isIntersecting)
+    .map((entry) => entry.target)
+    .sort((first, second) => Math.abs(first.getBoundingClientRect().top - window.innerHeight * 0.3) - Math.abs(second.getBoundingClientRect().top - window.innerHeight * 0.3))[0];
+  if (activeSection) activateSection(activeSection);
+}, { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll(".data-list, #contact-section").forEach((section) => sectionObserver.observe(section));
 const testimonialSearch = document.getElementById("testimonial-search");
 const testimonialPlatform = document.getElementById("testimonial-platform");
 const testimonialResults = document.getElementById("testimonial-results");
 const testimonialCount = document.getElementById("testimonial-count");
 const filterTestimonials = () => { const query = testimonialSearch.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); const queryTerms = query ? query.split(/\s+/) : []; const platform = testimonialPlatform.value; let visible = 0; testimonialResults.querySelectorAll("blockquote").forEach((item) => { const matches = (!queryTerms.length || queryTerms.every((term) => item.dataset.search.includes(term))) && (platform === "all" || item.dataset.platform === platform); item.hidden = !matches; if (matches) visible += 1; }); testimonialCount.textContent = `${visible} testimonial${visible === 1 ? "" : "s"} shown`; };
 testimonialSearch.addEventListener("input", filterTestimonials); testimonialPlatform.addEventListener("change", filterTestimonials); filterTestimonials();
-const collapsePanel = (body) => { const button = document.querySelector(`[aria-controls="${body.id}"]`); if (!button || body.hidden) return; button.classList.remove("is-active"); button.setAttribute("aria-expanded", "false"); body.hidden = true; };
-document.querySelectorAll(".list-value").forEach((button) => button.addEventListener("click", () => { const list = button.closest(".data-list"); const body = document.getElementById(button.getAttribute("aria-controls")); const opening = body.hidden; list.querySelectorAll(".list-value").forEach((item) => { item.classList.remove("is-active"); item.setAttribute("aria-expanded", "false"); }); list.querySelectorAll(".value-body").forEach((item) => { item.hidden = true; }); if (opening) { button.classList.add("is-active"); button.setAttribute("aria-expanded", "true"); body.hidden = false; body.querySelectorAll("iframe").forEach((frame) => { const src = frame.src; frame.src = "about:blank"; requestAnimationFrame(() => { frame.src = src; }); }); window.instgrm?.Embeds?.process(); history.replaceState(null, "", `#${list.dataset.list}-${button.dataset.value}`); } }));
 let scrollTick = false;
-window.addEventListener("scroll", () => { if (scrollTick) return; scrollTick = true; requestAnimationFrame(() => { document.querySelectorAll(".value-body:not([hidden])").forEach((panel) => { const bounds = panel.getBoundingClientRect(); if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) collapsePanel(panel); }); document.querySelectorAll(".paper-reader[open]").forEach((reader) => { const bounds = reader.getBoundingClientRect(); if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) reader.open = false; }); scrollTick = false; }); }, { passive: true });
+window.addEventListener("scroll", () => { if (scrollTick) return; scrollTick = true; requestAnimationFrame(() => { document.querySelectorAll(".paper-reader[open]").forEach((reader) => { const bounds = reader.getBoundingClientRect(); if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) reader.open = false; }); scrollTick = false; }); }, { passive: true });
 
 const contactMarkup = `<section class="secondary-script contact-script"><div class="script-label"><span class="code-keyword">contact</span> <span class="code-operator">=</span> <span class="code-bracket">{</span></div><p class="script-comment"># a small JSON-shaped interface for getting in touch</p><div class="json-object"><div><span class="json-key">"email"</span><span class="json-colon">:</span><a class="json-action email-action" href="mailto:${DATA.contact.email}" aria-label="Email Deepthi"><span class="action-icon">@</span><span>Email</span><b>↗</b></a></div><div><span class="json-key">"linkedin"</span><span class="json-colon">:</span><a class="json-action linkedin-action" href="${DATA.contact.linkedin}" target="_blank" rel="noreferrer" aria-label="Open LinkedIn profile"><span class="action-icon">in</span><span>LinkedIn</span><b>↗</b></a></div></div><span class="code-bracket script-close">}</span></section>`;
 document.getElementById("portfolio-contact").innerHTML = contactMarkup;

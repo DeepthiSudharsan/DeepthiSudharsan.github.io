@@ -2,7 +2,7 @@
 
 An interactive, single-page portfolio for Deepthi Sudharsan: an AI engineer, researcher, product builder, speaker, and mentor.
 
-The site presents portfolio content through a terminal-inspired interface with expandable data lists, a multilingual animated hero, profile imagery, Matrix-style background animation, searchable mentorship testimonials, embedded media, paper viewers, and external credential links.
+The site presents portfolio content through a terminal-inspired interface with a sticky section navigator, a multilingual animated hero, profile imagery, Matrix-style background animation, searchable mentorship testimonials, embedded media, paper viewers, and external credential links.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ The main page is driven by `js/main.js` and includes:
 - `misc` — volunteering and recommendations
 - `contact` — email and LinkedIn actions
 
-Expandable panels close when they move outside the viewport. Research paper readers and embedded media are also closed when scrolled out of view.
+Portfolio sections are visible in the main scrolling page, with a sticky navigator for jumping between them. Navigator clicks are tracked as Umami `section_navigation` events without adding section fragments to the URL. Research paper readers close when scrolled out of view.
 
 ## Project structure
 
